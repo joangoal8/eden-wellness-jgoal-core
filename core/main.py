@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import get_settings
 from core.database import init_db
-from core.routers import replays_router, analytics_router, ai_router, auth_router, showdown_accounts_router
+from core.routers import replays_router, analytics_router, ai_router, auth_router, showdown_accounts_router, teams_router, chat_router
 
 settings = get_settings()
 
@@ -56,6 +56,8 @@ app.include_router(showdown_accounts_router)
 app.include_router(replays_router)
 app.include_router(analytics_router)
 app.include_router(ai_router)
+app.include_router(teams_router)
+app.include_router(chat_router)
 
 
 @app.get("/health", tags=["health"])

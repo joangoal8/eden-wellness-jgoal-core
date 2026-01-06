@@ -24,6 +24,13 @@ from core.schemas.auth import (
     EmailVerificationStatus,
     AuthVerifyResponse,
 )
+from core.schemas.team import (
+    TeamCreate,
+    TeamImportRequest, 
+    TeamResponse,
+    PokemonSet,
+    Stats,
+)
 
 __all__ = [
     "ReplayParseRequest",
@@ -45,4 +52,9 @@ __all__ = [
     "UserProfileUpdateRequest",
     "EmailVerificationStatus",
     "AuthVerifyResponse",
+    "TeamCreate",
+    "TeamImportRequest", 
+    "TeamResponse",
+    "PokemonSet",
+    "Stats",
 ]

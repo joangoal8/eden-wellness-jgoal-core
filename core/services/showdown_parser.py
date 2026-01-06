@@ -265,7 +265,7 @@ class ShowdownParser:
         return None
     
     def _parse_turn_logs(self, log: str, p1: ParsedPlayer, p2: ParsedPlayer) -> list[TurnLog]:
-        """Parse complete turn-by-turn battle log."""
+        """Parse complete turn-by-turn battle log with enhanced tracking."""
         turn_logs: list[TurnLog] = []
         current_turn = TurnLog(turn_number=0)
         
@@ -273,6 +273,14 @@ class ShowdownParser:
         p1_brought: set[str] = set()
         p2_brought: set[str] = set()
         leads_captured = False
+        
+        # Track current active Pokemon per slot (for switch "from" tracking)
+        # Keys: "p1a", "p1b", "p2a", "p2b"
+        active_pokemon: dict[str, str] = {}
+        
+        # Track current HP per Pokemon (for damage calculation)
+        # Keys: "p1:PokemonName", "p2:PokemonName"
+        pokemon_hp: dict[str, int] = {}
         
         for line in log.split("\n"):
             if not line.startswith("|"):
@@ -293,8 +301,10 @@ class ShowdownParser:
                 leads_captured = True  # After turn 1, leads are captured
                 continue
             
-            # Parse events
-            event = self._parse_event(event_type, parts, line)
+            # Parse events with enhanced tracking
+            event = self._parse_event_enhanced(
+                event_type, parts, line, active_pokemon, pokemon_hp
+            )
             if event:
                 current_turn.events.append(event)
                 
@@ -304,7 +314,6 @@ class ShowdownParser:
                     if species:
                         if event.player == "p1":
                             p1_brought.add(species)
-                            # First 2 switches before turn 1 are leads
                             if not leads_captured and len(p1.leads) < 2:
                                 p1.leads.append(species)
                         elif event.player == "p2":
@@ -321,6 +330,225 @@ class ShowdownParser:
         p2.brought = list(p2_brought)
         
         return turn_logs
+    
+    def _parse_event_enhanced(
+        self, 
+        event_type: str, 
+        parts: list[str], 
+        raw_line: str,
+        active_pokemon: dict[str, str],
+        pokemon_hp: dict[str, int]
+    ) -> TurnEvent | None:
+        """Parse a single battle event with enhanced tracking."""
+        
+        if event_type == "switch" or event_type == "drag":
+            if len(parts) >= 4:
+                player_slot = parts[2]  # e.g., "p1a: Incineroar" or "p2b: Urshifu"
+                pokemon_details = parts[3]
+                
+                # Extract slot key (p1a, p1b, p2a, p2b)
+                slot_key = player_slot.split(":")[0].strip() if ":" in player_slot else player_slot[:3]
+                player = "p1" if slot_key.startswith("p1") else "p2"
+                
+                # Get what Pokemon was previously in this slot (the one being withdrawn)
+                from_pokemon = active_pokemon.get(slot_key)
+                
+                species = self._extract_species(pokemon_details)
+                hp = parts[4] if len(parts) > 4 else None
+                
+                # Update active Pokemon tracker
+                active_pokemon[slot_key] = species
+                
+                # Initialize HP for new Pokemon
+                hp_key = f"{player}:{species}"
+                pokemon_hp[hp_key] = 100
+                
+                return TurnEvent(
+                    event_type="switch",
+                    player=player,
+                    pokemon=species,
+                    details={
+                        "hp": hp,
+                        "from_pokemon": from_pokemon,  # The Pokemon that was withdrawn
+                        "slot": slot_key[-1] if len(slot_key) > 2 else "a",  # a or b
+                    },
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "move":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                move_name = parts[3]
+                target_slot = parts[4] if len(parts) > 4 else None
+                
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                target = self._extract_species_from_slot(target_slot) if target_slot else None
+                
+                return TurnEvent(
+                    event_type="move",
+                    player=player,
+                    pokemon=pokemon,
+                    target=target,
+                    details={"move": move_name},
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-damage":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                hp_status = parts[3]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                # Parse current HP percentage
+                current_hp_percent = self._parse_hp(hp_status)
+                
+                # Calculate damage dealt
+                hp_key = f"{player}:{pokemon}"
+                previous_hp = pokemon_hp.get(hp_key, 100)
+                damage_dealt = previous_hp - current_hp_percent
+                
+                # Update HP tracker
+                pokemon_hp[hp_key] = current_hp_percent
+                
+                # Try to find source (from additional parts)
+                source = None
+                if len(parts) > 4:
+                    source_info = parts[4]
+                    if source_info.startswith("[from]"):
+                        source = source_info.replace("[from]", "").strip()
+                
+                return TurnEvent(
+                    event_type="damage",
+                    player=player,
+                    pokemon=pokemon,
+                    details={
+                        "hp": hp_status,
+                        "hp_percent": current_hp_percent,
+                        "damage_dealt": damage_dealt,  # NEW: How much damage was dealt
+                        "source": source,
+                    },
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "faint":
+            if len(parts) >= 3:
+                player_slot = parts[2]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                # Update HP to 0
+                hp_key = f"{player}:{pokemon}"
+                pokemon_hp[hp_key] = 0
+                
+                return TurnEvent(
+                    event_type="faint",
+                    player=player,
+                    pokemon=pokemon,
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-terastallize":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                tera_type = parts[3]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                return TurnEvent(
+                    event_type="terastallize",
+                    player=player,
+                    pokemon=pokemon,
+                    details={"tera_type": tera_type},
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-ability":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                ability = parts[3]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                return TurnEvent(
+                    event_type="ability",
+                    player=player,
+                    pokemon=pokemon,
+                    details={"ability": ability},
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-weather":
+            weather = parts[2] if len(parts) > 2 else None
+            return TurnEvent(
+                event_type="weather",
+                details={"weather": weather},
+                raw_line=raw_line,
+            )
+        
+        elif event_type == "-enditem":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                item = parts[3]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                return TurnEvent(
+                    event_type="item_consumed",
+                    player=player,
+                    pokemon=pokemon,
+                    details={"item": item},
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-crit":
+            if len(parts) >= 3:
+                player_slot = parts[2]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                return TurnEvent(
+                    event_type="critical_hit",
+                    player=player,
+                    pokemon=pokemon,
+                    raw_line=raw_line,
+                )
+        
+        elif event_type == "-heal":
+            if len(parts) >= 4:
+                player_slot = parts[2]
+                hp_status = parts[3]
+                player = "p1" if player_slot.startswith("p1") else "p2"
+                pokemon = self._extract_species_from_slot(player_slot)
+                
+                # Parse current HP percentage
+                current_hp_percent = self._parse_hp(hp_status)
+                
+                # Calculate HP recovered
+                hp_key = f"{player}:{pokemon}"
+                previous_hp = pokemon_hp.get(hp_key, 0)
+                hp_recovered = current_hp_percent - previous_hp
+                
+                # Update HP tracker
+                pokemon_hp[hp_key] = current_hp_percent
+                
+                source = parts[4] if len(parts) > 4 else None
+                
+                return TurnEvent(
+                    event_type="heal",
+                    player=player,
+                    pokemon=pokemon,
+                    details={
+                        "hp": hp_status, 
+                        "hp_percent": current_hp_percent,
+                        "hp_recovered": hp_recovered,  # NEW: How much HP was recovered
+                        "source": source
+                    },
+                    raw_line=raw_line,
+                )
+        
+        return None
     
     def _parse_event(self, event_type: str, parts: list[str], raw_line: str) -> TurnEvent | None:
         """Parse a single battle event."""

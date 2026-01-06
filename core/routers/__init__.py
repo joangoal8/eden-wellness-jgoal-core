@@ -4,6 +4,8 @@ from core.routers.analytics import router as analytics_router
 from core.routers.ai import router as ai_router
 from core.routers.auth import router as auth_router
 from core.routers.showdown_accounts import router as showdown_accounts_router
+from core.routers.teams import router as teams_router
+from core.routers.chat import router as chat_router
 
 __all__ = [
     "replays_router",
@@ -11,4 +13,6 @@ __all__ = [
     "ai_router",
     "auth_router",
     "showdown_accounts_router",
+    "teams_router",
+    "chat_router",
 ]

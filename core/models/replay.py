@@ -15,6 +15,9 @@ class Replay(SQLModel, table=True):
     
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: str | None = Field(default=None, max_length=128, index=True)  # Firebase UID
+    team_id: UUID | None = Field(default=None, foreign_key="teams.id", index=True)  # Link to Team
+    player_name: str | None = Field(default=None, max_length=100, index=True)  # Showdown username of uploader
+    player_perspective: str | None = Field(default=None, max_length=10)  # 'p1' or 'p2' - auto-detected
     
     # Showdown identifiers
     showdown_id: str = Field(unique=True, max_length=100, index=True)

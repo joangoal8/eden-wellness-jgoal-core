@@ -41,6 +41,7 @@ class TeamCreate(BaseModel):
     public: bool = False
     slots: list[PokemonSet] = Field(..., max_items=6)
     tags: list[str] = []
+    notes: str | None = None  # Strategy notes, damage calcs, matchup plans
 
 class TeamImportRequest(BaseModel):
     """Schema for importing a team from text or URL."""
@@ -49,14 +50,31 @@ class TeamImportRequest(BaseModel):
     name: str | None = None
     format: str = "gen9vgc2026regf"
 
+from core.schemas.pokedex import PokemonRead, ItemRead, AbilityRead, MoveRead, TypeRead
+
+# ... (Previous code)
+
+class TeamSlotRead(PokemonSet):
+    """Enriched team slot with full Pokedex data."""
+    pokemon_data: PokemonRead | None = None
+    item_data: ItemRead | None = None
+    ability_data: AbilityRead | None = None
+    tera_type_data: TypeRead | None = None
+    moves_data: list[MoveRead] = []
+
+    class Config:
+        from_attributes = True
+
 class TeamResponse(BaseModel):
     """Schema for team response."""
     id: UUID
     user_id: str
     name: str
     format: str
-    slots: list[PokemonSet]
+    public: bool = False
+    slots: list[TeamSlotRead]
     tags: list[str]
+    notes: str | None = None
     created_at: datetime
     updated_at: datetime
 

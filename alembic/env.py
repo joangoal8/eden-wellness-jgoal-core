@@ -8,7 +8,9 @@ from sqlalchemy import pool, create_engine
 from sqlmodel import SQLModel
 
 from core.config import get_settings
-from core.models import UserProfile, ShowdownAccount, Team, Replay, BattleEvent  # Import all models
+from core.models import UserProfile, ShowdownAccount, Team, TeamSlot, Replay, BattleEvent, pokedex, chat  # Import all models
+
+print("DEBUG: Tables in metadata:", SQLModel.metadata.tables.keys())
 
 # Alembic Config object
 config = context.config

@@ -24,12 +24,14 @@ class AnalyticsService:
     def __init__(self, session: AsyncSession):
         self.session = session
     
-    async def get_summary(self, user_id: str, format_filter: str | None = None) -> AnalyticsSummary:
-        """Calculate aggregate statistics for a user's replays."""
+    async def get_summary(self, user_id: str, format_filter: str | None = None, team_id: str | None = None) -> AnalyticsSummary:
+        """Calculate aggregate statistics for a user's replays, optionally filtered by team."""
         # Build base query
         query = select(Replay).where(Replay.user_id == user_id)
         if format_filter:
             query = query.where(Replay.format.ilike(f"%{format_filter}%"))
+        if team_id:
+            query = query.where(Replay.team_id == team_id)
         
         result = await self.session.execute(query)
         replays = result.scalars().all()

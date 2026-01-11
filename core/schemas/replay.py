@@ -57,11 +57,14 @@ class ReplayAnalytics(BaseModel):
 class ReplayParseRequest(BaseModel):
     """Request to parse a Showdown replay URL."""
     url: str  # Full replay URL
+    team_id: UUID | None = None  # Optional: Link to a saved team
+    player_name: str | None = None  # Showdown username of the uploader (for determining perspective)
 
 
 class ReplayResponse(BaseModel):
     """Full replay response with complete parsed data."""
     id: UUID
+    team_id: UUID | None = None
     showdown_id: str
     url: str
     format: str
@@ -87,6 +90,7 @@ class ReplayResponse(BaseModel):
 class ReplayListItem(BaseModel):
     """Compact replay for list views."""
     id: UUID
+    team_id: UUID | None = None
     showdown_id: str
     format: str
     p1_name: str

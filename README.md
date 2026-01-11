@@ -93,7 +93,7 @@ The API will be available at:
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/api/replays/parse` | Parse a Showdown replay URL |
+| POST | `/api/replays` | Store and Parse Showdown replay |
 | GET | `/api/replays` | List user's replays (paginated) |
 | GET | `/api/replays/{id}` | Get specific replay |
 | DELETE | `/api/replays/{id}` | Delete a replay |

@@ -6,6 +6,7 @@ from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, status
+from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from core.models.replay import Replay, BattleEvent
@@ -84,9 +85,20 @@ async def store_and_parse_replay(
         for tl in parsed.turn_logs
     ]
     
+    # Determine player perspective (p1 or p2) based on provided showdown name
+    player_perspective = None
+    if request.player_name:
+        if parsed.p1.name.lower() == request.player_name.lower():
+            player_perspective = "p1"
+        elif parsed.p2.name.lower() == request.player_name.lower():
+            player_perspective = "p2"
+    
     # Create replay record with complete data
     replay = Replay(
         user_id=user["uid"],
+        team_id=request.team_id,  # Link to team if provided
+        player_name=request.player_name,  # Showdown username
+        player_perspective=player_perspective,  # Auto-detected p1/p2
         showdown_id=parsed.showdown_id,
         url=request.url,
         format=parsed.format,
@@ -278,6 +290,45 @@ async def update_tags(
         )
     
     replay.tags = request.tags
+    await session.commit()
+    await session.refresh(replay)
+    
+    return _replay_to_response(replay)
+
+
+class ReplayTeamUpdate(BaseModel):
+    """Request to assign a replay to a team."""
+    team_id: UUID | None = None  # Set to None to unassign
+
+
+@router.patch("/{replay_id}/team", response_model=ReplayResponse)
+async def assign_team(
+    replay_id: UUID,
+    request: ReplayTeamUpdate,
+    session: DBSession,
+    user: CurrentUser,
+) -> ReplayResponse:
+    """Assign or unassign a replay to/from a team.
+    
+    Use this to link replays to teams after they've been uploaded,
+    enabling team-specific analytics.
+    """
+    
+    result = await session.execute(
+        select(Replay).where(
+            Replay.id == replay_id,
+            Replay.user_id == user["uid"]
+        )
+    )
+    replay = result.scalar_one_or_none()
+    
+    if not replay:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Replay not found"
+        )
+    
+    replay.team_id = request.team_id
     await session.commit()
     await session.refresh(replay)
     

@@ -6,6 +6,7 @@ from core.routers.auth import router as auth_router
 from core.routers.showdown_accounts import router as showdown_accounts_router
 from core.routers.teams import router as teams_router
 from core.routers.chat import router as chat_router
+from core.routers.pokedex import router as pokedex_router
 
 __all__ = [
     "replays_router",
@@ -15,4 +16,5 @@ __all__ = [
     "showdown_accounts_router",
     "teams_router",
     "chat_router",
+    "pokedex_router",
 ]

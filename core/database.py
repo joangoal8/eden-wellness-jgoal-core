@@ -9,6 +9,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 from sqlmodel import SQLModel
 
 from core.config import get_settings
+# Import models to register them with SQLModel metadata
+from core.models import user, replay, team, chat, pokedex
 
 
 def get_database_url() -> str:

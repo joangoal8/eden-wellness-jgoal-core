@@ -49,23 +49,71 @@ class AnalyticsService:
             )
         
         total = len(replays)
+        wins = 0
+        valid_replays = 0
         
-        # Determine wins/losses based on user's showdown username
-        # For now, count p1 wins as wins (assume user imports their perspective)
-        wins = sum(1 for r in replays if r.winner == "p1")
-        losses = total - wins
-        win_rate = (wins / total * 100) if total > 0 else 0.0
-        
-        avg_turns = sum(r.turns for r in replays) / total if total > 0 else 0.0
-        
-        # Calculate lead usage
+        # Calculate lead usage (respecting player perspective)
         lead_counts: Counter[str] = Counter()
         lead_wins: Counter[str] = Counter()
+        opponent_lead_counts: Counter[str] = Counter()
+        tera_counts: Counter[tuple[str, str]] = Counter()
+        total_turns = 0
+        
         for replay in replays:
-            for lead in replay.p1_leads:
+            # Determine perspective - try explicit, then infer from player_name
+            perspective = replay.player_perspective
+            
+            if not perspective and replay.player_name:
+                player_lower = replay.player_name.lower().strip()
+                p1_lower = replay.p1_name.lower().strip() if replay.p1_name else ""
+                p2_lower = replay.p2_name.lower().strip() if replay.p2_name else ""
+                
+                if player_lower == p1_lower or player_lower in p1_lower or p1_lower in player_lower:
+                    perspective = "p1"
+                elif player_lower == p2_lower or player_lower in p2_lower or p2_lower in player_lower:
+                    perspective = "p2"
+            
+            # Skip if we can't determine perspective (would corrupt stats)
+            if not perspective:
+                continue
+            
+            valid_replays += 1
+            total_turns += replay.turns
+            
+            # Determine my leads, opponent leads, my team based on perspective
+            if perspective == "p1":
+                my_leads = replay.p1_leads or []
+                opp_leads = replay.p2_leads or []
+                my_team = replay.p1_team or []
+                won = replay.winner == "p1"
+            else:
+                my_leads = replay.p2_leads or []
+                opp_leads = replay.p1_leads or []
+                my_team = replay.p2_team or []
+                won = replay.winner == "p2"
+            
+            if won:
+                wins += 1
+            
+            # Count my leads
+            for lead in my_leads:
                 lead_counts[lead] += 1
-                if replay.winner == "p1":
+                if won:
                     lead_wins[lead] += 1
+            
+            # Count opponent leads
+            for lead in opp_leads:
+                opponent_lead_counts[lead] += 1
+            
+            # Count Tera usage from my team
+            for pokemon in my_team:
+                if isinstance(pokemon, dict) and pokemon.get("tera_type"):
+                    tera_counts[(pokemon["species"], pokemon["tera_type"])] += 1
+        
+        # Calculate stats
+        losses = valid_replays - wins
+        win_rate = (wins / valid_replays * 100) if valid_replays > 0 else 0.0
+        avg_turns = total_turns / valid_replays if valid_replays > 0 else 0.0
         
         most_used_leads = [
             LeadUsage(
@@ -76,23 +124,10 @@ class AnalyticsService:
             for pokemon, count in lead_counts.most_common(10)
         ]
         
-        # Calculate opponent leads seen
-        opponent_lead_counts: Counter[str] = Counter()
-        for replay in replays:
-            for lead in replay.p2_leads:
-                opponent_lead_counts[lead] += 1
-        
         opponent_leads_seen = [
             OpponentLead(pokemon=pokemon, count=count)
             for pokemon, count in opponent_lead_counts.most_common(10)
         ]
-        
-        # Calculate Tera usage (from p1 team analytics)
-        tera_counts: Counter[tuple[str, str]] = Counter()
-        for replay in replays:
-            for pokemon in replay.p1_team:
-                if isinstance(pokemon, dict) and pokemon.get("tera_type"):
-                    tera_counts[(pokemon["species"], pokemon["tera_type"])] += 1
         
         tera_usage = [
             TeraUsage(pokemon=pokemon, type=tera_type, count=count)
@@ -100,7 +135,7 @@ class AnalyticsService:
         ]
         
         return AnalyticsSummary(
-            total_replays=total,
+            total_replays=valid_replays,  # Only count replays with valid perspective
             win_rate=round(win_rate, 1),
             wins=wins,
             losses=losses,
@@ -112,21 +147,38 @@ class AnalyticsService:
     
     async def get_matchup(self, user_id: str, pokemon: str) -> MatchupAnalysis:
         """Analyze performance against a specific Pokémon."""
-        # Find replays where opponent had this Pokemon
-        query = select(Replay).where(
-            Replay.user_id == user_id,
-        )
+        query = select(Replay).where(Replay.user_id == user_id)
         result = await self.session.execute(query)
         replays = result.scalars().all()
         
-        # Filter to replays where p2 had this Pokemon
-        matching_replays = [
-            r for r in replays
+        matching_replays = []
+        
+        for replay in replays:
+            # Determine perspective
+            perspective = replay.player_perspective
+            
+            if not perspective and replay.player_name:
+                player_lower = replay.player_name.lower().strip()
+                p1_lower = replay.p1_name.lower().strip() if replay.p1_name else ""
+                p2_lower = replay.p2_name.lower().strip() if replay.p2_name else ""
+                
+                if player_lower == p1_lower or player_lower in p1_lower or p1_lower in player_lower:
+                    perspective = "p1"
+                elif player_lower == p2_lower or player_lower in p2_lower or p2_lower in player_lower:
+                    perspective = "p2"
+            
+            if not perspective:
+                continue
+            
+            # Get opponent team based on perspective
+            opp_team = replay.p2_team if perspective == "p1" else replay.p1_team
+            
+            # Check if opponent had this Pokemon
             if any(
                 isinstance(p, dict) and p.get("species", "").lower() == pokemon.lower()
-                for p in r.p2_team
-            )
-        ]
+                for p in opp_team
+            ):
+                matching_replays.append((replay, perspective))
         
         if not matching_replays:
             return MatchupAnalysis(
@@ -138,17 +190,39 @@ class AnalyticsService:
             )
         
         games = len(matching_replays)
-        wins = sum(1 for r in matching_replays if r.winner == "p1")
-        win_rate = (wins / games * 100) if games > 0 else 0.0
-        
-        # Leads used when facing this Pokemon
+        wins = 0
         lead_counts: Counter[str] = Counter()
         lead_wins: Counter[str] = Counter()
-        for replay in matching_replays:
-            for lead in replay.p1_leads:
+        partner_counts: Counter[str] = Counter()
+        
+        for replay, perspective in matching_replays:
+            # Determine win based on perspective
+            if perspective == "p1":
+                won = replay.winner == "p1"
+                my_leads = replay.p1_leads or []
+                opp_team = replay.p2_team or []
+            else:
+                won = replay.winner == "p2"
+                my_leads = replay.p2_leads or []
+                opp_team = replay.p1_team or []
+            
+            if won:
+                wins += 1
+            
+            # Count my leads
+            for lead in my_leads:
                 lead_counts[lead] += 1
-                if replay.winner == "p1":
+                if won:
                     lead_wins[lead] += 1
+            
+            # Count opponent's partners
+            for p in opp_team:
+                if isinstance(p, dict):
+                    species = p.get("species", "")
+                    if species.lower() != pokemon.lower():
+                        partner_counts[species] += 1
+        
+        win_rate = (wins / games * 100) if games > 0 else 0.0
         
         my_leads = [
             LeadUsage(
@@ -158,15 +232,6 @@ class AnalyticsService:
             )
             for p, count in lead_counts.most_common(6)
         ]
-        
-        # Common partners of this Pokemon on opponent teams
-        partner_counts: Counter[str] = Counter()
-        for replay in matching_replays:
-            for p in replay.p2_team:
-                if isinstance(p, dict):
-                    species = p.get("species", "")
-                    if species.lower() != pokemon.lower():
-                        partner_counts[species] += 1
         
         common_partners = [
             CommonPartner(pokemon=p, count=count)

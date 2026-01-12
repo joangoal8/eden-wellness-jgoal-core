@@ -49,3 +49,64 @@ class MatchupAnalysis(BaseModel):
     
     my_leads_when_facing: list[LeadUsage]
     their_common_partners: list[CommonPartner]
+
+
+# =============================================================================
+# LEAD ANALYTICS SCHEMAS
+# =============================================================================
+
+class LeadPairResponse(BaseModel):
+    """Lead pair statistics response."""
+    lead_a: str
+    lead_b: str
+    wins: int
+    total_games: int
+    win_rate: float
+
+
+class LeadMatchupResponse(BaseModel):
+    """Lead vs lead matchup response."""
+    my_leads: list[str]
+    opponent_leads: list[str]
+    wins: int
+    total_games: int
+    win_rate: float
+
+
+class SingleLeadResponse(BaseModel):
+    """Single Pokemon lead statistics."""
+    pokemon: str
+    wins: int
+    total_games: int
+    win_rate: float
+
+
+class LeadSynergyResponse(BaseModel):
+    """Lead synergy score response."""
+    lead_a: str
+    lead_b: str
+    combined_win_rate: float
+    individual_avg_win_rate: float
+    synergy_score: float
+    sample_size: int
+
+
+class LeadRecommendationResponse(BaseModel):
+    """AI lead recommendation response."""
+    context: str
+    recommended_leads: list[str]
+    win_rate: float
+    sample_size: int
+    reasoning: str
+
+
+class LeadAnalyticsSummaryResponse(BaseModel):
+    """Complete lead analytics summary."""
+    best_lead_pairs: list[LeadPairResponse]
+    worst_lead_pairs: list[LeadPairResponse]
+    most_used_leads: list[LeadPairResponse]
+    underperforming_leads: list[SingleLeadResponse]
+    problematic_matchups: list[LeadMatchupResponse]
+    synergy_scores: list[LeadSynergyResponse]
+    total_games_analyzed: int
+

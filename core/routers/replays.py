@@ -162,6 +162,18 @@ async def store_and_parse_replay(
     await session.commit()
     await session.refresh(replay)
     
+    # Process battle state for ML pipeline (normalized events, turn states, training rows)
+    try:
+        from core.services.event_parser import process_replay_state
+        from core.services.training_exporter import export_training_rows
+        
+        await process_replay_state(session, replay.id)
+        await export_training_rows(session, replay.id)
+    except Exception as e:
+        # Log error but don't fail the request - battle state is supplementary
+        import logging
+        logging.getLogger(__name__).warning(f"Battle state processing failed for {replay.id}: {e}")
+    
     return _replay_to_response(replay)
 
 

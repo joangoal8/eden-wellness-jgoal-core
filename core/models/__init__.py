@@ -7,11 +7,13 @@ from core.models.battle_state import (
     ReplayPokemonInstance, ReplayTurnState, ReplayTurnPokemonState,
     ReplayTrainingRow
 )
+from core.models.benchmark_teams import BenchmarkTeam
 
 __all__ = [
     "UserProfile", "ShowdownAccount", "Team", "TeamSlot", 
     "Replay", "BattleEvent",
     "ReplayRawLog", "ReplayEvent", "ReplayPokemonRoster",
     "ReplayPokemonInstance", "ReplayTurnState", "ReplayTurnPokemonState",
-    "ReplayTrainingRow"
+    "ReplayTrainingRow", "BenchmarkTeam"
 ]
+

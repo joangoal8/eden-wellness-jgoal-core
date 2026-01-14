@@ -34,8 +34,18 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     default_ai_provider: Literal["openai", "gemini", "anthropic"] = "openai"
     
+    # Stripe Billing
+    stripe_secret_key: str = ""
+    stripe_publishable_key: str = ""
+    stripe_webhook_secret: str = ""
+    stripe_price_id: str = ""  # Your subscription price ID
+    stripe_trial_days: int = 7  # Free trial duration
+    
     # CORS
     allowed_origins: str = "http://localhost:3000"
+    
+    # Frontend URLs (for Stripe redirects)
+    frontend_url: str = "http://localhost:3000"
     
     # Environment
     environment: Literal["development", "staging", "production"] = "development"

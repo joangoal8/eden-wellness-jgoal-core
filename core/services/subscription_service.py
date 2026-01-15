@@ -62,15 +62,32 @@ class SubscriptionService:
         self,
         user_profile: UserProfile,
         email: str,
+        price_id: str | None = None,
+        trial_days: int | None = None,
         success_url: str | None = None,
         cancel_url: str | None = None,
     ) -> dict[str, str]:
         """
         Create a Stripe Checkout session with trial period.
         
+        Args:
+            user_profile: User to create checkout for
+            email: User's email
+            price_id: Stripe price ID (from offer or settings fallback)
+            trial_days: Trial period in days (from offer or settings fallback)
+            success_url: Custom success redirect URL
+            cancel_url: Custom cancel redirect URL
+        
         Returns dict with session_id and checkout_url.
         """
         customer_id = await self.get_or_create_customer(user_profile, email)
+        
+        # Use provided values or fall back to settings
+        actual_price_id = price_id or settings.stripe_price_id
+        actual_trial_days = trial_days if trial_days is not None else settings.stripe_trial_days
+        
+        if not actual_price_id:
+            raise ValueError("No price_id provided and STRIPE_PRICE_ID not configured")
         
         # Build URLs
         frontend = settings.frontend_url
@@ -83,11 +100,11 @@ class SubscriptionService:
             payment_method_types=["card"],
             mode="subscription",
             line_items=[{
-                "price": settings.stripe_price_id,
+                "price": actual_price_id,
                 "quantity": 1,
             }],
             subscription_data={
-                "trial_period_days": settings.stripe_trial_days,
+                "trial_period_days": actual_trial_days,
                 "metadata": {
                     "firebase_uid": user_profile.uid,
                 }

@@ -25,6 +25,7 @@ class UserProfile(SQLModel, table=True):
     stripe_customer_id: str | None = Field(default=None, max_length=100, index=True)
     subscription_id: str | None = Field(default=None, max_length=100)
     subscription_status: str = Field(default="none", max_length=20)  # none, trialing, active, past_due, canceled
+    subscription_tier: str = Field(default="none", max_length=50)  # none, free, pro, premium, enterprise
     trial_ends_at: datetime | None = Field(default=None)
     current_period_end: datetime | None = Field(default=None)
     

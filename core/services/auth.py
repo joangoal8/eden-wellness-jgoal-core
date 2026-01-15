@@ -23,13 +23,45 @@ def init_firebase():
     if _firebase_initialized:
         return
     
+    import os
+    
+    # Try multiple paths for the service account file
+    # 1. Explicit path from settings
+    # 2. Docker path (/core/config/)
+    # 3. Relative path (core/config/)
+    possible_paths = []
+    
+    if settings.firebase_service_account_path:
+        possible_paths.append(settings.firebase_service_account_path)
+    
+    # Docker paths
+    possible_paths.extend([
+        "/core/config/firebase_admin_auth.json",
+        "/core/config/goalytics-service-account.json",
+    ])
+    
+    # Local/relative paths
+    possible_paths.extend([
+        "core/config/firebase_admin_auth.json",
+        "core/config/goalytics-service-account.json",
+        "./core/config/firebase_admin_auth.json",
+    ])
+    
     try:
-        # Try to initialize with service account file if provided
-        if settings.firebase_service_account_path:
-            cred = credentials.Certificate(settings.firebase_service_account_path)
+        # Find first existing service account file
+        service_account_path = None
+        for path in possible_paths:
+            if path and os.path.exists(path):
+                service_account_path = path
+                logger.info(f"Found Firebase service account at: {path}")
+                break
+        
+        if service_account_path:
+            cred = credentials.Certificate(service_account_path)
             initialize_app(cred)
         else:
             # Use Application Default Credentials or environment variable
+            logger.info("No service account file found, using default credentials")
             initialize_app()
         
         _firebase_initialized = True

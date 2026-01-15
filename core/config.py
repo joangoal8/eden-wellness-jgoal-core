@@ -41,19 +41,30 @@ class Settings(BaseSettings):
     stripe_price_id: str = ""  # Your subscription price ID
     stripe_trial_days: int = 7  # Free trial duration
     
-    # CORS
-    allowed_origins: str = "http://localhost:3000"
+    # CORS (comma-separated, includes production origins by default)
+    allowed_origins: str = "http://localhost:3000,https://goalytics.vercel.app,https://goalitycs-web.vercel.app"
     
     # Frontend URLs (for Stripe redirects)
-    frontend_url: str = "http://localhost:3000"
+    frontend_url: str = "https://goalytics.vercel.app"
     
     # Environment
     environment: Literal["development", "staging", "production"] = "development"
     
     @property
     def cors_origins(self) -> list[str]:
-        """Parse comma-separated CORS origins."""
-        return [origin.strip() for origin in self.allowed_origins.split(",")]
+        """Parse comma-separated CORS origins and ensure production origins are included."""
+        origins = [origin.strip() for origin in self.allowed_origins.split(",")]
+        
+        # Always ensure production origins are included
+        production_origins = [
+            "https://goalytics.vercel.app",
+            "https://goalitycs-web.vercel.app",
+        ]
+        for prod_origin in production_origins:
+            if prod_origin not in origins:
+                origins.append(prod_origin)
+        
+        return origins
     
     @property
     def is_development(self) -> bool:

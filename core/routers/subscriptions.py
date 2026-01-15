@@ -2,12 +2,14 @@
 Subscriptions router - Stripe billing endpoints.
 
 Handles:
-- Checkout session creation (with 7-day trial)
+- Subscription offers (database-driven pricing)
+- Checkout session creation (with trial)
 - Customer portal access
 - Subscription status
 - Stripe webhooks
 """
 from typing import Any
+from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Request, status
 from pydantic import BaseModel
@@ -15,6 +17,7 @@ from sqlalchemy import select
 
 from core.config import get_settings
 from core.models.user import UserProfile
+from core.models.subscription_offer import SubscriptionOffer
 from core.services.subscription_service import SubscriptionService
 from core.utils.dependencies import CurrentUser, DBSession
 
@@ -25,6 +28,34 @@ router = APIRouter(prefix="/api/subscriptions", tags=["subscriptions"])
 # =============================================================================
 # SCHEMAS
 # =============================================================================
+
+class OfferResponse(BaseModel):
+    """Single subscription offer with tier and features."""
+    id: str
+    tier: str  # free, pro, premium, enterprise
+    name: str
+    description: str | None
+    tagline: str | None  # "Most Popular", "Best Value"
+    stripe_price_id: str
+    price_amount: int  # cents
+    price_currency: str
+    billing_period: str
+    trial_days: int
+    features: list[str]  # ["unlimited_replays", "ai_insights", ...]
+    limits: dict  # {"replays_per_month": 100, ...}
+    is_featured: bool
+    price_display: str
+
+
+class OffersListResponse(BaseModel):
+    """List of available subscription offers."""
+    offers: list[OfferResponse]
+
+
+class CheckoutRequest(BaseModel):
+    """Request to create checkout session."""
+    offer_id: str  # UUID of the subscription offer
+
 
 class CheckoutResponse(BaseModel):
     """Checkout session response."""
@@ -48,21 +79,92 @@ class SubscriptionStatusResponse(BaseModel):
 
 
 # =============================================================================
-# ENDPOINTS
+# OFFERS ENDPOINTS
+# =============================================================================
+
+@router.get("/offers", response_model=OffersListResponse)
+async def get_subscription_offers(
+    session: DBSession,
+) -> OffersListResponse:
+    """
+    Get available subscription offers.
+    
+    Returns active offers sorted by display order.
+    Frontend should display these and pass offer_id to checkout.
+    """
+    result = await session.execute(
+        select(SubscriptionOffer)
+        .where(SubscriptionOffer.is_active == True)
+        .order_by(SubscriptionOffer.sort_order)
+    )
+    offers = result.scalars().all()
+    
+    return OffersListResponse(
+        offers=[
+            OfferResponse(
+                id=str(o.id),
+                tier=o.tier,
+                name=o.name,
+                description=o.description,
+                tagline=o.tagline,
+                stripe_price_id=o.stripe_price_id,
+                price_amount=o.price_amount,
+                price_currency=o.price_currency,
+                billing_period=o.billing_period,
+                trial_days=o.trial_days,
+                features=o.features or [],
+                limits=o.limits or {},
+                is_featured=o.is_featured,
+                price_display=o.price_display,
+            )
+            for o in offers
+        ]
+    )
+
+
+# =============================================================================
+# CHECKOUT ENDPOINTS
 # =============================================================================
 
 @router.post("/checkout", response_model=CheckoutResponse)
 async def create_checkout_session(
+    request: CheckoutRequest,
     session: DBSession,
     user: CurrentUser,
 ) -> CheckoutResponse:
     """
-    Create a Stripe Checkout session with 7-day free trial.
+    Create a Stripe Checkout session for a specific offer.
     
-    The user will be redirected to Stripe's hosted checkout page to enter
-    their payment details. The trial starts immediately.
+    Args:
+        offer_id: UUID of the subscription offer to purchase
+        
+    The user will be redirected to Stripe's hosted checkout page.
+    Trial period is defined by the offer.
     """
-    # Get or create user profile
+    # Get the offer
+    try:
+        offer_uuid = UUID(request.offer_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid offer_id format"
+        )
+    
+    result = await session.execute(
+        select(SubscriptionOffer).where(
+            SubscriptionOffer.id == offer_uuid,
+            SubscriptionOffer.is_active == True
+        )
+    )
+    offer = result.scalar_one_or_none()
+    
+    if not offer:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Offer not found or inactive"
+        )
+    
+    # Get user profile
     result = await session.execute(
         select(UserProfile).where(UserProfile.uid == user["uid"])
     )
@@ -81,13 +183,15 @@ async def create_checkout_session(
             detail="User already has an active subscription."
         )
     
-    # Create checkout session
+    # Create checkout session with offer's price and trial
     service = SubscriptionService(session)
     
     try:
-        result = await service.create_checkout_session(
+        checkout_result = await service.create_checkout_session(
             user_profile=profile,
             email=user.get("email", ""),
+            price_id=offer.stripe_price_id,
+            trial_days=offer.trial_days,
         )
     except Exception as e:
         raise HTTPException(
@@ -96,8 +200,8 @@ async def create_checkout_session(
         )
     
     return CheckoutResponse(
-        session_id=result["session_id"],
-        checkout_url=result["checkout_url"],
+        session_id=checkout_result["session_id"],
+        checkout_url=checkout_result["checkout_url"],
     )
 
 

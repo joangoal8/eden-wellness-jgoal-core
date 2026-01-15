@@ -28,13 +28,20 @@ class UserRegistrationRequest(BaseModel):
 
 
 class UserProfileResponse(BaseModel):
-    """User profile response."""
+    """User profile response with subscription status."""
     uid: str
     email: str | None = None
     display_name: str | None = None
     region: str | None = None
     email_verified: bool = False
     is_new_user: bool = False
+    
+    # Subscription status - for frontend authorization
+    subscription_status: str = "none"  # none, trialing, active, past_due, canceled
+    has_active_subscription: bool = False
+    is_trial: bool = False
+    trial_ends_at: str | None = None
+    requires_subscription: bool = True  # True if user needs to subscribe
 
 
 class UserProfileUpdateRequest(BaseModel):
@@ -103,7 +110,13 @@ async def register_user(
         display_name=profile.display_name,
         region=profile.region,
         email_verified=True,
-        is_new_user=True,
+        is_new_user=True,  # Just registered, needs to subscribe
+        # New users have no subscription
+        subscription_status="none",
+        has_active_subscription=False,
+        is_trial=False,
+        trial_ends_at=None,
+        requires_subscription=True,  # Must subscribe to access platform
     )
 
 
@@ -113,13 +126,15 @@ async def get_current_user_profile(
     user: CurrentUser,
 ) -> UserProfileResponse:
     """
-    Get the current authenticated user's profile.
+    Get the current authenticated user's profile with subscription status.
     
-    If the user has authenticated with Firebase but hasn't registered
-    a profile yet, returns basic info with is_new_user=True to indicate
-    they should complete registration.
+    Returns profile data and subscription info for frontend authorization.
+    Frontend should check `requires_subscription` to redirect to checkout if needed.
     
-    Note: For Showdown accounts, use GET /api/showdown-accounts
+    Subscription states:
+    - is_new_user=True → Registration incomplete
+    - requires_subscription=True → Needs to subscribe
+    - has_active_subscription=True → Full platform access
     """
     # Get profile from database
     result = await session.execute(
@@ -135,6 +150,12 @@ async def get_current_user_profile(
             region=profile.region,
             email_verified=user.get("email_verified", False),
             is_new_user=False,
+            # Subscription fields
+            subscription_status=profile.subscription_status,
+            has_active_subscription=profile.has_active_subscription,
+            is_trial=profile.is_trial_active,
+            trial_ends_at=profile.trial_ends_at.isoformat() if profile.trial_ends_at else None,
+            requires_subscription=not profile.has_active_subscription,
         )
     
     # User authenticated but no profile yet
@@ -145,6 +166,12 @@ async def get_current_user_profile(
         region=None,
         email_verified=user.get("email_verified", False),
         is_new_user=True,  # Frontend should redirect to complete registration
+        # No subscription for new users
+        subscription_status="none",
+        has_active_subscription=False,
+        is_trial=False,
+        trial_ends_at=None,
+        requires_subscription=True,
     )
 
 

@@ -13,10 +13,12 @@ from datetime import datetime, date
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
-from core.models.benchmark_teams import BenchmarkTeam
+from core.models.benchmark_teams import BenchmarkTeam, BenchmarkTeamSlot
+from core.models.pokedex import Pokemon, Item, Ability, Type, Move
 
 
 # Google Sheet CSV export URL template
@@ -240,8 +242,11 @@ class BenchmarkService:
         """Parse Pokepaste raw text format."""
         pokemon_list = []
         
+        # Normalize line endings (CRLF -> LF)
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        
         # Split by double newlines (Pokemon separator)
-        blocks = text.strip().split("\n\n")
+        blocks = re.split(r'\n\n+', text.strip())
         
         for block in blocks:
             if not block.strip():
@@ -438,9 +443,271 @@ class BenchmarkService:
     
     async def count_teams(self, regulation: str) -> int:
         """Count teams for a regulation."""
-        from sqlalchemy import func
         result = await self.session.execute(
             select(func.count(BenchmarkTeam.id))
             .where(BenchmarkTeam.regulation == regulation.upper())
         )
         return result.scalar() or 0
+    
+    # -------------------------------------------------------------------------
+    # POKEDEX LOOKUPS
+    # -------------------------------------------------------------------------
+    
+    # Pokemon form name mappings (Pokepaste format -> PokeAPI format)
+    POKEMON_FORM_MAPPINGS = {
+        # Ogerpon forms - Pokepaste doesn't include "mask" suffix
+        "ogerpon-hearthflame": "ogerpon-hearthflame-mask",
+        "ogerpon-wellspring": "ogerpon-wellspring-mask",
+        "ogerpon-cornerstone": "ogerpon-cornerstone-mask",
+        # Indeedee genders
+        "indeedee-f": "indeedee-female",
+        "indeedee-m": "indeedee-male",
+        # Basculegion genders
+        "basculegion-f": "basculegion-female",
+        "basculegion-m": "basculegion-male",
+        # Meowstic genders
+        "meowstic-f": "meowstic-female",
+        "meowstic-m": "meowstic-male",
+        # Oinkologne genders
+        "oinkologne-f": "oinkologne-female",
+        "oinkologne-m": "oinkologne-male",
+        # Toxtricity forms
+        "toxtricity-low-key": "toxtricity-low-key",
+        "toxtricity-amped": "toxtricity-amped",
+        # Urshifu forms
+        "urshifu-rapid-strike": "urshifu-rapid-strike",
+        "urshifu-single-strike": "urshifu-single-strike",
+        # Terapagos forms
+        "terapagos-terastal": "terapagos-terastal",
+        "terapagos-stellar": "terapagos-stellar",
+        # Lycanroc forms
+        "lycanroc-dusk": "lycanroc-dusk",
+        "lycanroc-midnight": "lycanroc-midnight",
+        # Wormadam forms
+        "wormadam-sandy": "wormadam-sandy",
+        "wormadam-trash": "wormadam-trash",
+        # Rotom forms
+        "rotom-wash": "rotom-wash",
+        "rotom-heat": "rotom-heat",
+        "rotom-frost": "rotom-frost",
+        "rotom-fan": "rotom-fan",
+        "rotom-mow": "rotom-mow",
+        # Genies - base form maps to incarnate
+        "tornadus": "tornadus-incarnate",
+        "thundurus": "thundurus-incarnate",
+        "landorus": "landorus-incarnate",
+        "enamorus": "enamorus-incarnate",
+        # Therian forms
+        "thundurus-therian": "thundurus-therian",
+        "tornadus-therian": "tornadus-therian",
+        "landorus-therian": "landorus-therian",
+        "enamorus-therian": "enamorus-therian",
+        # Calyrex forms
+        "calyrex-ice": "calyrex-ice-rider",
+        "calyrex-shadow": "calyrex-shadow-rider",
+        # Kyurem forms
+        "kyurem-black": "kyurem-black",
+        "kyurem-white": "kyurem-white",
+    }
+    
+    def _normalize_name(self, name: str) -> str:
+        """Normalize Pokemon/item/move names for database lookup."""
+        if not name:
+            return ""
+        # Convert to lowercase, replace spaces with hyphens
+        normalized = name.lower().strip()
+        normalized = normalized.replace(" ", "-")
+        normalized = normalized.replace("'", "")
+        normalized = normalized.replace(".", "")
+        normalized = normalized.replace(":", "")
+        # Remove gender markers in parentheses like "(F)" or "(M)"
+        normalized = re.sub(r'\(-?[fm]-?\)', '', normalized)
+        # Handle remaining parentheses
+        normalized = normalized.replace("(", "-").replace(")", "")
+        # Clean up double hyphens and trailing hyphens
+        normalized = re.sub(r'-+', '-', normalized)
+        normalized = normalized.strip('-')
+        return normalized
+    
+    def _normalize_pokemon_name(self, species: str) -> str:
+        """Normalize Pokemon name with form mappings."""
+        normalized = self._normalize_name(species)
+        # Apply form mappings
+        return self.POKEMON_FORM_MAPPINGS.get(normalized, normalized)
+    
+    async def _lookup_pokemon(self, species: str) -> int | None:
+        """Look up Pokemon ID by species name."""
+        normalized = self._normalize_pokemon_name(species)
+        result = await self.session.execute(
+            select(Pokemon.id).where(Pokemon.name == normalized)
+        )
+        return result.scalar_one_or_none()
+    
+    async def _lookup_item(self, item_name: str) -> int | None:
+        """Look up Item ID by name."""
+        normalized = self._normalize_name(item_name)
+        result = await self.session.execute(
+            select(Item.id).where(Item.name == normalized)
+        )
+        return result.scalar_one_or_none()
+    
+    async def _lookup_ability(self, ability_name: str) -> int | None:
+        """Look up Ability ID by name."""
+        normalized = self._normalize_name(ability_name)
+        result = await self.session.execute(
+            select(Ability.id).where(Ability.name == normalized)
+        )
+        return result.scalar_one_or_none()
+    
+    async def _lookup_type(self, type_name: str) -> int | None:
+        """Look up Type ID by name."""
+        normalized = self._normalize_name(type_name)
+        result = await self.session.execute(
+            select(Type.id).where(Type.name == normalized)
+        )
+        return result.scalar_one_or_none()
+    
+    async def _lookup_move(self, move_name: str) -> int | None:
+        """Look up Move ID by name."""
+        normalized = self._normalize_name(move_name)
+        result = await self.session.execute(
+            select(Move.id).where(Move.name == normalized)
+        )
+        return result.scalar_one_or_none()
+    
+    # -------------------------------------------------------------------------
+    # SLOT CREATION
+    # -------------------------------------------------------------------------
+    
+    async def parse_and_create_slots(self, team: BenchmarkTeam) -> int:
+        """
+        Parse team's Pokepaste URL and create BenchmarkTeamSlot records.
+        
+        Returns number of slots created.
+        """
+        if not team.pokepaste_url:
+            return 0
+        
+        # Parse Pokepaste
+        pokemon_list = await self.parse_pokepaste(team.pokepaste_url)
+        if not pokemon_list:
+            return 0
+        
+        # Clear existing slots
+        await self.session.execute(
+            select(BenchmarkTeamSlot)
+            .where(BenchmarkTeamSlot.benchmark_team_id == team.id)
+        )
+        # Delete existing slots for re-parsing
+        from sqlalchemy import delete
+        await self.session.execute(
+            delete(BenchmarkTeamSlot).where(BenchmarkTeamSlot.benchmark_team_id == team.id)
+        )
+        
+        slots_created = 0
+        has_evs = False
+        
+        for idx, poke_data in enumerate(pokemon_list, start=1):
+            # Lookup Pokedex IDs
+            pokemon_id = await self._lookup_pokemon(poke_data.get("species", ""))
+            if not pokemon_id:
+                continue  # Skip if Pokemon not found in Pokedex
+            
+            item_id = None
+            if poke_data.get("item"):
+                item_id = await self._lookup_item(poke_data["item"])
+            
+            ability_id = None
+            if poke_data.get("ability"):
+                ability_id = await self._lookup_ability(poke_data["ability"])
+            
+            tera_type_id = None
+            if poke_data.get("tera_type"):
+                tera_type_id = await self._lookup_type(poke_data["tera_type"])
+            
+            # Lookup moves
+            moves = poke_data.get("moves", [])
+            move1_id = await self._lookup_move(moves[0]) if len(moves) > 0 else None
+            move2_id = await self._lookup_move(moves[1]) if len(moves) > 1 else None
+            move3_id = await self._lookup_move(moves[2]) if len(moves) > 2 else None
+            move4_id = await self._lookup_move(moves[3]) if len(moves) > 3 else None
+            
+            # Create slot
+            slot = BenchmarkTeamSlot(
+                benchmark_team_id=team.id,
+                slot_index=idx,
+                pokemon_id=pokemon_id,
+                item_id=item_id,
+                ability_id=ability_id,
+                tera_type_id=tera_type_id,
+                move1_id=move1_id,
+                move2_id=move2_id,
+                move3_id=move3_id,
+                move4_id=move4_id,
+                nature=poke_data.get("nature"),
+                evs=poke_data.get("evs", {}),
+                ivs=poke_data.get("ivs", {}),
+                nickname=poke_data.get("nickname"),
+            )
+            
+            self.session.add(slot)
+            slots_created += 1
+            
+            # Check if EVs are defined
+            if poke_data.get("evs"):
+                has_evs = True
+        
+        # Update team status
+        team.is_parsed = True
+        team.has_ev_spreads = has_evs
+        team.updated_at = datetime.utcnow()
+        
+        await self.session.commit()
+        return slots_created
+    
+    async def get_team_with_slots(self, team_id: UUID) -> BenchmarkTeam | None:
+        """Get a benchmark team with all slots loaded."""
+        result = await self.session.execute(
+            select(BenchmarkTeam)
+            .where(BenchmarkTeam.id == team_id)
+            .options(
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.pokemon),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.item),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.ability),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.tera_type),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.move1).selectinload(Move.type),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.move2).selectinload(Move.type),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.move3).selectinload(Move.type),
+                selectinload(BenchmarkTeam.slots).selectinload(BenchmarkTeamSlot.move4).selectinload(Move.type),
+            )
+        )
+        return result.scalar_one_or_none()
+    
+    async def get_teams_with_slots(
+        self,
+        regulation: str,
+        limit: int = 50,
+        offset: int = 0,
+        parsed_only: bool = True,
+    ) -> list[BenchmarkTeam]:
+        """Get benchmark teams with slots for a regulation."""
+        from sqlalchemy.orm import subqueryload
+        
+        query = (
+            select(BenchmarkTeam)
+            .where(BenchmarkTeam.regulation == regulation.upper())
+            .options(
+                selectinload(BenchmarkTeam.slots)
+                .selectinload(BenchmarkTeamSlot.pokemon),
+                selectinload(BenchmarkTeam.slots)
+                .selectinload(BenchmarkTeamSlot.item),
+            )
+            .order_by(BenchmarkTeam.date_shared.desc())
+            .offset(offset)
+            .limit(limit)
+        )
+        if parsed_only:
+            query = query.where(BenchmarkTeam.is_parsed == True)
+        
+        result = await self.session.execute(query)
+        return result.scalars().all()

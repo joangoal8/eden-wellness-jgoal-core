@@ -10,6 +10,8 @@ from core.routers.pokedex import router as pokedex_router
 from core.routers.benchmarks import router as benchmarks_router
 from core.routers.subscriptions import router as subscriptions_router
 from core.routers.subscriptions import webhook_router
+from core.routers.damage import router as damage_router
+from core.routers.meta import router as meta_router
 
 __all__ = [
     "replays_router",
@@ -23,6 +25,8 @@ __all__ = [
     "benchmarks_router",
     "subscriptions_router",
     "webhook_router",
+    "damage_router",
+    "meta_router",
 ]
 
 

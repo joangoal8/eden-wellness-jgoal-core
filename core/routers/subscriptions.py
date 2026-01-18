@@ -192,6 +192,7 @@ async def create_checkout_session(
             email=user.get("email", ""),
             price_id=offer.stripe_price_id,
             trial_days=offer.trial_days,
+            tier=offer.tier,
         )
     except Exception as e:
         raise HTTPException(

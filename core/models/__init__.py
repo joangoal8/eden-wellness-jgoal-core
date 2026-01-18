@@ -7,7 +7,7 @@ from core.models.battle_state import (
     ReplayPokemonInstance, ReplayTurnState, ReplayTurnPokemonState,
     ReplayTrainingRow
 )
-from core.models.benchmark_teams import BenchmarkTeam
+from core.models.benchmark_teams import BenchmarkTeam, BenchmarkTeamSlot
 from core.models.subscription_offer import SubscriptionOffer
 
 __all__ = [
@@ -15,6 +15,6 @@ __all__ = [
     "Replay", "BattleEvent",
     "ReplayRawLog", "ReplayEvent", "ReplayPokemonRoster",
     "ReplayPokemonInstance", "ReplayTurnState", "ReplayTurnPokemonState",
-    "ReplayTrainingRow", "BenchmarkTeam", "SubscriptionOffer"
+    "ReplayTrainingRow", "BenchmarkTeam", "BenchmarkTeamSlot", "SubscriptionOffer"
 ]
 

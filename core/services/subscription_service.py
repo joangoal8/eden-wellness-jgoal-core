@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
 from core.models.user import UserProfile
+from core.models.subscription_offer import SubscriptionOffer
 
 settings = get_settings()
 
@@ -64,6 +65,7 @@ class SubscriptionService:
         email: str,
         price_id: str | None = None,
         trial_days: int | None = None,
+        tier: str = "pro",
         success_url: str | None = None,
         cancel_url: str | None = None,
     ) -> dict[str, str]:
@@ -75,6 +77,7 @@ class SubscriptionService:
             email: User's email
             price_id: Stripe price ID (from offer or settings fallback)
             trial_days: Trial period in days (from offer or settings fallback)
+            tier: Subscription tier (pro, premium, enterprise)
             success_url: Custom success redirect URL
             cancel_url: Custom cancel redirect URL
         
@@ -94,7 +97,7 @@ class SubscriptionService:
         success = success_url or f"{frontend}/subscription/success?session_id={{CHECKOUT_SESSION_ID}}"
         cancel = cancel_url or f"{frontend}/subscription/cancel"
         
-        # Create checkout session
+        # Create checkout session with tier in metadata
         session = stripe.checkout.Session.create(
             customer=customer_id,
             payment_method_types=["card"],
@@ -107,6 +110,7 @@ class SubscriptionService:
                 "trial_period_days": actual_trial_days,
                 "metadata": {
                     "firebase_uid": user_profile.uid,
+                    "tier": tier,
                 }
             },
             success_url=success,
@@ -211,6 +215,26 @@ class SubscriptionService:
         profile.subscription_id = subscription.get("id")
         profile.subscription_status = subscription.get("status", "none")
         
+        # Get tier from metadata or lookup by price
+        metadata = subscription.get("metadata", {})
+        tier = metadata.get("tier")
+        
+        if not tier:
+            # Fallback: lookup tier by price_id from subscription items
+            items = subscription.get("items", {}).get("data", [])
+            if items:
+                price_id = items[0].get("price", {}).get("id")
+                if price_id:
+                    offer_result = await self.session.execute(
+                        select(SubscriptionOffer).where(SubscriptionOffer.stripe_price_id == price_id)
+                    )
+                    offer = offer_result.scalar_one_or_none()
+                    if offer:
+                        tier = offer.tier
+        
+        if tier:
+            profile.subscription_tier = tier
+        
         # Trial end
         trial_end = subscription.get("trial_end")
         if trial_end:
@@ -228,6 +252,7 @@ class SubscriptionService:
             "handled": True,
             "user_uid": profile.uid,
             "status": profile.subscription_status,
+            "tier": profile.subscription_tier,
         }
     
     async def _handle_subscription_deleted(self, subscription: dict) -> dict[str, Any]:

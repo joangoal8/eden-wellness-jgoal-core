@@ -45,7 +45,7 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000,https://goalytics.vercel.app,https://goalitycs-web.vercel.app"
     
     # Frontend URLs (for Stripe redirects)
-    frontend_url: str = "https://goalytics.vercel.app"
+    frontend_url: str = "https://goalitycs-web.vercel.app"
     
     # Environment
     environment: Literal["development", "staging", "production"] = "development"

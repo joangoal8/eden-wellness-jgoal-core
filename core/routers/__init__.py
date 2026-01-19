@@ -12,6 +12,7 @@ from core.routers.subscriptions import router as subscriptions_router
 from core.routers.subscriptions import webhook_router
 from core.routers.damage import router as damage_router
 from core.routers.meta import router as meta_router
+from core.routers.recommendations import router as recommendations_router
 
 __all__ = [
     "replays_router",
@@ -27,6 +28,7 @@ __all__ = [
     "webhook_router",
     "damage_router",
     "meta_router",
+    "recommendations_router",
 ]
 
 

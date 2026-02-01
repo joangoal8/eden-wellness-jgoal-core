@@ -18,6 +18,90 @@ from .type_chart import get_type_effectiveness, get_stab_modifier
 
 
 # =============================================================================
+# NATURE MODIFIERS
+# =============================================================================
+
+NATURES = {
+    # Neutral natures
+    "hardy": {}, "docile": {}, "serious": {}, "bashful": {}, "quirky": {},
+    # Atk boosting
+    "lonely": {"atk": 1.1, "def": 0.9},
+    "brave": {"atk": 1.1, "spe": 0.9},
+    "adamant": {"atk": 1.1, "spa": 0.9},
+    "naughty": {"atk": 1.1, "spd": 0.9},
+    # Def boosting
+    "bold": {"def": 1.1, "atk": 0.9},
+    "relaxed": {"def": 1.1, "spe": 0.9},
+    "impish": {"def": 1.1, "spa": 0.9},
+    "lax": {"def": 1.1, "spd": 0.9},
+    # SpA boosting
+    "modest": {"spa": 1.1, "atk": 0.9},
+    "mild": {"spa": 1.1, "def": 0.9},
+    "quiet": {"spa": 1.1, "spe": 0.9},
+    "rash": {"spa": 1.1, "spd": 0.9},
+    # SpD boosting
+    "calm": {"spd": 1.1, "atk": 0.9},
+    "gentle": {"spd": 1.1, "def": 0.9},
+    "sassy": {"spd": 1.1, "spe": 0.9},
+    "careful": {"spd": 1.1, "spa": 0.9},
+    # Spe boosting
+    "timid": {"spe": 1.1, "atk": 0.9},
+    "hasty": {"spe": 1.1, "def": 0.9},
+    "jolly": {"spe": 1.1, "spa": 0.9},
+    "naive": {"spe": 1.1, "spd": 0.9},
+}
+
+
+def get_nature_modifier(nature: str | None, stat: str) -> float:
+    """Get nature modifier for a stat (1.0, 1.1, or 0.9)."""
+    if not nature:
+        return 1.0
+    nature_lower = nature.lower()
+    if nature_lower not in NATURES:
+        return 1.0
+    return NATURES[nature_lower].get(stat, 1.0)
+
+
+def calc_stat(base: int, ev: int, iv: int, level: int, nature_mod: float) -> int:
+    """Calculate a non-HP stat value (Gen 3+ formula)."""
+    return math.floor(((2 * base + iv + math.floor(ev / 4)) * level / 100 + 5) * nature_mod)
+
+
+def calc_hp(base: int, ev: int, iv: int, level: int) -> int:
+    """Calculate HP stat value (Gen 3+ formula)."""
+    # Shedinja special case
+    if base == 1:
+        return 1
+    return math.floor((2 * base + iv + math.floor(ev / 4)) * level / 100) + level + 10
+
+
+def calculate_all_stats(
+    base_stats: dict[str, int],
+    evs: dict[str, int],
+    ivs: dict[str, int],
+    level: int,
+    nature: str | None
+) -> dict[str, int]:
+    """Calculate all final stats from base stats, EVs, IVs, and nature."""
+    # Default IVs to 31
+    default_ivs = {"hp": 31, "atk": 31, "def": 31, "spa": 31, "spd": 31, "spe": 31}
+    final_ivs = {**default_ivs, **ivs}
+    
+    # Default EVs to 0
+    default_evs = {"hp": 0, "atk": 0, "def": 0, "spa": 0, "spd": 0, "spe": 0}
+    final_evs = {**default_evs, **evs}
+    
+    return {
+        "hp": calc_hp(base_stats.get("hp", 100), final_evs["hp"], final_ivs["hp"], level),
+        "atk": calc_stat(base_stats.get("atk", 100), final_evs["atk"], final_ivs["atk"], level, get_nature_modifier(nature, "atk")),
+        "def": calc_stat(base_stats.get("def", 100), final_evs["def"], final_ivs["def"], level, get_nature_modifier(nature, "def")),
+        "spa": calc_stat(base_stats.get("spa", 100), final_evs["spa"], final_ivs["spa"], level, get_nature_modifier(nature, "spa")),
+        "spd": calc_stat(base_stats.get("spd", 100), final_evs["spd"], final_ivs["spd"], level, get_nature_modifier(nature, "spd")),
+        "spe": calc_stat(base_stats.get("spe", 100), final_evs["spe"], final_ivs["spe"], level, get_nature_modifier(nature, "spe")),
+    }
+
+
+# =============================================================================
 # DATA CLASSES
 # =============================================================================
 

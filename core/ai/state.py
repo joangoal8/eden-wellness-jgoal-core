@@ -15,7 +15,7 @@ class AgentState(TypedDict):
     """
     Base state for LangGraph agents.
     
-    This state is shared across all Goalytics agents, enabling:
+    This state is shared across all Eden agents, enabling:
     - Multi-agent workflows
     - State handoffs between agents
     - Consistent conversation tracking
@@ -28,25 +28,3 @@ class AgentState(TypedDict):
     messages: Annotated[list, add_messages]
     session_id: str
     user_id: str | None
-
-
-class AnalyticsState(AgentState):
-    """
-    Extended state for analytics-focused agents.
-    
-    Includes additional context for replay/team analysis workflows.
-    """
-    current_replay_id: str | None
-    current_team_id: str | None
-    analysis_context: dict | None
-
-
-class MatchupState(AgentState):
-    """
-    Extended state for matchup prediction agents.
-    
-    Tracks opponent information for lead prediction workflows.
-    """
-    opponent_team: list[str] | None
-    my_team: list[str] | None
-    format: str | None

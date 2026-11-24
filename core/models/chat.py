@@ -13,7 +13,7 @@ class Conversation(SQLModel, table=True):
     """
     Represents a persistent chat conversation (Topic/Thread).
     """
-    __tablename__ = "conversations"
+    __tablename__ = "eden_conversations"
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: str = Field(index=True)  # Firebase UID
@@ -29,10 +29,10 @@ class ChatMessage(SQLModel, table=True):
     """
     Individual message within a conversation.
     """
-    __tablename__ = "chat_messages"
+    __tablename__ = "eden_chat_messages"
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
-    conversation_id: UUID = Field(foreign_key="conversations.id", index=True)
+    conversation_id: UUID = Field(foreign_key="eden_conversations.id", index=True)
     role: str = Field(..., description="user, assistant, or system")
     content: str = Field(sa_column=Column(Text))
     

@@ -5,12 +5,12 @@ Configured for Supabase PostgreSQL.
 from collections.abc import AsyncGenerator
 from functools import lru_cache
 
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from sqlmodel import SQLModel
 
 from core.config import get_settings
 # Import models to register them with SQLModel metadata
-from core.models import user, replay, team, chat, pokedex
+from core.models import user, chat
 
 
 def get_database_url() -> str:
@@ -59,11 +59,11 @@ def get_async_session_maker():
     )
 
 
-async def init_db() -> None:
-    """Initialize database tables (for development only)."""
+async def check_db_connection() -> None:
+    """Check connectivity. The database is shared, so schema changes only go through Alembic."""
     engine = get_engine()
-    async with engine.begin() as conn:
-        await conn.run_sync(SQLModel.metadata.create_all)
+    async with engine.connect() as conn:
+        await conn.execute(text("SELECT 1"))
 
 
 async def get_session() -> AsyncGenerator[AsyncSession, None]:

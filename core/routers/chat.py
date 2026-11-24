@@ -10,7 +10,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from core.services.langchain_agent import GoalyticsAgent
+from core.services.langchain_agent import EdenAgent
 from core.utils.dependencies import CurrentUser, DBSession
 
 

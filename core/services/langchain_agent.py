@@ -1,5 +1,5 @@
 """
-LangChain Agent Service - Model-agnostic AI agent with tools for gaming analytics.
+LangChain Agent Service - Model-agnostic AI agent for the Eden wellness coach.
 Supports OpenAI, Anthropic Claude, and Google Gemini.
 
 Architecture follows clean code principles:
@@ -9,127 +9,18 @@ Architecture follows clean code principles:
 """
 from typing import Any, AsyncGenerator, Literal
 from uuid import uuid4
-import json
 
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
-from langchain_core.tools import tool
 from langchain_core.language_models import BaseChatModel
 from langgraph.graph import StateGraph, END
 from langgraph.prebuilt import ToolNode
 
 from core.config import get_settings
 from core.ai.state import AgentState
-from core.ai.prompts import GOALYTICS_SYSTEM_PROMPT
+from core.ai.prompts import EDEN_SYSTEM_PROMPT
 from core.ai.base import BaseAgent, AgentFactory
 
 settings = get_settings()
-
-
-# ============================================================================
-# TOOLS (Placeholder implementations - will connect to real services)
-# ============================================================================
-
-@tool
-def get_user_replays(
-    limit: int = 5,
-    format: str | None = None,
-    opponent: str | None = None
-) -> str:
-    """Fetch the user's recent battle replays.
-    
-    Args:
-        limit: Maximum number of replays to fetch (default 5)
-        format: Filter by battle format (e.g., 'gen9vgc2026regf')
-        opponent: Filter by opponent name
-    
-    Returns:
-        JSON string with replay summaries
-    """
-    # TODO: Connect to actual ReplayService
-    return json.dumps({
-        "replays": [
-            {
-                "id": "example-1",
-                "format": "gen9vgc2026regf",
-                "opponent": "ExamplePlayer",
-                "result": "win",
-                "turns": 12,
-                "my_leads": ["Incineroar", "Rillaboom"],
-                "opponent_leads": ["Flutter Mane", "Urshifu"],
-            }
-        ],
-        "total": 1,
-        "note": "This is placeholder data. Connect to ReplayService for real data."
-    })
-
-
-@tool
-def get_replay_analysis(replay_id: str) -> str:
-    """Get detailed analysis of a specific replay.
-    
-    Args:
-        replay_id: The ID of the replay to analyze
-    
-    Returns:
-        JSON string with detailed replay data including turn logs
-    """
-    # TODO: Connect to actual ReplayService
-    return json.dumps({
-        "replay_id": replay_id,
-        "format": "gen9vgc2026regf",
-        "turns": 12,
-        "winner": "p1",
-        "key_moments": [
-            {"turn": 1, "event": "Fake Out on Flutter Mane prevented setup"},
-            {"turn": 5, "event": "Rillaboom Tera Fire to survive Incineroar Flare Blitz"},
-        ],
-        "note": "Placeholder analysis. Connect to ReplayService for real data."
-    })
-
-
-@tool
-def get_team_analysis(team_name: str | None = None) -> str:
-    """Analyze the user's team composition for strengths and weaknesses.
-    
-    Args:
-        team_name: Name of the team to analyze (uses most recent if not specified)
-    
-    Returns:
-        JSON string with team analysis
-    """
-    # TODO: Connect to actual TeamService
-    return json.dumps({
-        "team_name": team_name or "Current Team",
-        "pokemon": [
-            {"species": "Incineroar", "role": "Support/Pivot"},
-            {"species": "Rillaboom", "role": "Terrain Control"},
-            {"species": "Urshifu-Rapid-Strike", "role": "Physical Sweeper"},
-            {"species": "Flutter Mane", "role": "Special Attacker"},
-        ],
-        "type_weaknesses": ["Ground", "Rock"],
-        "speed_control": ["Tailwind via Whimsicott"],
-        "note": "Placeholder. Connect to TeamService for real analysis."
-    })
-
-
-@tool  
-def get_matchup_stats(opponent_pokemon: list[str]) -> str:
-    """Get historical win rates against specific Pokémon or team archetypes.
-    
-    Args:
-        opponent_pokemon: List of opponent Pokémon to check matchup data for
-    
-    Returns:
-        JSON string with matchup statistics
-    """
-    # TODO: Connect to actual AnalyticsService
-    return json.dumps({
-        "opponent_core": opponent_pokemon,
-        "games_played": 15,
-        "win_rate": 0.67,
-        "common_leads_against": ["Incineroar", "Rillaboom"],
-        "note": "Placeholder stats. Connect to AnalyticsService for real data."
-    })
 
 
 # ============================================================================
@@ -188,9 +79,9 @@ def create_chat_model(
 # LANGGRAPH AGENT IMPLEMENTATION
 # ============================================================================
 
-class GoalyticsAgent(BaseAgent):
+class EdenAgent(BaseAgent):
     """
-    LangGraph-based AI agent for Goalytics.
+    LangGraph-based AI agent for Eden.
     
     Implements the BaseAgent interface using LangChain/LangGraph framework.
     Supports multiple LLM providers (OpenAI, Anthropic, Gemini).
@@ -204,13 +95,13 @@ class GoalyticsAgent(BaseAgent):
         self._provider = provider
         self._model = model
         self.llm = create_chat_model(provider, model)
-        self.tools = [get_user_replays, get_replay_analysis, get_team_analysis, get_matchup_stats]
-        self.llm_with_tools = self.llm.bind_tools(self.tools)
+        self.tools = []
+        self.llm_with_tools = self.llm.bind_tools(self.tools) if self.tools else self.llm
         self.graph = self._build_graph()
     
     @property
     def name(self) -> str:
-        return "Goalytics AI"
+        return "Eden AI"
     
     @property
     def framework(self) -> str:
@@ -233,7 +124,7 @@ class GoalyticsAgent(BaseAgent):
             messages = state["messages"]
             
             # Prepend system message
-            full_messages = [SystemMessage(content=GOALYTICS_SYSTEM_PROMPT)] + messages
+            full_messages = [SystemMessage(content=EDEN_SYSTEM_PROMPT)] + messages
             
             response = self.llm_with_tools.invoke(full_messages)
             return {"messages": [response]}
@@ -243,18 +134,22 @@ class GoalyticsAgent(BaseAgent):
         
         # Add nodes
         workflow.add_node("agent", call_model)
-        workflow.add_node("tools", ToolNode(self.tools))
+        if self.tools:
+            workflow.add_node("tools", ToolNode(self.tools))
         
         # Set entry point
         workflow.set_entry_point("agent")
         
         # Add edges
-        workflow.add_conditional_edges(
-            "agent",
-            should_continue,
-            {"tools": "tools", "end": END}
-        )
-        workflow.add_edge("tools", "agent")
+        if self.tools:
+            workflow.add_conditional_edges(
+                "agent",
+                should_continue,
+                {"tools": "tools", "end": END}
+            )
+            workflow.add_edge("tools", "agent")
+        else:
+            workflow.add_edge("agent", END)
         
         return workflow.compile()
     
@@ -336,4 +231,4 @@ class GoalyticsAgent(BaseAgent):
 # ============================================================================
 
 # Register this agent implementation with the factory
-AgentFactory.register("langchain", GoalyticsAgent)
+AgentFactory.register("langchain", EdenAgent)

@@ -6,23 +6,38 @@ Firebase handles authentication. This handles:
 2. Email verification checks for email+password auth
 3. Profile updates
 """
+from datetime import datetime
 from typing import Any
+from zoneinfo import available_timezones
 
 from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
 from core.models.user import UserProfile
+from core.models.wellness import WellnessProfile
 from core.services.auth import firebase_auth, get_user_by_uid
 from core.utils.dependencies import CurrentUser, DBSession
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+LocaleCode = Field(default=None, pattern=r"^[a-z]{2,3}(-[A-Z]{2})?$", examples=["es-ES"])
+
+
 class UserRegistrationRequest(BaseModel):
     """Request to register/create user profile after Firebase auth."""
     display_name: str | None = None
     region: str | None = None
+    timezone: str | None = Field(default=None, examples=["Europe/Madrid"])
+    locale: str | None = LocaleCode
+
+    @field_validator("timezone")
+    @classmethod
+    def check_timezone(cls, value: str | None) -> str | None:
+        if value is not None and value not in available_timezones():
+            raise ValueError("timezone must be an IANA name, e.g. Europe/Madrid")
+        return value
 
 
 class UserProfileResponse(BaseModel):
@@ -31,14 +46,15 @@ class UserProfileResponse(BaseModel):
     email: str | None = None
     display_name: str | None = None
     region: str | None = None
+    timezone: str | None = None
+    locale: str | None = None
     email_verified: bool = False
     is_new_user: bool = False
+    onboarded: bool = False  # Wellness questionnaire completed
 
 
-class UserProfileUpdateRequest(BaseModel):
-    """Request to update user profile."""
-    display_name: str | None = None
-    region: str | None = None
+class UserProfileUpdateRequest(UserRegistrationRequest):
+    """Request to update user profile. Only provided fields change."""
 
 
 @router.post("/register", response_model=UserProfileResponse, status_code=status.HTTP_201_CREATED)
@@ -87,6 +103,8 @@ async def register_user(
         uid=user["uid"],
         display_name=request.display_name or user.get("name"),
         region=request.region,
+        timezone=request.timezone,
+        locale=request.locale,
     )
     
     session.add(profile)
@@ -98,6 +116,8 @@ async def register_user(
         email=user.get("email"),
         display_name=profile.display_name,
         region=profile.region,
+        timezone=profile.timezone,
+        locale=profile.locale,
         email_verified=True,
         is_new_user=True,
     )
@@ -125,8 +145,11 @@ async def get_current_user_profile(
             email=user.get("email"),
             display_name=profile.display_name,
             region=profile.region,
+            timezone=profile.timezone,
+            locale=profile.locale,
             email_verified=user.get("email_verified", False),
             is_new_user=False,
+            onboarded=await session.get(WellnessProfile, profile.uid) is not None,
         )
     
     # User authenticated but no profile yet
@@ -163,10 +186,9 @@ async def update_profile(
         )
     
     # Update only provided fields
-    if request.display_name is not None:
-        profile.display_name = request.display_name
-    if request.region is not None:
-        profile.region = request.region
+    for field, value in request.model_dump(exclude_unset=True).items():
+        setattr(profile, field, value)
+    profile.updated_at = datetime.utcnow()
     
     await session.commit()
     await session.refresh(profile)
@@ -176,8 +198,11 @@ async def update_profile(
         email=user.get("email"),
         display_name=profile.display_name,
         region=profile.region,
+        timezone=profile.timezone,
+        locale=profile.locale,
         email_verified=user.get("email_verified", False),
         is_new_user=False,
+        onboarded=await session.get(WellnessProfile, profile.uid) is not None,
     )
 
 

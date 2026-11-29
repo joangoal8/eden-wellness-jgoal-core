@@ -1,0 +1,94 @@
+{
+ "A": {
+  "gym": [
+   {
+    "title": "Sentadilla con barra ligera",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-5"
+   },
+   {
+    "title": "Press de banca con mancuernas",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-6"
+   },
+   {
+    "title": "Remo con barra ligera",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-8"
+   },
+   {
+    "title": "Prensa de piernas",
+    "prescription": "3 × 15",
+    "exerciseId": "ex-13"
+   }
+  ],
+  "home": [
+   {
+    "title": "Sentadilla con peso corporal",
+    "prescription": "3 × 15",
+    "exerciseId": "ex-15"
+   },
+   {
+    "title": "Flexiones inclinadas o de rodillas",
+    "prescription": "3 × 10–12",
+    "exerciseId": "ex-16"
+   },
+   {
+    "title": "Remo invertido asistido",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-18"
+   },
+   {
+    "title": "Puente de glúteos",
+    "prescription": "3 × 15",
+    "exerciseId": "ex-21"
+   }
+  ]
+ },
+ "B": {
+  "gym": [
+   {
+    "title": "Peso muerto rumano con mancuernas",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-7"
+   },
+   {
+    "title": "Press militar con mancuernas",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-9"
+   },
+   {
+    "title": "Zancadas con mancuernas",
+    "prescription": "3 × 10 por pierna",
+    "exerciseId": "ex-10"
+   },
+   {
+    "title": "Jalón al pecho",
+    "prescription": "3 × 12",
+    "exerciseId": "ex-14"
+   }
+  ],
+  "home": [
+   {
+    "title": "Sentadilla con peso corporal",
+    "prescription": "3 × 15",
+    "exerciseId": "ex-15"
+   },
+   {
+    "title": "Flexiones inclinadas o de rodillas",
+    "prescription": "3 × 10–12",
+    "exerciseId": "ex-16"
+   },
+   {
+    "title": "Zancadas",
+    "prescription": "3 × 10 por pierna",
+    "exerciseId": "ex-17"
+   },
+   {
+    "title": "Fondos en silla",
+    "prescription": "3 × 10–12",
+    "exerciseId": "ex-19"
+   }
+  ]
+ }
+}

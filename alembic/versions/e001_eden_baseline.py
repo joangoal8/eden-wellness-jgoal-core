@@ -24,9 +24,9 @@ EDEN_TABLES = ("eden_user_profiles", "eden_conversations", "eden_chat_messages")
 def upgrade() -> None:
     op.create_table(
         "eden_user_profiles",
-        sa.Column("uid", sqlmodel.sql.sqltypes.AutoString(length=128), nullable=False),
-        sa.Column("display_name", sqlmodel.sql.sqltypes.AutoString(length=100), nullable=True),
-        sa.Column("region", sqlmodel.sql.sqltypes.AutoString(length=50), nullable=True),
+        sa.Column("uid", sqlmodel.sql.sqltypes.AutoString(), nullable=False),
+        sa.Column("display_name", sqlmodel.sql.sqltypes.AutoString(), nullable=True),
+        sa.Column("region", sqlmodel.sql.sqltypes.AutoString(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=False),
         sa.PrimaryKeyConstraint("uid"),

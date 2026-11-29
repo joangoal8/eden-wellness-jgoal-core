@@ -1,0 +1,350 @@
+[
+ {
+  "id": "vegan-protein-isolate",
+  "title": "Proteína vegetal aislada",
+  "category": "protein",
+  "serving": "1 cacito (30 g)",
+  "nutrition": {
+   "kcal": 115,
+   "protein": 25
+  },
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medical"
+  ],
+  "evidence": {
+   "grade": "strong",
+   "use": "Llegar a tu objetivo diario de proteína",
+   "summary": "Un batido es una forma práctica de completar la proteína del día, útil en dietas vegetarianas y veganas. Lo que más cuenta es el total diario repartido en varias tomas, no el suplemento en sí.",
+   "limits": "No aporta más que la misma proteína en comida. Las mezclas de guisante y arroz tienen un perfil de aminoácidos más completo. Algunas llevan soja: revisa la etiqueta."
+  },
+  "cautionText": "Con enfermedad renal, pacta la proteína total con tu médico o dietista.",
+  "sources": [
+   {
+    "label": "ISSN · Position stand: protein and exercise · 2017",
+    "url": "https://doi.org/10.1186/s12970-017-0177-8"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "whey-isolate",
+  "title": "Proteína de suero aislada (whey)",
+  "category": "protein",
+  "serving": "1 cacito (30 g)",
+  "nutrition": {
+   "kcal": 110,
+   "protein": 25
+  },
+  "caffeineMg": 0,
+  "diet": "vegetarian",
+  "allergens": [
+   "milk"
+  ],
+  "cautions": [
+   "medical"
+  ],
+  "evidence": {
+   "grade": "strong",
+   "use": "Llegar a tu objetivo diario de proteína",
+   "summary": "Proteína láctea de absorción rápida y rica en leucina. Útil para completar la proteína del día.",
+   "limits": "Contiene leche. No aporta más que la misma proteína en comida."
+  },
+  "cautionText": "Con enfermedad renal, pacta la proteína total con tu médico o dietista.",
+  "sources": [
+   {
+    "label": "ISSN · Position stand: protein and exercise · 2017",
+    "url": "https://doi.org/10.1186/s12970-017-0177-8"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "creatine",
+  "title": "Creatina monohidrato",
+  "category": "performance",
+  "serving": "3–5 g",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medical"
+  ],
+  "evidence": {
+   "grade": "strong",
+   "use": "Fuerza y masa muscular junto con entrenamiento de fuerza",
+   "summary": "Uno de los suplementos deportivos más estudiados. Con entrenamiento de fuerza mejora el rendimiento en esfuerzos cortos e intensos. Quien no come carne suele partir de reservas más bajas.",
+   "limits": "Sin entrenamiento el efecto es pequeño. Es normal ganar algo de peso por agua. No hace falta una fase de carga."
+  },
+  "cautionText": "Con enfermedad renal, consúltalo antes con tu médico.",
+  "sources": [
+   {
+    "label": "ISSN · Position stand: creatine · 2017",
+    "url": "https://doi.org/10.1186/s12970-017-0173-z"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "vitamin-b12",
+  "title": "Vitamina B12",
+  "category": "micronutrient",
+  "serving": "1 comprimido",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [],
+  "evidence": {
+   "grade": "strong",
+   "use": "Evitar la deficiencia en dietas vegetarianas y veganas",
+   "summary": "La B12 está casi solo en alimentos de origen animal. En una dieta vegana es imprescindible suplementarla o tomar alimentos enriquecidos, y en una vegetariana suele recomendarse.",
+   "limits": "La dosis depende de si se toma a diario o semanalmente: síguela de un profesional o de la etiqueta."
+  },
+  "cautionText": null,
+  "sources": [
+   {
+    "label": "NIH ODS · Vitamin B12",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "vitamin-d3",
+  "title": "Vitamina D3",
+  "category": "micronutrient",
+  "serving": "1 cápsula o gotas",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medical"
+  ],
+  "evidence": {
+   "grade": "moderate",
+   "use": "Corregir o prevenir niveles bajos",
+   "summary": "Útil cuando hay poca exposición al sol o niveles bajos medidos. La D3 de liquen es apta para veganos.",
+   "limits": "En personas con niveles normales no se ha demostrado que prevenga enfermedades. En exceso se acumula: no superes la dosis pactada."
+  },
+  "cautionText": "Con enfermedad renal o problemas de calcio, consúltalo con tu médico.",
+  "sources": [
+   {
+    "label": "NIH ODS · Vitamin D",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "omega-3-algae",
+  "title": "Omega-3 de algas (EPA y DHA)",
+  "category": "micronutrient",
+  "serving": "1–2 cápsulas",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medication"
+  ],
+  "evidence": {
+   "grade": "limited",
+   "use": "Aportar EPA y DHA sin comer pescado",
+   "summary": "Las algas son la fuente vegetal directa de EPA y DHA, que de otro modo vienen sobre todo del pescado azul.",
+   "limits": "En personas sanas, los ensayos no muestran de forma consistente que prevenga enfermedad cardiovascular."
+  },
+  "cautionText": "Con anticoagulantes, coméntalo con tu médico: a dosis altas puede aumentar el sangrado.",
+  "sources": [
+   {
+    "label": "NIH ODS · Omega-3 fatty acids",
+    "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "magnesium",
+  "title": "Magnesio",
+  "category": "micronutrient",
+  "serving": "1 comprimido",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medical",
+   "medication"
+  ],
+  "evidence": {
+   "grade": "limited",
+   "use": "Completar una ingesta baja",
+   "summary": "Legumbres, frutos secos, semillas y cereales integrales ya aportan magnesio. El suplemento ayuda si la dieta se queda corta.",
+   "limits": "La evidencia para dormir mejor o reducir el estrés es escasa. En dosis altas puede causar molestias digestivas."
+  },
+  "cautionText": "Con enfermedad renal o si tomas antibióticos o medicación para los huesos, consúltalo antes.",
+  "sources": [
+   {
+    "label": "NIH ODS · Magnesium",
+    "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "turmeric",
+  "title": "Cúrcuma o curcumina",
+  "category": "botanical",
+  "serving": "1 cápsula",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medication",
+   "pregnancy",
+   "medical"
+  ],
+  "evidence": {
+   "grade": "limited",
+   "use": "Dolor articular",
+   "summary": "Algunos ensayos pequeños sugieren alivio del dolor de rodilla. Como especia en la comida es segura.",
+   "limits": "La curcumina se absorbe poco. Se han descrito casos de daño hepático con suplementos concentrados."
+  },
+  "cautionText": "Con anticoagulantes, problemas de vesícula o hígado, o en embarazo, consúltalo antes de tomarla en suplemento.",
+  "sources": [
+   {
+    "label": "NCCIH · Turmeric",
+    "url": "https://www.nccih.nih.gov/health/turmeric"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "ginger",
+  "title": "Jengibre",
+  "category": "botanical",
+  "serving": "1 infusión o cápsula",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medication",
+   "pregnancy"
+  ],
+  "evidence": {
+   "grade": "moderate",
+   "use": "Náuseas",
+   "summary": "Es lo que mejor respaldan los estudios: puede aliviar algunas náuseas. En la comida o en infusión es seguro.",
+   "limits": "Para inflamación o dolor muscular la evidencia es limitada."
+  },
+  "cautionText": "Con anticoagulantes, o en embarazo si es en suplemento, coméntalo con tu médico.",
+  "sources": [
+   {
+    "label": "NCCIH · Ginger",
+    "url": "https://www.nccih.nih.gov/health/ginger"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "matcha",
+  "title": "Té matcha",
+  "category": "beverage",
+  "serving": "1 cucharadita (unos 2 g)",
+  "nutrition": null,
+  "caffeineMg": 60,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "pregnancy"
+  ],
+  "evidence": {
+   "grade": "limited",
+   "use": "Energía y concentración",
+   "summary": "Aporta cafeína y L-teanina. Mucha gente lo nota como un efecto más suave que el del café.",
+   "limits": "La cafeína varía mucho según la marca y la cantidad. EFSA considera seguros hasta 400 mg de cafeína al día en adultos sanos (200 mg en embarazo). Tomada a menos de unas 8 horas de acostarte puede acortar el sueño."
+  },
+  "cautionText": "En embarazo, cuenta su cafeína en el límite diario de 200 mg.",
+  "sources": [
+   {
+    "label": "NCCIH · Green tea",
+    "url": "https://www.nccih.nih.gov/health/green-tea"
+   },
+   {
+    "label": "EFSA · Scientific opinion on the safety of caffeine · 2015",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+   },
+   {
+    "label": "Gardiner et al. · Sleep Medicine Reviews · 2023",
+    "url": "https://doi.org/10.1016/j.smrv.2023.101764"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "coffee",
+  "title": "Café",
+  "category": "beverage",
+  "serving": "1 café (espresso o taza pequeña)",
+  "nutrition": null,
+  "caffeineMg": 80,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "pregnancy"
+  ],
+  "evidence": {
+   "grade": "moderate",
+   "use": "Alerta y rendimiento",
+   "summary": "La cafeína mejora la alerta y el rendimiento en ejercicio. Un consumo moderado de café se asocia a buena salud en estudios observacionales.",
+   "limits": "Asociación no es causa. EFSA considera seguros hasta 400 mg de cafeína al día en adultos sanos (200 mg en embarazo). Tomada a menos de unas 8 horas de acostarte puede acortar el sueño."
+  },
+  "cautionText": "En embarazo, el límite diario de cafeína es de 200 mg.",
+  "sources": [
+   {
+    "label": "EFSA · Scientific opinion on the safety of caffeine · 2015",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+   },
+   {
+    "label": "Gardiner et al. · Sleep Medicine Reviews · 2023",
+    "url": "https://doi.org/10.1016/j.smrv.2023.101764"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "ashwagandha",
+  "title": "Ashwagandha",
+  "category": "botanical",
+  "serving": "1 cápsula",
+  "nutrition": null,
+  "caffeineMg": 0,
+  "diet": "vegan",
+  "allergens": [],
+  "cautions": [
+   "medication",
+   "pregnancy",
+   "medical"
+  ],
+  "evidence": {
+   "grade": "limited",
+   "use": "Estrés y sueño",
+   "summary": "Ensayos pequeños y cortos sugieren algo de mejora en estrés percibido y sueño.",
+   "limits": "Se desconoce su seguridad a largo plazo y se han descrito casos de daño hepático. Puede alterar la tiroides."
+  },
+  "cautionText": "En embarazo, con problemas de tiroides, hígado o autoinmunes, o si tomas medicación, consúltalo antes.",
+  "sources": [
+   {
+    "label": "NCCIH · Ashwagandha",
+    "url": "https://www.nccih.nih.gov/health/ashwagandha"
+   }
+  ],
+  "reviewStatus": "draft"
+ }
+]

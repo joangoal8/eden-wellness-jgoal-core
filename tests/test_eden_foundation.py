@@ -15,13 +15,15 @@ def test_every_table_uses_eden_prefix():
     assert all(name.startswith("eden_") for name in SQLModel.metadata.tables)
 
 
-def test_baseline_covers_models_and_enables_rls():
-    path = ROOT / "alembic/versions/e001_eden_baseline.py"
-    spec = importlib.util.spec_from_file_location("eden_baseline", path)
-    baseline = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(baseline)
-    assert set(baseline.EDEN_TABLES) == set(SQLModel.metadata.tables)
-    assert "ENABLE ROW LEVEL SECURITY" in path.read_text()
+def test_migrations_cover_models_and_enable_rls():
+    created = set()
+    for path in sorted((ROOT / "alembic/versions").glob("e*.py")):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        created |= set(migration.EDEN_TABLES)
+        assert "ENABLE ROW LEVEL SECURITY" in path.read_text()
+    assert created == set(SQLModel.metadata.tables)
 
 
 def test_only_eden_routes_are_mounted():

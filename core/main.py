@@ -4,13 +4,15 @@ A personal wellness assistant with daily plans, nutrition and coaching.
 """
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import get_settings
 from core.database import check_db_connection
-from core.routers import auth_router, chat_router
+from core.routers import auth_router, chat_router, wellness_router, account_router, content_router, plans_router
 
 settings = get_settings()
 
@@ -53,6 +55,14 @@ app.add_middleware(
 # Register routers
 app.include_router(auth_router)
 app.include_router(chat_router)
+app.include_router(wellness_router)
+app.include_router(account_router)
+app.include_router(content_router)
+app.include_router(plans_router)
+
+# Development only: serve content images locally. In production they come from storage
+if settings.media_dir and Path(settings.media_dir).is_dir():
+    app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
 
 
 @app.get("/health", tags=["health"])

@@ -1,0 +1,304 @@
+﻿id,collection,source_ordinal,printed_recipe_number,title,pdf_filename,pdf_page,contains,conditional,requires_verification,ingredient_checks_count,duplicate_of,source_issues,review_status
+breakfast-001,breakfast,1,1,Tostadas de Aguacate con Huevo Poché,Recetario de Desayunos (60)(1).pdf,7,CEREALS_CONTAINING_GLUTEN|EGGS,SOYBEANS,,0,,,draft_needs_domain_review
+breakfast-002,breakfast,2,2,AVENA PROTEICA CON FRUTOS ROJOS,Recetario de Desayunos (60)(1).pdf,8,CEREALS_CONTAINING_GLUTEN,,EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,2,,source_typo,draft_needs_domain_review
+breakfast-003,breakfast,3,3,tortilla de espinacas y queso feta,Recetario de Desayunos (60)(1).pdf,9,EGGS|MILK,,,0,,,draft_needs_domain_review
+breakfast-004,breakfast,4,4,Yogur Griego con Mantequilla de Almendras y Semillas,Recetario de Desayunos (60)(1).pdf,10,MILK|TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,2,,,draft_needs_domain_review
+breakfast-005,breakfast,5,5,Pan de Plátano Fit (Versión exprés),Recetario de Desayunos (60)(1).pdf,11,CEREALS_CONTAINING_GLUTEN|TREE_NUTS,MILK,,0,,,draft_needs_domain_review
+breakfast-006,breakfast,6,6,Smoothie Verde Detox con Proteína,Recetario de Desayunos (60)(1).pdf,12,,,CEREALS_CONTAINING_GLUTEN|EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,2,,,draft_needs_domain_review
+breakfast-007,breakfast,7,7,Tostada de Hummus con Tomate y Albahaca,Recetario de Desayunos (60)(1).pdf,13,,,CEREALS_CONTAINING_GLUTEN|EGGS|SOYBEANS|MILK|TREE_NUTS|SESAME|LUPIN,2,,,draft_needs_domain_review
+breakfast-008,breakfast,8,8,Gachas de Avena al Estilo Carrot Cake,Recetario de Desayunos (60)(1).pdf,14,CEREALS_CONTAINING_GLUTEN,TREE_NUTS,EGGS|SOYBEANS|MILK|LUPIN,2,,,draft_needs_domain_review
+breakfast-009,breakfast,9,9,Wrap de Claras con Espárragos y Pavo,Recetario de Desayunos (60)(1).pdf,15,EGGS,,,0,,,draft_needs_domain_review
+breakfast-010,breakfast,10,10,Muffin de Avena y Arándanos (microondas),Recetario de Desayunos (60)(1).pdf,16,CEREALS_CONTAINING_GLUTEN,,EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+breakfast-011,breakfast,11,11,Bowl de Yogur Griego con Frutas y Almendras,Recetario de Desayunos (60)(1).pdf,17,MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+breakfast-012,breakfast,12,12,Tostadas de Aguacate con Huevo a la Plancha,Recetario de Desayunos (60)(1).pdf,18,CEREALS_CONTAINING_GLUTEN|EGGS,,,0,,,draft_needs_domain_review
+breakfast-013,breakfast,13,13,Chía Pudding de Cacao,Recetario de Desayunos (60)(1).pdf,19,,TREE_NUTS,CEREALS_CONTAINING_GLUTEN|PEANUTS|SOYBEANS,2,,,draft_needs_domain_review
+breakfast-014,breakfast,14,14,Tostada de Ricotta con Miel y Nueces,Recetario de Desayunos (60)(1).pdf,20,CEREALS_CONTAINING_GLUTEN|MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+breakfast-015,breakfast,15,15,Rollitos de jamón rellenos de queso y espinacas,Recetario de Desayunos (60)(1).pdf,21,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+breakfast-016,breakfast,16,16,Porridge de Avena con Plátano y Canela,Recetario de Desayunos (60)(1).pdf,23,CEREALS_CONTAINING_GLUTEN,TREE_NUTS,EGGS|SOYBEANS|MILK|LUPIN,2,,,draft_needs_domain_review
+breakfast-017,breakfast,17,17,Huevos al Horno con Verduras,Recetario de Desayunos (60)(1).pdf,24,EGGS,MILK,,0,,,draft_needs_domain_review
+breakfast-018,breakfast,18,18,Pancakes de Avena y Banana,Recetario de Desayunos (60)(1).pdf,25,CEREALS_CONTAINING_GLUTEN,,SOYBEANS|TREE_NUTS,3,,,draft_needs_domain_review
+breakfast-019,breakfast,19,19,Tostadas Francesas con Pan Integral,Recetario de Desayunos (60)(1).pdf,26,CEREALS_CONTAINING_GLUTEN|EGGS,MILK|TREE_NUTS,SOYBEANS,1,,,draft_needs_domain_review
+breakfast-020,breakfast,20,20,Avena Horneada con Frutas,Recetario de Desayunos (60)(1).pdf,27,CEREALS_CONTAINING_GLUTEN,,SOYBEANS|TREE_NUTS,3,,,draft_needs_domain_review
+breakfast-021,breakfast,21,21,Huevos Revueltos con Aguacate,Recetario de Desayunos (60)(1).pdf,28,EGGS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+breakfast-022,breakfast,22,22,Gachas de Avena con Leche de Coco y Mango,Recetario de Desayunos (60)(1).pdf,29,CEREALS_CONTAINING_GLUTEN,,,0,,,draft_needs_domain_review
+breakfast-023,breakfast,23,23,Huevos al Plato con Tomate y Jamón Serrano,Recetario de Desayunos (60)(1).pdf,30,EGGS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+breakfast-024,breakfast,24,24,Avena Proteica con Claras y Frutas,Recetario de Desayunos (60)(1).pdf,31,CEREALS_CONTAINING_GLUTEN|EGGS,,SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-025,breakfast,25,25,Tortilla de Champiñones y Cebolla,Recetario de Desayunos (60)(1).pdf,32,EGGS,MILK,,0,,,draft_needs_domain_review
+breakfast-026,breakfast,26,26,Porridge de Quinoa y Frutos Rojos,Recetario de Desayunos (60)(1).pdf,33,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-027,breakfast,27,27,Pan de Plátano Exprés al Microondas,Recetario de Desayunos (60)(1).pdf,34,CEREALS_CONTAINING_GLUTEN,MILK|TREE_NUTS,PEANUTS,1,,,draft_needs_domain_review
+breakfast-028,breakfast,28,28,Revuelto de Claras con Espinaca y Tomate,Recetario de Desayunos (60)(1).pdf,35,EGGS,,,0,,,draft_needs_domain_review
+breakfast-029,breakfast,29,29,Avena Cocida con Cacao y Naranja,Recetario de Desayunos (60)(1).pdf,36,CEREALS_CONTAINING_GLUTEN,,SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-030,breakfast,30,30,Huevos en Nube con Tostada Integral,Recetario de Desayunos (60)(1).pdf,37,CEREALS_CONTAINING_GLUTEN|EGGS,,,0,,,draft_needs_domain_review
+breakfast-031,breakfast,31,31,Crepes de Espinaca y Ricotta,Recetario de Desayunos (60)(1).pdf,38,EGGS|MILK,CEREALS_CONTAINING_GLUTEN,SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-032,breakfast,32,32,Huevos al vapor con champiñones y cebollino,Recetario de Desayunos (60)(1).pdf,39,EGGS,SOYBEANS|MILK,CEREALS_CONTAINING_GLUTEN|TREE_NUTS,2,,,draft_needs_domain_review
+breakfast-033,breakfast,33,33,Shakshuka Exprés,Recetario de Desayunos (60)(1).pdf,40,EGGS,CEREALS_CONTAINING_GLUTEN|MILK,,0,,,draft_needs_domain_review
+breakfast-034,breakfast,34,34,Omelette de calabacín y queso de cabra,Recetario de Desayunos (60)(1).pdf,41,EGGS|MILK,,,0,,,draft_needs_domain_review
+breakfast-035,breakfast,35,35,Revuelto Vegano de Tofu,Recetario de Desayunos (60)(1).pdf,42,SOYBEANS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+breakfast-036,breakfast,36,36,Muffins de plátano y avena,Recetario de Desayunos (60)(1).pdf,44,CEREALS_CONTAINING_GLUTEN|EGGS,TREE_NUTS,SOYBEANS|MILK,1,,,draft_needs_domain_review
+breakfast-037,breakfast,37,37,Copas de yogur griego con crema de cacao y avellanas,Recetario de Desayunos (60)(1).pdf,45,MILK|TREE_NUTS,,SOYBEANS,1,,,draft_needs_domain_review
+breakfast-038,breakfast,38,38,Tostada con mantequilla de almendra y manzana,Recetario de Desayunos (60)(1).pdf,46,TREE_NUTS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+breakfast-039,breakfast,39,39,Pancakes de avena y yogur,Recetario de Desayunos (60)(1).pdf,47,CEREALS_CONTAINING_GLUTEN|EGGS|MILK,,SOYBEANS|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+breakfast-040,breakfast,40,40,Galletas de avena y coco sin azúcar,Recetario de Desayunos (60)(1).pdf,48,CEREALS_CONTAINING_GLUTEN,,EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+breakfast-041,breakfast,41,41,Smoothie bowl de frutos rojos y chía,Recetario de Desayunos (60)(1).pdf,49,,,CEREALS_CONTAINING_GLUTEN|EGGS|PEANUTS|SOYBEANS|MILK|TREE_NUTS|SESAME|LUPIN,4,,,draft_needs_domain_review
+breakfast-042,breakfast,42,42,Bizcocho de zanahoria y avena en microondas,Recetario de Desayunos (60)(1).pdf,50,CEREALS_CONTAINING_GLUTEN,TREE_NUTS,SULPHITES,1,,,draft_needs_domain_review
+breakfast-043,breakfast,43,43,"Parfait de yogur griego, mango y coco",Recetario de Desayunos (60)(1).pdf,51,MILK,,,0,,,draft_needs_domain_review
+breakfast-044,breakfast,44,44,Pudín de lino y cacao,Recetario de Desayunos (60)(1).pdf,52,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-045,breakfast,45,45,Crepes de avena rellenos de ricotta y frutos rojos,Recetario de Desayunos (60)(1).pdf,53,CEREALS_CONTAINING_GLUTEN|EGGS|MILK,SOYBEANS|TREE_NUTS,,1,,,draft_needs_domain_review
+breakfast-046,breakfast,46,46,Pudín cremoso de yogur y frambuesas sin azúcar,Recetario de Desayunos (60)(1).pdf,55,MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+breakfast-047,breakfast,47,47,Tostada keto de huevo y espinacas,Recetario de Desayunos (60)(1).pdf,56,EGGS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|TREE_NUTS,1,,,draft_needs_domain_review
+breakfast-048,breakfast,48,48,Rollitos de jamón serrano y queso crema,Recetario de Desayunos (60)(1).pdf,57,MILK,,,0,,,draft_needs_domain_review
+breakfast-049,breakfast,49,49,Wrap de lechuga con pollo y queso crema,Recetario de Desayunos (60)(1).pdf,58,MILK,,,0,,,draft_needs_domain_review
+breakfast-050,breakfast,50,50,Aguacate relleno de atún y huevo,Recetario de Desayunos (60)(1).pdf,59,EGGS|FISH,,,0,,,draft_needs_domain_review
+breakfast-051,breakfast,51,51,Cottage Cheese Berry Bowl,Recetario de Desayunos (60)(1).pdf,61,MILK|TREE_NUTS,CEREALS_CONTAINING_GLUTEN,,1,,,draft_needs_domain_review
+breakfast-052,breakfast,52,52,Bowl de Cottage Cheese Alto en Proteína,Recetario de Desayunos (60)(1).pdf,62,EGGS|MILK,,,0,,,draft_needs_domain_review
+breakfast-053,breakfast,53,53,Tarro de Cottage Cheese con Fruta,Recetario de Desayunos (60)(1).pdf,63,MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+breakfast-054,breakfast,54,54,Tarro de Cottage Cheese con Pepino y Garbanzos Crujientes,Recetario de Desayunos (60)(1).pdf,64,MILK,,,0,,,draft_needs_domain_review
+breakfast-055,breakfast,55,55,Tostada de Cottage Cheese,Recetario de Desayunos (60)(1).pdf,65,MILK,CEREALS_CONTAINING_GLUTEN|SESAME,,0,,,draft_needs_domain_review
+breakfast-056,breakfast,56,56,Tarro de Cottage Cheese estilo Bagel con Pimientos y Garbanzos,Recetario de Desayunos (60)(1).pdf,66,MILK|SESAME,,,0,,,draft_needs_domain_review
+breakfast-057,breakfast,57,57,"Tarro de Cottage Cheese con Tomates, Pepinos y Pimientos",Recetario de Desayunos (60)(1).pdf,67,MILK,,,0,,,draft_needs_domain_review
+breakfast-058,breakfast,58,58,Dip Cremoso de Cottage Cheese y Cebolla Caramelizada,Recetario de Desayunos (60)(1).pdf,68,MILK,CELERY,CEREALS_CONTAINING_GLUTEN|EGGS|SOYBEANS|MUSTARD|SULPHITES,3,,,draft_needs_domain_review
+breakfast-059,breakfast,59,59,Cottage Cheese Batido con Hierbas Frescas,Recetario de Desayunos (60)(1).pdf,69,MILK,CELERY,,0,,,draft_needs_domain_review
+breakfast-060,breakfast,60,60,Twarożek (Untable Polaco de Cottage Cheese),Recetario de Desayunos (60)(1).pdf,70,MILK,,,0,,,draft_needs_domain_review
+lunch-001,lunch,1,1,Ensalada mediterránea de pollo y garbanzos,Recetario de Comidas (60)(1).pdf,4,MILK,,,0,,,draft_needs_domain_review
+lunch-002,lunch,2,2,Wrap de lechuga con atún y yogur griego,Recetario de Comidas (60)(1).pdf,5,FISH|MILK,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+lunch-003,lunch,3,3,Bowl de salmón ahumado y aguacate,Recetario de Comidas (60)(1).pdf,6,FISH|SESAME,,,0,,,draft_needs_domain_review
+lunch-004,lunch,4,4,"Ensalada templada de quinoa, espinacas y pavo",Recetario de Comidas (60)(1).pdf,7,,,,0,,,draft_needs_domain_review
+lunch-005,lunch,5,5,Tartar de atún y aguacate,Recetario de Comidas (60)(1).pdf,8,FISH|SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+lunch-006,lunch,6,6,Rollitos de calabacín y ricotta,Recetario de Comidas (60)(1).pdf,9,MILK,,,0,,,draft_needs_domain_review
+lunch-007,lunch,7,7,"Ensalada de garbanzos, pepino y huevo duro",Recetario de Comidas (60)(1).pdf,10,EGGS,,,0,,,draft_needs_domain_review
+lunch-008,lunch,8,8,Mini brochetas de pavo y verduras,Recetario de Comidas (60)(1).pdf,11,,,,0,,,draft_needs_domain_review
+lunch-009,lunch,9,9,Bowl de huevo poché y espárragos,Recetario de Comidas (60)(1).pdf,12,EGGS,SESAME,,0,,,draft_needs_domain_review
+lunch-010,lunch,10,10,"Ensalada de atún, aguacate y pepino crujiente",Recetario de Comidas (60)(1).pdf,13,FISH,,,0,,,draft_needs_domain_review
+lunch-011,lunch,11,11,Pollo al curry ligero con calabacín,Recetario de Comidas (60)(1).pdf,15,,,MUSTARD,1,,,draft_needs_domain_review
+lunch-012,lunch,12,12,Sopa de quinoa con espinacas y zanahoria,Recetario de Comidas (60)(1).pdf,16,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+lunch-013,lunch,13,13,Salteado de ternera con brócoli y almendras,Recetario de Comidas (60)(1).pdf,17,SOYBEANS|TREE_NUTS,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+lunch-014,lunch,14,14,Pechuga de pavo rellena de espinacas y queso light,Recetario de Comidas (60)(1).pdf,18,MILK,,,0,,,draft_needs_domain_review
+lunch-015,lunch,15,15,Albóndigas de pollo con salsa de tomate natural,Recetario de Comidas (60)(1).pdf,19,EGGS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+lunch-016,lunch,16,16,Merluza al horno con limón y hierbas,Recetario de Comidas (60)(1).pdf,20,FISH,,,0,,,draft_needs_domain_review
+lunch-017,lunch,17,17,Pollo salteado estilo oriental con verduras,Recetario de Comidas (60)(1).pdf,21,SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+lunch-018,lunch,18,18,Sopa cremosa de calabaza y jengibre,Recetario de Comidas (60)(1).pdf,22,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+lunch-019,lunch,19,19,Fajitas de pavo con tortillas integrales,Recetario de Comidas (60)(1).pdf,23,,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+lunch-020,lunch,20,20,Bacalao con pisto de verduras,Recetario de Comidas (60)(1).pdf,24,FISH,,,0,,,draft_needs_domain_review
+lunch-021,lunch,21,21,Filete de ternera con puré de coliflor,Recetario de Comidas (60)(1).pdf,25,,MILK,,0,,,draft_needs_domain_review
+lunch-022,lunch,22,22,Lentejas guisadas con verduras y cúrcuma,Recetario de Comidas (60)(1).pdf,26,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+lunch-023,lunch,23,23,Tacos de pescado a la plancha,Recetario de Comidas (60)(1).pdf,27,FISH|MILK,,,0,,,draft_needs_domain_review
+lunch-024,lunch,24,24,Pollo con champiñones en salsa ligera,Recetario de Comidas (60)(1).pdf,28,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+lunch-025,lunch,25,25,Berenjenas rellenas de pavo y tomate,Recetario de Comidas (60)(1).pdf,29,,MILK,,0,,,draft_needs_domain_review
+lunch-026,lunch,26,26,Ensalada templada de salmón a la plancha y espárragos,Recetario de Comidas (60)(1).pdf,31,FISH,SESAME,,0,,,draft_needs_domain_review
+lunch-027,lunch,27,27,Salmón al horno con costra de mostaza y hierbas,Recetario de Comidas (60)(1).pdf,32,FISH|MUSTARD,,,0,,,draft_needs_domain_review
+lunch-028,lunch,28,28,Tortilla francesa de claras con atún y espinacas,Recetario de Comidas (60)(1).pdf,33,EGGS|FISH,,,0,,,draft_needs_domain_review
+lunch-029,lunch,29,29,Brochetas de pavo con pimientos y salsa de yogur,Recetario de Comidas (60)(1).pdf,34,MILK,,,0,,,draft_needs_domain_review
+lunch-030,lunch,30,30,Hamburguesas caseras de pollo y calabacín,Recetario de Comidas (60)(1).pdf,35,EGGS,,,0,,,draft_needs_domain_review
+lunch-031,lunch,31,31,Salteado de gambas con ajo y calabacín en tiras,Recetario de Comidas (60)(1).pdf,36,CRUSTACEANS,,SULPHITES,1,,,draft_needs_domain_review
+lunch-032,lunch,32,32,Rollitos de lechuga con carne de res especiada,Recetario de Comidas (60)(1).pdf,37,,MILK,,0,,,draft_needs_domain_review
+lunch-033,lunch,33,33,Filete de pescado blanco con ensalada templada de espinacas,Recetario de Comidas (60)(1).pdf,38,FISH,TREE_NUTS,,0,,,draft_needs_domain_review
+lunch-034,lunch,34,34,Omelette de tres claras con pavo y champiñones,Recetario de Comidas (60)(1).pdf,39,EGGS,,,0,,,draft_needs_domain_review
+lunch-035,lunch,35,35,Salteado de pavo con “arroz” de coliflor y verduras,Recetario de Comidas (60)(1).pdf,40,SOYBEANS,EGGS,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+lunch-036,lunch,36,36,Bowl de quinoa con aguacate y garbanzos,Recetario de Comidas (60)(1).pdf,42,,,SOYBEANS|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+lunch-037,lunch,37,37,Ensalada templada de lentejas y champiñones,Recetario de Comidas (60)(1).pdf,43,,,,0,,,draft_needs_domain_review
+lunch-038,lunch,38,38,Hamburguesas de lentejas y avena,Recetario de Comidas (60)(1).pdf,44,CEREALS_CONTAINING_GLUTEN,,,0,,,draft_needs_domain_review
+lunch-039,lunch,39,39,Pasta de garbanzos con pesto de espinacas,Recetario de Comidas (60)(1).pdf,45,TREE_NUTS,,,0,,,draft_needs_domain_review
+lunch-040,lunch,40,40,Tofu a la plancha con brócoli al vapor,Recetario de Comidas (60)(1).pdf,46,SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+lunch-041,lunch,41,41,Curry vegano de garbanzos y leche de coco ligera,Recetario de Comidas (60)(1).pdf,47,,,MUSTARD,1,,,draft_needs_domain_review
+lunch-042,lunch,42,42,Sopa de verduras con quinoa y cúrcuma,Recetario de Comidas (60)(1).pdf,48,CELERY,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK,1,,,draft_needs_domain_review
+lunch-043,lunch,43,43,Rollitos de berenjena rellenos de ricotta vegana,Recetario de Comidas (60)(1).pdf,49,,SOYBEANS,TREE_NUTS,1,,duplicate_source_number,draft_needs_domain_review
+lunch-044,lunch,44,44,"Ensalada de espinacas, aguacate y tofu ahumado",Recetario de Comidas (60)(1).pdf,50,SOYBEANS,,TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+lunch-045,lunch,45,45,Chili vegano de frijoles rojos y verduras,Recetario de Comidas (60)(1).pdf,51,,,,0,,,draft_needs_domain_review
+lunch-046,lunch,46,43,Rollitos de berenjena rellenos de ricotta vegana,Recetario de Comidas (60)(1).pdf,52,,SOYBEANS,TREE_NUTS,1,lunch-043,exact_duplicate_recipe|duplicate_source_number,draft_needs_domain_review
+lunch-047,lunch,47,46,"Ensalada de atún, huevo y judías verdes",Recetario de Comidas (60)(1).pdf,54,EGGS|FISH,,,0,,,draft_needs_domain_review
+lunch-048,lunch,48,47,Ensalada de pollo mediterránea con couscous integral,Recetario de Comidas (60)(1).pdf,55,CEREALS_CONTAINING_GLUTEN,,,0,,,draft_needs_domain_review
+lunch-049,lunch,49,48,"Ensalada de salmón, aguacate y semillas",Recetario de Comidas (60)(1).pdf,56,FISH,SESAME,,0,,,draft_needs_domain_review
+lunch-050,lunch,50,49,Pollo frío con hummus y palitos de verduras,Recetario de Comidas (60)(1).pdf,57,CELERY,,SESAME,1,,,draft_needs_domain_review
+lunch-051,lunch,51,50,"Wrap integral con pavo, espinaca y aguacate",Recetario de Comidas (60)(1).pdf,58,CEREALS_CONTAINING_GLUTEN|MUSTARD,,SOYBEANS|MILK,1,,,draft_needs_domain_review
+lunch-052,lunch,52,51,Ensalada Bang Bang de Brócoli,Recetario de Comidas (60)(1).pdf,60,SOYBEANS|TREE_NUTS,EGGS|MILK,MUSTARD,2,,,draft_needs_domain_review
+lunch-053,lunch,53,52,Ensalada Bang Bang de Brócoli,Recetario de Comidas (60)(1).pdf,61,MILK|TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|CELERY,1,,title_ingredient_mismatch,draft_needs_domain_review
+lunch-054,lunch,54,53,Ensalada de Kale con Burrata y Fresas,Recetario de Comidas (60)(1).pdf,62,MILK|TREE_NUTS,,SULPHITES,1,,,draft_needs_domain_review
+lunch-055,lunch,55,54,Ensalada César de Judías Verdes,Recetario de Comidas (60)(1).pdf,63,CEREALS_CONTAINING_GLUTEN|MILK|MUSTARD,FISH,SOYBEANS|SULPHITES,1,,,draft_needs_domain_review
+lunch-056,lunch,56,55,Coliflor Asada con Salsa Ranch,Recetario de Comidas (60)(1).pdf,64,,MILK,EGGS|MUSTARD,2,,,draft_needs_domain_review
+lunch-057,lunch,57,56,"Ensalada de Pepino, Tomate y Aguacate con Vinagreta de Limón y Chalota",Recetario de Comidas (60)(1).pdf,65,,,,0,,,draft_needs_domain_review
+lunch-058,lunch,58,57,Remolachas Asadas con Vinagreta de Mostaza,Recetario de Comidas (60)(1).pdf,66,MUSTARD,,SULPHITES,1,,,draft_needs_domain_review
+lunch-059,lunch,59,58,Ensalada de Zanahoria y Pepino con Toque de Sésamo,Recetario de Comidas (60)(1).pdf,67,SESAME,,,0,,,draft_needs_domain_review
+lunch-060,lunch,60,59,Verduras Asadas con Salsa Romesco,Recetario de Comidas (60)(1).pdf,68,TREE_NUTS,,SULPHITES,1,,,draft_needs_domain_review
+lunch-061,lunch,61,60,Ensalada Fresca de Maíz Dulce,Recetario de Comidas (60)(1).pdf,69,,,,0,,,draft_needs_domain_review
+dinner-001,dinner,1,1,Ensalada de atún y aguacate,Recetario de Cenas (65)(1).pdf,4,FISH,SESAME,,0,,,draft_needs_domain_review
+dinner-002,dinner,2,2,Sopa ligera de verduras detox,Recetario de Cenas (65)(1).pdf,5,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+dinner-003,dinner,3,3,Wrap de pollo a la plancha con lechuga,Recetario de Cenas (65)(1).pdf,6,MILK|MUSTARD,,,0,,,draft_needs_domain_review
+dinner-004,dinner,4,4,Salteado rápido de gambas y espárragos,Recetario de Cenas (65)(1).pdf,7,CRUSTACEANS,,SULPHITES,1,,,draft_needs_domain_review
+dinner-005,dinner,5,5,Tostada integral con huevo poché y espinacas,Recetario de Cenas (65)(1).pdf,8,CEREALS_CONTAINING_GLUTEN|EGGS,SESAME,,0,,,draft_needs_domain_review
+dinner-006,dinner,6,6,Crema ligera de calabaza y zanahoria,Recetario de Cenas (65)(1).pdf,10,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+dinner-007,dinner,7,7,Pescado al papillote con limón y hierbas,Recetario de Cenas (65)(1).pdf,11,FISH,,,0,,,draft_needs_domain_review
+dinner-008,dinner,8,8,Wok de pollo con verduras y soja baja en sodio,Recetario de Cenas (65)(1).pdf,12,SOYBEANS,SESAME,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+dinner-009,dinner,9,9,Sopa de pollo desmenuzado con verduras,Recetario de Cenas (65)(1).pdf,13,CELERY,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK,1,,,draft_needs_domain_review
+dinner-010,dinner,10,10,Omelette de claras con espinacas y champiñones,Recetario de Cenas (65)(1).pdf,14,EGGS,MILK,,0,,,draft_needs_domain_review
+dinner-011,dinner,11,11,Rollitos de lechuga con carne magra y aguacate,Recetario de Cenas (65)(1).pdf,16,,MILK,,0,,,draft_needs_domain_review
+dinner-012,dinner,12,12,Salmón a la plancha con espárragos al vapor,Recetario de Cenas (65)(1).pdf,17,FISH,,,0,,,draft_needs_domain_review
+dinner-013,dinner,13,13,Berenjenas rellenas de pavo y tomate natural,Recetario de Cenas (65)(1).pdf,18,,MILK,,0,,,draft_needs_domain_review
+dinner-014,dinner,14,14,Brochetas de pollo con calabacín y pimientos,Recetario de Cenas (65)(1).pdf,19,,,,0,,,draft_needs_domain_review
+dinner-015,dinner,15,15,Calabacines rellenos de atún y huevo duro,Recetario de Cenas (65)(1).pdf,20,EGGS|FISH|MILK,,,0,,,draft_needs_domain_review
+dinner-016,dinner,16,16,Tofu a la plancha con brócoli al vapor,Recetario de Cenas (65)(1).pdf,22,SOYBEANS,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+dinner-017,dinner,17,17,Hamburguesas de lentejas y avena,Recetario de Cenas (65)(1).pdf,23,CEREALS_CONTAINING_GLUTEN,,,0,,,draft_needs_domain_review
+dinner-018,dinner,18,18,Ensalada templada de garbanzos y espinacas,Recetario de Cenas (65)(1).pdf,24,,SESAME,,0,,,draft_needs_domain_review
+dinner-019,dinner,19,19,Zoodles (espaguetis de calabacín) con salsa de tomate y albahaca,Recetario de Cenas (65)(1).pdf,25,,,,0,,,draft_needs_domain_review
+dinner-020,dinner,20,20,Curry ligero de garbanzos y calabaza,Recetario de Cenas (65)(1).pdf,26,,SOYBEANS,CRUSTACEANS|FISH|MUSTARD,1,,,draft_needs_domain_review
+dinner-021,dinner,21,21,Filete de pavo con puré de coliflor,Recetario de Cenas (65)(1).pdf,28,MILK,,,0,,,draft_needs_domain_review
+dinner-022,dinner,22,22,Caballa al horno con limón y perejil,Recetario de Cenas (65)(1).pdf,29,FISH,,,0,,,draft_needs_domain_review
+dinner-023,dinner,23,23,"Ensalada de huevo duro, espinaca y aguacate",Recetario de Cenas (65)(1).pdf,30,EGGS,SESAME,,0,,,draft_needs_domain_review
+dinner-024,dinner,24,24,Rollitos de jamón y queso fresco con pepino,Recetario de Cenas (65)(1).pdf,31,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+dinner-025,dinner,25,25,Lomos de merluza en salsa de tomate natural,Recetario de Cenas (65)(1).pdf,32,FISH,,,0,,,draft_needs_domain_review
+dinner-026,dinner,26,26,Pechuga de pollo rellena de espinacas y queso fresco,Recetario de Cenas (65)(1).pdf,33,MILK,,,0,,,draft_needs_domain_review
+dinner-027,dinner,27,27,Caldo de verduras con jengibre y cúrcuma,Recetario de Cenas (65)(1).pdf,34,,,,0,,,draft_needs_domain_review
+dinner-028,dinner,28,28,Revuelto de claras con calabacín y champiñones,Recetario de Cenas (65)(1).pdf,35,EGGS,,,0,,,draft_needs_domain_review
+dinner-029,dinner,29,29,Espaguetis de calabaza con salsa de yogur y hierbas,Recetario de Cenas (65)(1).pdf,36,MILK,FISH,,0,,,draft_needs_domain_review
+dinner-030,dinner,30,30,Tortilla francesa rellena de atún y calabacín,Recetario de Cenas (65)(1).pdf,37,EGGS|FISH,,,0,,,draft_needs_domain_review
+dinner-031,dinner,31,31,Ensalada templada de salmón y espinacas,Recetario de Cenas (65)(1).pdf,38,FISH,SESAME,,0,,,draft_needs_domain_review
+dinner-032,dinner,32,32,Albóndigas de pollo con calabacín al horno,Recetario de Cenas (65)(1).pdf,39,EGGS,,,0,,,draft_needs_domain_review
+dinner-033,dinner,33,33,Caldo de pollo con verduras y cúrcuma,Recetario de Cenas (65)(1).pdf,40,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+dinner-034,dinner,34,34,Ensalada templada de berenjena asada y queso feta,Recetario de Cenas (65)(1).pdf,41,MILK,SESAME,,0,,,draft_needs_domain_review
+dinner-035,dinner,35,35,Pollo marinado en mostaza y miel con ensalada verde,Recetario de Cenas (65)(1).pdf,42,MUSTARD,,,0,,,draft_needs_domain_review
+dinner-036,dinner,36,36,Salteado de calabaza y espinacas con almendras laminadas,Recetario de Cenas (65)(1).pdf,43,TREE_NUTS,SOYBEANS,,0,,,draft_needs_domain_review
+dinner-037,dinner,37,37,Crema de brócoli con queso fresco light,Recetario de Cenas (65)(1).pdf,44,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|CELERY,1,,,draft_needs_domain_review
+dinner-038,dinner,38,38,Pollo al limón con judías verdes,Recetario de Cenas (65)(1).pdf,45,,,,0,,,draft_needs_domain_review
+dinner-039,dinner,39,39,Brochetas de pescado y calabacín a la plancha,Recetario de Cenas (65)(1).pdf,46,FISH,MILK,,0,,,draft_needs_domain_review
+dinner-040,dinner,40,40,Revuelto de gambas con espinacas y ajo,Recetario de Cenas (65)(1).pdf,47,CRUSTACEANS,,SULPHITES,1,,,draft_needs_domain_review
+dinner-041,dinner,41,41,Bacalao a la plancha con puré de espinacas,Recetario de Cenas (65)(1).pdf,48,FISH,MILK,CEREALS_CONTAINING_GLUTEN|SOYBEANS|TREE_NUTS,1,,,draft_needs_domain_review
+dinner-042,dinner,42,42,Ensalada de garbanzos con pepino y menta,Recetario de Cenas (65)(1).pdf,49,,,,0,,,draft_needs_domain_review
+dinner-043,dinner,43,43,Ensalada de col morada con tofu marinado y semillas de calabaza,Recetario de Cenas (65)(1).pdf,50,SOYBEANS,,,0,,,draft_needs_domain_review
+dinner-044,dinner,44,44,Calabacines salteados con huevo poché y parmesano,Recetario de Cenas (65)(1).pdf,51,EGGS|MILK,,,0,,,draft_needs_domain_review
+dinner-045,dinner,45,45,Sopa cremosa de champiñones y apio,Recetario de Cenas (65)(1).pdf,52,CELERY,MILK,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+dinner-046,dinner,46,46,Tofu crujiente al horno con especias y ensalada,Recetario de Cenas (65)(1).pdf,53,SOYBEANS,,,0,,,draft_needs_domain_review
+dinner-047,dinner,47,47,"Sándwich proteico sin pan (pavo, huevo y aguacate)",Recetario de Cenas (65)(1).pdf,54,EGGS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK,1,,,draft_needs_domain_review
+dinner-048,dinner,48,48,Ensalada de calabacín y zanahoria con vinagreta de mostaza,Recetario de Cenas (65)(1).pdf,55,MUSTARD,SESAME,,0,,,draft_needs_domain_review
+dinner-049,dinner,49,49,Frittata ligera de claras con espárragos y pimiento rojo,Recetario de Cenas (65)(1).pdf,56,EGGS,MILK,,0,,,draft_needs_domain_review
+dinner-050,dinner,50,50,Pechuga de pavo con salsa de champiñones ligera,Recetario de Cenas (65)(1).pdf,57,MILK,,,0,,,draft_needs_domain_review
+dinner-051,dinner,51,51,"Bowl de Garbanzos con Granos, Feta y tomates",Recetario de Cenas (65)(1).pdf,59,MILK,CEREALS_CONTAINING_GLUTEN,SULPHITES,1,,,draft_needs_domain_review
+dinner-052,dinner,52,52,Ensalada Caprese de Garbanzos Alta en Proteína,Recetario de Cenas (65)(1).pdf,60,MILK|MUSTARD,SOYBEANS,TREE_NUTS|SULPHITES,2,,,draft_needs_domain_review
+dinner-053,dinner,53,53,Ensalada de Garbanzos y Vegetales Marinado en Hierbas,Recetario de Cenas (65)(1).pdf,61,MILK|MUSTARD,,,0,,,draft_needs_domain_review
+dinner-054,dinner,54,54,Garbanzos y Vegetales de Primavera al Horno (Sheet-Pan),Recetario de Cenas (65)(1).pdf,62,MILK,TREE_NUTS|SESAME,PEANUTS,1,,,draft_needs_domain_review
+dinner-055,dinner,55,55,Batatas Rellenas con Garbanzos,Recetario de Cenas (65)(1).pdf,63,MILK,,,0,,,draft_needs_domain_review
+dinner-056,dinner,56,56,Coliflor Tikka Masala con Garbanzos,Recetario de Cenas (65)(1).pdf,64,MILK,CEREALS_CONTAINING_GLUTEN,TREE_NUTS|MUSTARD,1,,,draft_needs_domain_review
+dinner-057,dinner,57,57,Ensalada de Garbanzos Picada con Chips de Pita,Recetario de Cenas (65)(1).pdf,65,CEREALS_CONTAINING_GLUTEN|MILK|MUSTARD,,,0,,,draft_needs_domain_review
+dinner-058,dinner,58,58,Sopa de Garbanzos “Cásate Conmigo” con Kale,Recetario de Cenas (65)(1).pdf,66,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|TREE_NUTS|CELERY|SULPHITES,5,,,draft_needs_domain_review
+dinner-059,dinner,59,59,Curry de Garbanzos en Sartén con Hojaldre,Recetario de Cenas (65)(1).pdf,67,CEREALS_CONTAINING_GLUTEN,,EGGS|MILK|MUSTARD,2,,,draft_needs_domain_review
+dinner-060,dinner,60,60,Chole Puri (Curry de Garbanzos con Pan Frito),Recetario de Cenas (65)(1).pdf,68,CEREALS_CONTAINING_GLUTEN|MILK,,MUSTARD,1,,,draft_needs_domain_review
+dinner-061,dinner,61,61,Garbanzos alla Vodka,Recetario de Cenas (65)(1).pdf,69,CEREALS_CONTAINING_GLUTEN|MILK,,,1,,,draft_needs_domain_review
+dinner-062,dinner,62,62,Pitas de Garbanzos y Coliflor Asados con Salsa de Tomates Secos,Recetario de Cenas (65)(1).pdf,70,CEREALS_CONTAINING_GLUTEN|MILK|SESAME,,SULPHITES,1,,,draft_needs_domain_review
+dinner-063,dinner,63,63,Ensalada de Pepino y Garbanzos con Feta y Limón,Recetario de Cenas (65)(1).pdf,71,MILK,,,0,,,draft_needs_domain_review
+dinner-064,dinner,64,64,Ensalada de Aguacate y Garbanzos (5 Ingredientes),Recetario de Cenas (65)(1).pdf,72,,,,0,,,draft_needs_domain_review
+dinner-065,dinner,65,65,"Ensalada de Garbanzos, Remolacha y Quinoa (Sin Cocción)",Recetario de Cenas (65)(1).pdf,73,CELERY,,,0,,,draft_needs_domain_review
+snack-001,snack,1,1,"Wrap integral de pavo, espinaca y queso light",Meriendas Saludables (45)(1).pdf,3,CEREALS_CONTAINING_GLUTEN|MILK,EGGS|MUSTARD,SOYBEANS,1,,,draft_needs_domain_review
+snack-002,snack,2,2,Mix de frutos secos y pepitas de chocolate 85%,Meriendas Saludables (45)(1).pdf,4,TREE_NUTS,,SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-003,snack,3,3,Yogur griego con frutos rojos y semillas,Meriendas Saludables (45)(1).pdf,5,MILK,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+snack-004,snack,4,4,Mini vasitos de hummus con bastones de verduras,Meriendas Saludables (45)(1).pdf,6,,,SESAME,2,,,draft_needs_domain_review
+snack-005,snack,5,5,Batido proteico de plátano y almendras,Meriendas Saludables (45)(1).pdf,7,TREE_NUTS,SOYBEANS,EGGS|MILK|LUPIN,2,,,draft_needs_domain_review
+snack-006,snack,6,6,Muffins de avena y plátano,Meriendas Saludables (45)(1).pdf,8,CEREALS_CONTAINING_GLUTEN|EGGS,TREE_NUTS,,0,,,draft_needs_domain_review
+snack-007,snack,7,7,Galletas de almendra y proteína,Meriendas Saludables (45)(1).pdf,9,EGGS|TREE_NUTS,,SOYBEANS|MILK|LUPIN,1,,,draft_needs_domain_review
+snack-008,snack,8,8,Pudín de chía con cacao y frambuesas,Meriendas Saludables (45)(1).pdf,10,,SOYBEANS|TREE_NUTS,,1,,,draft_needs_domain_review
+snack-009,snack,9,9,Yogur proteico con canela y nueces,Meriendas Saludables (45)(1).pdf,11,MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+snack-010,snack,10,10,Bolitas energéticas de dátiles y cacao,Meriendas Saludables (45)(1).pdf,12,TREE_NUTS,,,0,,,draft_needs_domain_review
+snack-011,snack,11,11,Huevos rellenos de aguacate y atún,Meriendas Saludables (45)(1).pdf,13,EGGS|FISH,MUSTARD,,0,,,draft_needs_domain_review
+snack-012,snack,12,12,Chips de calabacín horneados,Meriendas Saludables (45)(1).pdf,14,,,,0,,,draft_needs_domain_review
+snack-013,snack,13,13,Smoothie proteico de frutos rojos y espinaca,Meriendas Saludables (45)(1).pdf,15,,CEREALS_CONTAINING_GLUTEN|TREE_NUTS,EGGS|SOYBEANS|MILK|LUPIN,2,,,draft_needs_domain_review
+snack-014,snack,14,14,"Bolitas de avena, magnesio y almendra (especial mujeres)",Meriendas Saludables (45)(1).pdf,16,CEREALS_CONTAINING_GLUTEN|TREE_NUTS,,,0,,,draft_needs_domain_review
+snack-015,snack,15,15,Snack de salmón ahumado y aguacate (especial hombres),Meriendas Saludables (45)(1).pdf,17,FISH,,,0,,,draft_needs_domain_review
+snack-016,snack,16,16,Pudín de Chía con Arándanos y Crema de Cacahuete (alto en proteína),Meriendas Saludables (45)(1).pdf,19,PEANUTS|MILK|TREE_NUTS,,SOYBEANS|LUPIN,1,,,draft_needs_domain_review
+snack-017,snack,17,17,Pudín de Chía con Fresas y Crema de Coco,Meriendas Saludables (45)(1).pdf,20,MILK|TREE_NUTS,,,0,,,draft_needs_domain_review
+snack-018,snack,18,18,"Pudín de Chía con Mango, Maracuyá y Coco",Meriendas Saludables (45)(1).pdf,21,,,,0,,,draft_needs_domain_review
+snack-019,snack,19,19,Pudín Básico de Chía,Meriendas Saludables (45)(1).pdf,22,TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-020,snack,20,20,Pudín de Chía y Cacao con Frambuesas,Meriendas Saludables (45)(1).pdf,23,TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,2,,,draft_needs_domain_review
+snack-021,snack,21,21,Pudín de Chía estilo Cheesecake de Limón y Arándanos,Meriendas Saludables (45)(1).pdf,24,CEREALS_CONTAINING_GLUTEN|MILK,,EGGS|SOYBEANS,1,,,draft_needs_domain_review
+snack-022,snack,22,22,Pudín de Chía con Arándanos y Almendras,Meriendas Saludables (45)(1).pdf,25,TREE_NUTS,MILK,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+snack-023,snack,23,23,Pudín de Chía con Manzana y Canela,Meriendas Saludables (45)(1).pdf,26,TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+snack-024,snack,24,24,Pudín de Chía con Frutos Rojos y Naranja,Meriendas Saludables (45)(1).pdf,27,,,,0,,,draft_needs_domain_review
+snack-025,snack,25,25,Pudín de Chía con Frutos del Bosque y Granola,Meriendas Saludables (45)(1).pdf,28,MILK,TREE_NUTS,CEREALS_CONTAINING_GLUTEN|PEANUTS|SOYBEANS|SESAME,5,,,draft_needs_domain_review
+snack-026,snack,26,26,Brownie de batata,Meriendas Saludables (45)(1).pdf,30,TREE_NUTS,,SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-027,snack,27,27,Mousse de chocolate con aguacate,Meriendas Saludables (45)(1).pdf,31,,TREE_NUTS,PEANUTS|SOYBEANS,2,,,draft_needs_domain_review
+snack-028,snack,28,28,Helado de chocolate (base de aguacate),Meriendas Saludables (45)(1).pdf,32,,,SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-029,snack,29,29,Bolas energéticas,Meriendas Saludables (45)(1).pdf,33,CEREALS_CONTAINING_GLUTEN,PEANUTS|TREE_NUTS,,0,,,draft_needs_domain_review
+snack-030,snack,30,30,Bolitas energéticas de galleta de avena saludables (sin dátiles),Meriendas Saludables (45)(1).pdf,34,CEREALS_CONTAINING_GLUTEN|PEANUTS,TREE_NUTS,SULPHITES,1,,,draft_needs_domain_review
+snack-031,snack,31,31,Bolitas energéticas de matcha y frambuesa,Meriendas Saludables (45)(1).pdf,35,TREE_NUTS,,SULPHITES,1,,,draft_needs_domain_review
+snack-032,snack,32,32,Bolitas energéticas de arándanos y nuez pacana,Meriendas Saludables (45)(1).pdf,36,CEREALS_CONTAINING_GLUTEN|TREE_NUTS,,SULPHITES,1,,,draft_needs_domain_review
+snack-033,snack,33,33,Galletas de calabacín (Zucchini Cookies),Meriendas Saludables (45)(1).pdf,37,CEREALS_CONTAINING_GLUTEN|EGGS|TREE_NUTS,,SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-034,snack,34,34,Bocados energéticos de plátano (Banana Energy Bites),Meriendas Saludables (45)(1).pdf,38,CEREALS_CONTAINING_GLUTEN|PEANUTS,,,0,,,draft_needs_domain_review
+snack-035,snack,35,35,Corteza helada de yogur griego con fresa y chocolate,Meriendas Saludables (45)(1).pdf,39,MILK,,SOYBEANS,1,,,draft_needs_domain_review
+snack-036,snack,36,36,Helado cremoso de plátano y mantequilla de cacahuete (2 ingredientes),Meriendas Saludables (45)(1).pdf,40,PEANUTS,,,0,,,draft_needs_domain_review
+snack-037,snack,37,37,Bocados helados de yogur de limón y arándanos,Meriendas Saludables (45)(1).pdf,41,MILK,,,0,,,draft_needs_domain_review
+snack-038,snack,38,38,Corteza de yogur griego estilo “S’mores”,Meriendas Saludables (45)(1).pdf,42,CEREALS_CONTAINING_GLUTEN|PEANUTS|MILK,,EGGS|SOYBEANS,2,,,draft_needs_domain_review
+snack-039,snack,39,39,Plátanos helados cubiertos de chocolate,Meriendas Saludables (45)(1).pdf,43,,PEANUTS|TREE_NUTS,SOYBEANS|MILK,1,,,draft_needs_domain_review
+snack-040,snack,40,40,Ripieno de yogur helado al limón,Meriendas Saludables (45)(1).pdf,44,MILK,,,0,,,draft_needs_domain_review
+snack-041,snack,41,41,Mini Parfaits helados de yogur,Meriendas Saludables (45)(1).pdf,45,MILK,,CEREALS_CONTAINING_GLUTEN|PEANUTS|TREE_NUTS|SESAME,1,,,draft_needs_domain_review
+snack-042,snack,42,42,Bocados helados de yogur de limón y frambuesa,Meriendas Saludables (45)(1).pdf,46,MILK,,,0,,,draft_needs_domain_review
+snack-043,snack,43,43,"Smoothie de frambuesa, melocotón y chía",Meriendas Saludables (45)(1).pdf,47,SOYBEANS|MILK,,,0,,,draft_needs_domain_review
+snack-044,snack,44,44,Tostada de crema de cacahuete y granada,Meriendas Saludables (45)(1).pdf,48,PEANUTS,CEREALS_CONTAINING_GLUTEN,,0,,,draft_needs_domain_review
+snack-045,snack,45,45,Barritas de Cheesecake de Chocolate y Cereza,Meriendas Saludables (45)(1).pdf,49,CEREALS_CONTAINING_GLUTEN|MILK,,EGGS|SOYBEANS,2,,,draft_needs_domain_review
+airfryer-001,airfryer,1,1,Berenjenas a la Parmesana Crujientes,Recetario Airfryer (45)(2).pdf,3,CEREALS_CONTAINING_GLUTEN|EGGS|MILK,,,0,,,draft_needs_domain_review
+airfryer-002,airfryer,2,2,Tacos de Lechuga con Pollo Especiado,Recetario Airfryer (45)(2).pdf,4,,MILK,,0,,,draft_needs_domain_review
+airfryer-003,airfryer,3,3,Salmón teriyaki caramelizado,Recetario Airfryer (45)(2).pdf,5,FISH|SESAME,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,,draft_needs_domain_review
+airfryer-004,airfryer,4,4,Pimientos Rellenos de Quinoa y Feta,Recetario Airfryer (45)(2).pdf,6,MILK,TREE_NUTS,,0,,,draft_needs_domain_review
+airfryer-005,airfryer,5,5,Mini Pizzas de Calabacín,Recetario Airfryer (45)(2).pdf,7,MILK,,,0,,,draft_needs_domain_review
+airfryer-006,airfryer,6,6,Nuggets de Garbanzos y Espinaca,Recetario Airfryer (45)(2).pdf,8,SESAME,CEREALS_CONTAINING_GLUTEN,EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,3,,,draft_needs_domain_review
+airfryer-007,airfryer,7,7,Alitas de Pollo BBQ Saludables,Recetario Airfryer (45)(2).pdf,9,,,CEREALS_CONTAINING_GLUTEN|FISH|SOYBEANS|MUSTARD|SULPHITES,1,,,draft_needs_domain_review
+airfryer-008,airfryer,8,8,Hamburguesas de Lentejas y Champiñones,Recetario Airfryer (45)(2).pdf,10,CEREALS_CONTAINING_GLUTEN,,EGGS|SOYBEANS|MILK|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+airfryer-009,airfryer,9,9,Brochetas de Camarón al Limón,Recetario Airfryer (45)(2).pdf,11,CRUSTACEANS,,SULPHITES,1,,,draft_needs_domain_review
+airfryer-010,airfryer,10,10,Nuggets de Pollo y Calabacín,Recetario Airfryer (45)(2).pdf,12,CEREALS_CONTAINING_GLUTEN|EGGS,MILK|MUSTARD,,0,,,draft_needs_domain_review
+airfryer-011,airfryer,11,11,Tofu Crujiente Estilo Asiático,Recetario Airfryer (45)(2).pdf,13,SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+airfryer-012,airfryer,12,12,Chips de Boniato con Especias,Recetario Airfryer (45)(2).pdf,14,,,,0,,,draft_needs_domain_review
+airfryer-013,airfryer,13,13,Rollitos de Berenjena Rellenos de Ricotta y Espinaca,Recetario Airfryer (45)(2).pdf,15,MILK,,,0,,,draft_needs_domain_review
+airfryer-014,airfryer,14,14,Bocaditos de Calamar con Limón y Perejil,Recetario Airfryer (45)(2).pdf,16,MOLLUSCS,,,0,,,draft_needs_domain_review
+airfryer-015,airfryer,15,15,Empanaditas de Atún en Airfryer,Recetario Airfryer (45)(2).pdf,17,CEREALS_CONTAINING_GLUTEN|EGGS|FISH,,,0,,,draft_needs_domain_review
+airfryer-016,airfryer,16,16,Quesadillas Crujientes de Espinaca y Queso,Recetario Airfryer (45)(2).pdf,18,CEREALS_CONTAINING_GLUTEN|MILK,,,0,,,draft_needs_domain_review
+airfryer-017,airfryer,17,17,Pizza Roll de Pollo (base de pechuga triturada),Recetario Airfryer (45)(2).pdf,19,EGGS|MILK,,,0,,,draft_needs_domain_review
+airfryer-018,airfryer,18,18,Taquitos Crujientes de Verduras,Recetario Airfryer (45)(2).pdf,20,,,,0,,,draft_needs_domain_review
+airfryer-019,airfryer,19,19,Crostinis de Berenjena con Queso de Cabra,Recetario Airfryer (45)(2).pdf,21,MILK,,,0,,,draft_needs_domain_review
+airfryer-020,airfryer,20,20,Patatas Deluxe Saludables,Recetario Airfryer (45)(2).pdf,22,,,SESAME,1,,,draft_needs_domain_review
+airfryer-021,airfryer,21,21,Mini Calzones de Pollo y Espinaca,Recetario Airfryer (45)(2).pdf,23,CEREALS_CONTAINING_GLUTEN|MILK,,TREE_NUTS,1,,,draft_needs_domain_review
+airfryer-022,airfryer,22,22,Bastones de Queso Crujientes,Recetario Airfryer (45)(2).pdf,24,CEREALS_CONTAINING_GLUTEN|EGGS|MILK,,,0,,,draft_needs_domain_review
+airfryer-023,airfryer,23,23,Champiñones Rellenos Caprese,Recetario Airfryer (45)(2).pdf,25,MILK,,,0,,,draft_needs_domain_review
+airfryer-024,airfryer,24,24,Bocaditos de Pollo al Curry,Recetario Airfryer (45)(2).pdf,26,,MILK,MUSTARD,1,,,draft_needs_domain_review
+airfryer-025,airfryer,25,25,Calabacín Relleno de Atún y Tomate,Recetario Airfryer (45)(2).pdf,27,FISH|MILK,,,0,,,draft_needs_domain_review
+airfryer-026,airfryer,26,26,Tostadas Francesas Saladas,Recetario Airfryer (45)(2).pdf,28,CEREALS_CONTAINING_GLUTEN|EGGS|MILK,,,0,,,draft_needs_domain_review
+airfryer-027,airfryer,27,27,Croquetas de Quinoa y Zanahoria,Recetario Airfryer (45)(2).pdf,29,EGGS|MILK,,,0,,,draft_needs_domain_review
+airfryer-028,airfryer,28,28,Aros de Cebolla Crujientes con Avena,Recetario Airfryer (45)(2).pdf,30,CEREALS_CONTAINING_GLUTEN,,,0,,,draft_needs_domain_review
+airfryer-029,airfryer,29,29,Pimientos Baby Rellenos de Hummus,Recetario Airfryer (45)(2).pdf,31,,,SESAME,1,,,draft_needs_domain_review
+airfryer-030,airfryer,30,30,STICKS DE MAÍZ,Recetario Airfryer (45)(2).pdf,32,MILK,,,0,,,draft_needs_domain_review
+airfryer-031,airfryer,31,31,Rollitos de calabacín y beicon,Recetario Airfryer (45)(2).pdf,33,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,1,,duplicate_source_number,draft_needs_domain_review
+airfryer-032,airfryer,32,31,Rollitos de calabacín y beicon,Recetario Airfryer (45)(2).pdf,34,CEREALS_CONTAINING_GLUTEN|EGGS|SOYBEANS|MILK|SESAME,,MUSTARD,2,,duplicate_source_number|title_ingredient_mismatch,draft_needs_domain_review
+airfryer-033,airfryer,33,32,Bocados de pizza con queso y chorizo,Recetario Airfryer (45)(2).pdf,35,MILK,,CEREALS_CONTAINING_GLUTEN|SOYBEANS,3,,,draft_needs_domain_review
+airfryer-034,airfryer,34,33,Pelotazos caseros (bolitas de mijo estilo “cheetos”),Recetario Airfryer (45)(2).pdf,36,MILK,,,0,,,draft_needs_domain_review
+airfryer-035,airfryer,35,34,Torreznos crujientes,Recetario Airfryer (45)(2).pdf,37,,,,0,,,draft_needs_domain_review
+airfryer-036,airfryer,36,35,Raviolis crujientes rellenos de queso,Recetario Airfryer (45)(2).pdf,38,CEREALS_CONTAINING_GLUTEN|MILK,,EGGS,2,,,draft_needs_domain_review
+airfryer-037,airfryer,37,36,Fingers de aguacate crujientes,Recetario Airfryer (45)(2).pdf,39,EGGS,MILK|TREE_NUTS,CEREALS_CONTAINING_GLUTEN|SOYBEANS|LUPIN,1,,,draft_needs_domain_review
+airfryer-038,airfryer,38,37,Quesadillas de pollo con guacamole,Recetario Airfryer (45)(2).pdf,40,CEREALS_CONTAINING_GLUTEN|MILK,,,0,,,draft_needs_domain_review
+airfryer-039,airfryer,39,38,Alcachofas con parmesano,Recetario Airfryer (45)(2).pdf,41,MILK,,,0,,duplicate_source_number,draft_needs_domain_review
+airfryer-040,airfryer,40,38,Tostones de plátano con cilantro,Recetario Airfryer (45)(2).pdf,42,,,,0,,duplicate_source_number,draft_needs_domain_review
+airfryer-041,airfryer,41,39,Pollo asado en Airfryer,Recetario Airfryer (45)(2).pdf,43,,,,0,,,draft_needs_domain_review
+airfryer-042,airfryer,42,40,Rollitos coreanos con lomo,Recetario Airfryer (45)(2).pdf,44,SOYBEANS,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+airfryer-043,airfryer,43,41,Pollo a la naranja,Recetario Airfryer (45)(2).pdf,45,,,,0,,,draft_needs_domain_review
+airfryer-044,airfryer,44,42,Calabacín en Airfryer,Recetario Airfryer (45)(2).pdf,46,,MILK,,0,,,draft_needs_domain_review
+airfryer-045,airfryer,45,43,Calabaza espagueti,Recetario Airfryer (45)(2).pdf,47,,,,0,,,draft_needs_domain_review
+airfryer-046,airfryer,46,44,Huevos en Airfryer,Recetario Airfryer (45)(2).pdf,48,EGGS,,,0,,,draft_needs_domain_review
+airfryer-047,airfryer,47,45,Pechuga de pollo rellena de espinacas y alcachofas,Recetario Airfryer (45)(2).pdf,49,MILK,,,0,,,draft_needs_domain_review
+bowl-001,bowl,1,1,Bowl de Pollo Crujiente estilo Buffalo,Recetario de Bowls (25)(1).pdf,2,CELERY,MILK,EGGS|MUSTARD,1,,,draft_needs_domain_review
+bowl-002,bowl,2,2,Bowl de Pollo a la Naranja,Recetario de Bowls (25)(1).pdf,3,SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+bowl-003,bowl,3,3,Bowl de Albóndigas de Pollo con Salsa Sweet Chili,Recetario de Bowls (25)(1).pdf,4,CEREALS_CONTAINING_GLUTEN|EGGS|PEANUTS|SOYBEANS,,,1,,,draft_needs_domain_review
+bowl-004,bowl,4,4,Bowl de Pollo con Chimichurri,Recetario de Bowls (25)(1).pdf,5,,,SULPHITES,1,,,draft_needs_domain_review
+bowl-005,bowl,5,5,Bowl de Pollo con Hot Honey y Arroz,Recetario de Bowls (25)(1).pdf,6,,MILK,,0,,,draft_needs_domain_review
+bowl-006,bowl,6,6,Chicken Shawarma Grain Bowl,Recetario de Bowls (25)(1).pdf,7,CEREALS_CONTAINING_GLUTEN|MILK,,EGGS|SOYBEANS|TREE_NUTS|LUPIN,1,,,draft_needs_domain_review
+bowl-007,bowl,7,7,Spicy Cashew Chicken Noodle Bowl,Recetario de Bowls (25)(1).pdf,8,SOYBEANS|TREE_NUTS,,CEREALS_CONTAINING_GLUTEN|MILK|CELERY,2,,,draft_needs_domain_review
+bowl-008,bowl,8,8,Bowl de Pollo a la Cebolla Francesa,Recetario de Bowls (25)(1).pdf,9,MILK|MUSTARD,,CEREALS_CONTAINING_GLUTEN|EGGS|FISH|SOYBEANS|TREE_NUTS|CELERY|SULPHITES|LUPIN,4,,,draft_needs_domain_review
+bowl-009,bowl,9,9,Bowl de Pollo BBQ con Arroz,Recetario de Bowls (25)(1).pdf,10,,,CEREALS_CONTAINING_GLUTEN|FISH|SOYBEANS|MUSTARD|SULPHITES,1,,,draft_needs_domain_review
+bowl-010,bowl,10,10,Bowl de Pollo estilo Burrito (Meal Prep),Recetario de Bowls (25)(1).pdf,11,MILK,,CEREALS_CONTAINING_GLUTEN,1,,preparation_ingredient_mismatch,draft_needs_domain_review
+bowl-011,bowl,11,11,Bowl de Pollo con Miel y Sésamo,Recetario de Bowls (25)(1).pdf,12,SESAME,SOYBEANS,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+bowl-012,bowl,12,12,Bowl Griego de Pollo,Recetario de Bowls (25)(1).pdf,13,MILK,,,0,,,draft_needs_domain_review
+bowl-013,bowl,13,13,Bowl de Pollo estilo Chipotle,Recetario de Bowls (25)(1).pdf,14,MILK,,,0,,,draft_needs_domain_review
+bowl-014,bowl,14,14,Bowl de Pollo al Pastor,Recetario de Bowls (25)(1).pdf,15,,,CEREALS_CONTAINING_GLUTEN|MUSTARD,1,,,draft_needs_domain_review
+bowl-015,bowl,15,15,Bowl Mexicano Low-Carb (Meal Prep),Recetario de Bowls (25)(1).pdf,16,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY,1,,,draft_needs_domain_review
+bowl-016,bowl,16,16,Bowl de taco,Recetario de Bowls (25)(1).pdf,17,,MILK,,0,,,draft_needs_domain_review
+bowl-017,bowl,17,17,Bowl de Ternera al Jengibre con Brócoli,Recetario de Bowls (25)(1).pdf,18,SOYBEANS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+bowl-018,bowl,18,18,Bowl Coreano de Ternera Molida,Recetario de Bowls (25)(1).pdf,19,SESAME,SOYBEANS,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+bowl-019,bowl,19,19,Bowl de Arroz con Curry y Hamburguesa de Ternera,Recetario de Bowls (25)(1).pdf,20,,,CEREALS_CONTAINING_GLUTEN|SOYBEANS|MILK|CELERY|MUSTARD,2,,,draft_needs_domain_review
+bowl-020,bowl,20,20,Bowl de Salmón Glaseado con Miso,Recetario de Bowls (25)(1).pdf,21,FISH|SOYBEANS|TREE_NUTS|SESAME,,CEREALS_CONTAINING_GLUTEN,1,,,draft_needs_domain_review
+bowl-021,bowl,21,21,Bowl de Mahi-Mahi estilo Taco,Recetario de Bowls (25)(1).pdf,22,FISH|MILK,,,0,,,draft_needs_domain_review
+bowl-022,bowl,22,22,Bowl de Salmón Glaseado con Miel,Recetario de Bowls (25)(1).pdf,23,EGGS|FISH|SOYBEANS,,CEREALS_CONTAINING_GLUTEN|MUSTARD,3,,,draft_needs_domain_review
+bowl-023,bowl,23,23,Bowl de Camarones Fritos,Recetario de Bowls (25)(1).pdf,24,CRUSTACEANS|EGGS|SOYBEANS,CEREALS_CONTAINING_GLUTEN|MILK,MUSTARD|SULPHITES,2,,,draft_needs_domain_review
+bowl-024,bowl,24,24,Bowl de Arroz con Cilantro y Lima,Recetario de Bowls (25)(1).pdf,25,,,CEREALS_CONTAINING_GLUTEN|EGGS|SOYBEANS|MILK|CELERY|MUSTARD,2,,,draft_needs_domain_review
+bowl-025,bowl,25,25,Bowl de Arroz con Cilantro y Lima,Recetario de Bowls (25)(1).pdf,26,SESAME,,,0,,title_ingredient_mismatch,draft_needs_domain_review

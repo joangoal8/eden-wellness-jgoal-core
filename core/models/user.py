@@ -19,6 +19,8 @@ class UserProfile(SQLModel, table=True):
     # Profile data
     display_name: str | None = Field(default=None, max_length=100)
     region: str | None = Field(default=None, max_length=50)
+    timezone: str | None = Field(default=None, max_length=64)  # IANA name, e.g. Europe/Madrid
+    locale: str | None = Field(default=None, max_length=16)  # e.g. es-ES
     
     # Timestamps
     created_at: datetime = Field(default_factory=datetime.utcnow)

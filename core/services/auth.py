@@ -229,6 +229,18 @@ class FirebaseAuthService:
             logger.error(f"Error getting user {uid}: {e}")
             return None
 
+    def delete_user(self, uid: str) -> None:
+        """
+        Delete a user from Firebase Auth. Already-deleted users are ignored.
+
+        Raises:
+            Exception: If Firebase rejects the deletion
+        """
+        try:
+            auth.delete_user(uid)
+        except auth.UserNotFoundError:
+            logger.info(f"Firebase user already deleted: {uid}")
+
 
 # Default instance
 firebase_auth = FirebaseAuthService()
@@ -258,3 +270,8 @@ def get_user_auth_by_authorization_header(authorization_header: str) -> dict[str
 def get_user_by_uid(uid: str) -> dict[str, Any] | None:
     """Get user info by Firebase UID."""
     return firebase_auth.get_user_by_uid(uid)
+
+
+def delete_firebase_user(uid: str) -> None:
+    """Delete a Firebase Auth user by UID."""
+    firebase_auth.delete_user(uid)

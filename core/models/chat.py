@@ -6,8 +6,9 @@ from uuid import UUID, uuid4
 from typing import Optional, List
 
 from sqlalchemy import Column, String, DateTime, ForeignKey, Text
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, Relationship, SQLModel
+
+from core.models.wellness import JSONType
 
 class Conversation(SQLModel, table=True):
     """
@@ -37,7 +38,7 @@ class ChatMessage(SQLModel, table=True):
     content: str = Field(sa_column=Column(Text))
     
     # AI-specific metadata (tokens, model used, tool calls, recommended actions)
-    meta_data: Optional[dict] = Field(default=None, sa_column=Column(JSONB))
+    meta_data: Optional[dict] = Field(default=None, sa_column=Column(JSONType))
     
     created_at: datetime = Field(default_factory=datetime.utcnow)
 

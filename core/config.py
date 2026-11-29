@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     default_ai_provider: Literal["openai", "gemini", "anthropic"] = "openai"
     
+    # Content images (recipes, exercises, documents): base URL of the media storage
+    media_base_url: str = "/media"
+    media_dir: str | None = None  # Local folder served at /media (development only)
+    
     # CORS (comma-separated). Native apps do not need it
     allowed_origins: str = "http://localhost:3000"
     

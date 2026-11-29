@@ -8,7 +8,7 @@ from sqlalchemy import pool, create_engine
 from sqlmodel import SQLModel
 
 from core.config import get_settings
-from core.models import UserProfile, Conversation, ChatMessage  # Import all models
+from core.models import UserProfile, Conversation, ChatMessage, WellnessProfile, Consent, PlanWeek  # Import all models
 
 # Alembic Config object
 config = context.config

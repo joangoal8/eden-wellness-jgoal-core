@@ -7,6 +7,9 @@ from core.domain.time import js_round, minutes_on_plan_day
 CAFFEINE_LIMIT_MG = 400  # EFSA's safe daily intake for healthy adults
 CAFFEINE_PREGNANCY_LIMIT_MG = 200
 CAFFEINE_CUTOFF_HOURS = 8  # Closer than this to bed, caffeine measurably shortens sleep
+# The "after waking" moment, and how long Eden suggests waiting before caffeine: a default and a suggestion,
+# since the evidence for waiting out the morning cortisol peak is limited
+AFTER_WAKE_MINUTES = 60
 
 
 # Minutes after the last meal of the window still counted as inside it, so a dessert-time shake is not flagged
@@ -49,7 +52,7 @@ def supplement_concerns(profile: dict, supplement: dict) -> list[dict]:
     return concerns
 
 
-def _issues_for(profile: dict, supplement: dict, time: float | None, bed: float, window: dict | None) -> list[dict]:
+def _issues_for(profile: dict, supplement: dict, time: float | None, wake: float, bed: float, window: dict | None) -> list[dict]:
     issues = supplement_concerns(profile, supplement)
     if time is None:
         issues.append({"code": "moment_not_planned"})
@@ -58,6 +61,8 @@ def _issues_for(profile: dict, supplement: dict, time: float | None, bed: float,
         and (time < window["start"] or time > window["end"] + WINDOW_GRACE_MINUTES)
     ):
         issues.append({"code": "breaks_fast"})
+    if time is not None and supplement["caffeineMg"] > 0 and time - wake < AFTER_WAKE_MINUTES:
+        issues.append({"code": "caffeine_on_waking"})
     if time is not None and supplement["caffeineMg"] > 0:
         hours_before_bed = (bed - time) / 60
         if hours_before_bed < CAFFEINE_CUTOFF_HOURS:
@@ -68,6 +73,8 @@ def _issues_for(profile: dict, supplement: dict, time: float | None, bed: float,
 def _dose_time(dose: dict, anchors: dict, wake: float) -> float | None:
     if dose["anchor"] == "wake":
         return wake
+    if dose["anchor"] == "after_wake":
+        return wake + AFTER_WAKE_MINUTES
     if dose["anchor"] == "clock":
         return minutes_on_plan_day(dose["time"], wake) if dose.get("time") else None
     return anchors.get(dose["anchor"])
@@ -75,7 +82,7 @@ def _dose_time(dose: dict, anchors: dict, wake: float) -> float | None:
 
 def schedule_supplements(profile: dict, active: list[dict], anchors: dict, wake: float, bed: float, window: dict | None) -> dict:
     """
-    Places each dose at its moment (waking up, a set time, the meal it goes with, or the end of the day's
+    Places each dose at its moment (waking up, an hour after, a set time, the meal it goes with, or the end of the day's
     training) and flags what conflicts with the person's health, allergies, diet, sleep or eating window.
     It never removes or adds an item. `window` is today's eating window, when the person fasts today.
     """
@@ -88,7 +95,7 @@ def schedule_supplements(profile: dict, active: list[dict], anchors: dict, wake:
             "servings": dose["servings"],
             "anchor": dose["anchor"],
             "time": time,
-            "issues": _issues_for(profile, supplement, time, bed, window),
+            "issues": _issues_for(profile, supplement, time, wake, bed, window),
         })
     caffeine = sum(e["supplement"]["caffeineMg"] * e["dose"]["servings"] for e in active)
     limit = CAFFEINE_PREGNANCY_LIMIT_MG if "pregnancy" in profile["healthFlags"] else CAFFEINE_LIMIT_MG

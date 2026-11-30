@@ -16,7 +16,7 @@ class WellnessProfile(SQLModel, table=True):
     Onboarding questionnaire answers. One per user.
 
     Contains health data (body measurements, health flags): it can only be
-    stored while the user has granted the health_data consent.
+    stored while the user has granted the health_data_processing consent.
     """
     __tablename__ = "eden_wellness_profiles"
 
@@ -39,7 +39,7 @@ class Consent(SQLModel, table=True):
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: str = Field(max_length=128, index=True, foreign_key="eden_user_profiles.uid")
-    consent_type: str = Field(max_length=32)  # terms, privacy, health_data
+    consent_type: str = Field(max_length=32)  # health_data_processing, ai_coach, terms, privacy
     version: str = Field(max_length=20)
     granted: bool
 

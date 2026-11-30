@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import get_settings
 from core.database import check_db_connection
-from core.routers import auth_router, chat_router, wellness_router, account_router, content_router, plans_router
+from core.routers import auth_router, coach_router, me_router, wellness_router, account_router, content_router, plans_router
 
 settings = get_settings()
 
@@ -54,7 +54,8 @@ app.add_middleware(
 
 # Register routers
 app.include_router(auth_router)
-app.include_router(chat_router)
+app.include_router(me_router)
+app.include_router(coach_router)
 app.include_router(wellness_router)
 app.include_router(account_router)
 app.include_router(content_router)

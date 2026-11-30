@@ -3,6 +3,7 @@ import pytest
 
 from core.content import library
 from core.schemas.wellness import WellnessAnswers
+from core.schemas.contracts import CONSENT_VERSION
 
 pytestmark = pytest.mark.asyncio
 
@@ -90,7 +91,7 @@ async def test_candidates_respect_preferences_slot_and_airfryer():
 
 async def test_questionnaire_validates_food_preferences(client):
     assert (await client.post("/api/auth/register", json={})).status_code == 201
-    await client.put("/api/account/consents/health_data", json={"granted": True, "version": "1"})
+    await client.put("/api/account/consents/health_data_processing", json={"granted": True, "version": CONSENT_VERSION})
 
     response = await client.put("/api/wellness-profile", json={
         **BASE,
@@ -120,7 +121,7 @@ async def test_recipe_detail_explains_compatibility(client):
     assert "review_status" not in detail["allergen_info"]
 
     assert (await client.post("/api/auth/register", json={})).status_code == 201
-    await client.put("/api/account/consents/health_data", json={"granted": True, "version": "1"})
+    await client.put("/api/account/consents/health_data_processing", json={"granted": True, "version": CONSENT_VERSION})
     await client.put("/api/wellness-profile", json={**BASE, "diet": "vegan", "allergens": ["soy"]})
 
     compatibility = (await client.get("/api/recipes/breakfast-7")).json()["compatibility"]

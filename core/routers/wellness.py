@@ -2,7 +2,7 @@
 Wellness router - Onboarding questionnaire.
 
 The questionnaire contains health data, so saving it requires the
-health_data consent (see /api/account/consents).
+health_data_processing consent (see /api/account/consents).
 """
 from datetime import datetime, timedelta
 
@@ -133,7 +133,7 @@ async def put_wellness_profile(
     Create or replace the questionnaire (end of onboarding).
 
     Raises:
-        403: If the health_data consent has not been granted
+        403: If the health_data_processing consent has not been granted
     """
     await require_health_consent(session, profile.uid)
 
@@ -170,7 +170,7 @@ async def patch_wellness_profile(
     Update some answers (settings screen). The merged result is validated as a whole.
 
     Raises:
-        403: If the health_data consent has not been granted
+        403: If the health_data_processing consent has not been granted
         404: If onboarding has not been completed
         422: If the merged answers are not valid
     """
@@ -223,7 +223,7 @@ async def preview_plan(
     The current week planned from these answers, without saving anything (onboarding summary).
 
     Raises:
-        403: If the health_data consent has not been granted
+        403: If the health_data_processing consent has not been granted
     """
     await require_health_consent(session, profile.uid)
     answers = request.model_dump(mode="json")

@@ -9,6 +9,7 @@
    "protein": 25
   },
   "caffeineMg": 0,
+  "breaksFast": true,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -39,6 +40,7 @@
    "protein": 25
   },
   "caffeineMg": 0,
+  "breaksFast": true,
   "diet": "vegetarian",
   "allergens": [
    "milk"
@@ -68,6 +70,7 @@
   "serving": "3–5 g",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -95,6 +98,7 @@
   "serving": "1 comprimido",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [],
@@ -120,6 +124,7 @@
   "serving": "1 cápsula o gotas",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -147,6 +152,7 @@
   "serving": "1–2 cápsulas",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -174,6 +180,7 @@
   "serving": "1 comprimido",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -202,6 +209,7 @@
   "serving": "1 cápsula",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -231,6 +239,7 @@
   "serving": "1 infusión o cápsula",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -254,11 +263,12 @@
  },
  {
   "id": "matcha",
-  "title": "Té matcha",
+  "title": "Té matcha (con agua)",
   "category": "beverage",
   "serving": "1 cucharadita (unos 2 g)",
   "nutrition": null,
   "caffeineMg": 60,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -267,7 +277,7 @@
   "evidence": {
    "grade": "limited",
    "use": "Energía y concentración",
-   "summary": "Aporta cafeína y L-teanina. Mucha gente lo nota como un efecto más suave que el del café.",
+   "summary": "Aporta cafeína y L-teanina. Mucha gente lo nota como un efecto más suave que el del café. Preparado con agua no rompe el ayuno.",
    "limits": "La cafeína varía mucho según la marca y la cantidad. EFSA considera seguros hasta 400 mg de cafeína al día en adultos sanos (200 mg en embarazo). Tomada a menos de unas 8 horas de acostarte puede acortar el sueño."
   },
   "cautionText": "En embarazo, cuenta su cafeína en el límite diario de 200 mg.",
@@ -289,11 +299,12 @@
  },
  {
   "id": "coffee",
-  "title": "Café",
+  "title": "Café solo o americano",
   "category": "beverage",
-  "serving": "1 café (espresso o taza pequeña)",
+  "serving": "1 café (espresso o taza)",
   "nutrition": null,
   "caffeineMg": 80,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [
@@ -302,8 +313,45 @@
   "evidence": {
    "grade": "moderate",
    "use": "Alerta y rendimiento",
-   "summary": "La cafeína mejora la alerta y el rendimiento en ejercicio. Un consumo moderado de café se asocia a buena salud en estudios observacionales.",
+   "summary": "La cafeína mejora la alerta y el rendimiento en ejercicio. Un consumo moderado de café se asocia a buena salud en estudios observacionales. Solo o americano, sin leche ni azúcar, no rompe el ayuno.",
    "limits": "Asociación no es causa. EFSA considera seguros hasta 400 mg de cafeína al día en adultos sanos (200 mg en embarazo). Tomada a menos de unas 8 horas de acostarte puede acortar el sueño."
+  },
+  "cautionText": "En embarazo, el límite diario de cafeína es de 200 mg.",
+  "sources": [
+   {
+    "label": "EFSA · Scientific opinion on the safety of caffeine · 2015",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102"
+   },
+   {
+    "label": "Gardiner et al. · Sleep Medicine Reviews · 2023",
+    "url": "https://doi.org/10.1016/j.smrv.2023.101764"
+   }
+  ],
+  "reviewStatus": "draft"
+ },
+ {
+  "id": "coffee-with-milk",
+  "title": "Café con leche",
+  "category": "beverage",
+  "serving": "1 taza (con unos 100 ml de leche)",
+  "nutrition": {
+   "kcal": 50,
+   "protein": 3
+  },
+  "caffeineMg": 80,
+  "breaksFast": true,
+  "diet": "vegetarian",
+  "allergens": [
+   "milk"
+  ],
+  "cautions": [
+   "pregnancy"
+  ],
+  "evidence": {
+   "grade": "moderate",
+   "use": "Alerta y rendimiento",
+   "summary": "La misma cafeína que un café solo. La leche aporta algo de energía y proteína, así que rompe el ayuno.",
+   "limits": "Con bebida vegetal cambia la energía y el alérgeno: revisa la etiqueta. EFSA considera seguros hasta 400 mg de cafeína al día en adultos sanos (200 mg en embarazo). Tomada a menos de unas 8 horas de acostarte puede acortar el sueño."
   },
   "cautionText": "En embarazo, el límite diario de cafeína es de 200 mg.",
   "sources": [
@@ -325,6 +373,7 @@
   "serving": "1 cápsula",
   "nutrition": null,
   "caffeineMg": 0,
+  "breaksFast": false,
   "diet": "vegan",
   "allergens": [],
   "cautions": [

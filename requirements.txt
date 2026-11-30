@@ -19,20 +19,8 @@ firebase-admin==6.4.0
 # HTTP Client
 httpx==0.26.0
 
-# SSE Streaming
-sse-starlette==2.0.0
-
-# AI Providers (model-agnostic)
-openai>=1.52.0
-google-generativeai>=0.4.0
-anthropic>=0.18.0
-
-# LangChain Ecosystem (AI Agent Architecture)
-langchain-core>=0.3.0
-langchain-openai>=0.2.0
-langchain-anthropic>=0.2.0
-langchain-google-genai>=2.0.0
-langgraph>=0.2.0
+# Coach: Claude through the Anthropic API
+anthropic>=0.105.0
 
 # Testing
 pytest==7.4.4

@@ -79,6 +79,7 @@ def _supplement(item: dict) -> SupplementItem:
         **{k: item[k] for k in ("id", "title", "category", "serving", "nutrition", "diet", "allergens",
                                 "cautions", "evidence", "sources")},
         caffeine_mg=item["caffeineMg"],
+        breaks_fast=item["breaksFast"],
         caution_text=item["cautionText"],
         review_status=item["reviewStatus"],
     )

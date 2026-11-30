@@ -28,11 +28,13 @@ class Settings(BaseSettings):
     # Firebase Authentication
     firebase_service_account_path: str | None = None  # Path to service account JSON
     
-    # AI Providers
-    openai_api_key: str | None = None
-    google_api_key: str | None = None
-    anthropic_api_key: str | None = None
-    default_ai_provider: Literal["openai", "gemini", "anthropic"] = "openai"
+    # Coach: any provider behind core.llm (see core/llm/providers.py); model names are the provider's own.
+    # Without the provider's credentials the coach answers 503
+    llm_provider: Literal["anthropic"] = "anthropic"
+    anthropic_api_key: str = ""  # From the Claude Console
+    coach_model: str = "claude-opus-5-5"
+    safety_model: str = "claude-opus-5-5"
+    coach_daily_limit: int = 60
     
     # Content images (recipes, exercises, documents): base URL of the media storage
     media_base_url: str = "/media"

@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from core.config import get_settings
 # Import models to register them with SQLModel metadata
-from core.models import user, chat, wellness, plan
+from core.models import user, chat, wellness, plan, state
 
 
 def get_database_url() -> str:

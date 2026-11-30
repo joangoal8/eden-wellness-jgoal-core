@@ -29,7 +29,7 @@ def test_migrations_cover_models_and_enable_rls():
 def test_only_eden_routes_are_mounted():
     paths = {route.path for route in app.routes}
     assert "/api/auth/me" in paths
-    assert "/api/chat_sse" in paths
+    assert {"/v1/coach/messages", "/v1/me/state", "/v1/me/consents"} <= paths
     assert not any(
         word in path
         for path in paths

@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 from core.models.chat import ChatMessage, Conversation
 from core.models.user import UserProfile
 from core.models.wellness import Consent, WellnessProfile
+from core.schemas.contracts import CONSENT_VERSION
 
 pytestmark = pytest.mark.asyncio
 
@@ -17,7 +18,7 @@ async def register(client, **body):
 
 
 async def grant_health(client, granted=True):
-    response = await client.put("/api/account/consents/health_data", json={"granted": granted, "version": "1"})
+    response = await client.put("/api/account/consents/health_data_processing", json={"granted": granted, "version": CONSENT_VERSION})
     assert response.status_code == 200, response.text
 
 
@@ -137,7 +138,7 @@ async def test_consent_versions_and_withdrawal_deletes_health_data(client, sessi
     await onboard(client)
 
     consents = {c["consent_type"]: c for c in (await client.get("/api/account/consents")).json()}
-    assert consents["health_data"]["granted"] is True
+    assert consents["health_data_processing"]["granted"] is True
     assert consents["terms"]["granted"] is False
 
     outdated = await client.put("/api/account/consents/terms", json={"granted": True, "version": "0"})
@@ -170,7 +171,7 @@ async def test_export_contains_all_user_data(client, session_maker):
     export = (await client.get("/api/account/export")).json()
     assert export["account"] == {"uid": "user-1", "email": "user-1@example.com"}
     assert export["wellness_profile"]["answers"]["intent"] == "Más calma"
-    assert [c["consent_type"] for c in export["consents"]] == ["health_data"]
+    assert [c["consent_type"] for c in export["consents"]] == ["health_data_processing"]
     assert export["conversations"][0]["messages"][0]["content"] == "Hola"
 
 

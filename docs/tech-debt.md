@@ -8,13 +8,39 @@ Added to the backend before aligning with the app, and absent from `@eden/contra
 
 - `other_allergies` and `disliked_ingredients`: free-text exclusions matched against recipe ingredients.
 - `timezone` and `locale` on the user profile: "current week" falls back to UTC without them.
-- `terms` and `privacy` consents: the app only has `health_data_processing` and `ai_coach`.
+- `terms` and `privacy` consents: the app has `health_data_processing` and `ai_coach`, which the
+  backend now uses too; `terms` and `privacy` remain backend-only, under `/api/account/consents`.
 
 Decide whether to add them to the app's contracts or drop them from the backend. Until then they
 are not part of the synced state.
 
-## Google Cloud project for the coach
+## Two account APIs
 
-The coach will run Claude on Vertex AI in `europe-west1`. The GCP project is not chosen yet
-(`goalitycs-app`, the Firebase project, or a new one), and the models must be enabled in Model
-Garden for that region before launch.
+`/v1/me` and `/v1/coach` mirror the app's API (`apps/api`), so the app can switch to this backend; `/api/*`
+is the backend's own (onboarding questionnaire, stored plan weeks, content). The app's synced state document
+(`eden_user_states`) and the wellness profile with its plan weeks are separate stores of overlapping data.
+Decide which one the backend keeps once the app moves here.
+
+They also run different planners. `core/domain` mirrors the app's engine and is checked against it by
+`tests/test_app_parity.py` (events, repeating commitments, work tasks, one-day edits, conflict fixes); the coach
+uses it. `/api/plans/*` still runs the prototype engine in `core/planning/engine.py` (ENGINE_VERSION 1), so those
+endpoints know nothing of commitments, work tasks or day edits. Moving them onto `core/domain` with the week's
+`PlanAdjustments` as stored state, or retiring them in favour of `/v1/me/state`, is part of the same decision.
+
+Consent rows recorded as `health_data` (version "1") before the app's purposes were adopted are not migrated:
+those users accept `health_data_processing` again, which the new text needs anyway.
+
+## Coach gaps against the app's
+
+- The app falls back to `COACH_FALLBACK_MODEL` when the primary model declines; the Python SDK has no refusal
+  fallback middleware, so a refusal ends the turn with `unavailable`.
+- No request body limit (the app caps bodies at 512 KB).
+- Coach conversations must be deleted after 90 days (the privacy text says so). The app documents a daily job for
+  its table (`apps/api/migrations/001_initial.sql`); the backend needs the same for `eden_chat_messages`.
+
+## Where the coach's data is processed
+
+The coach calls the Anthropic API directly with a Claude Console key, as the other Goalytics backends do,
+instead of Claude on Vertex AI in `europe-west1`. Messages, plan context and shared diary entries are therefore
+processed by Anthropic and may leave the EU. The consent text says so; before launch, check the Anthropic DPA
+(transfer safeguards, retention, no training on API data) with legal and decide whether EU-only processing is needed.

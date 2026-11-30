@@ -33,14 +33,17 @@ DIETS = ("varied", "pescetarian", "vegetarian", "vegan")
 MEAL_SLOTS = ("breakfast", "lunch", "snack", "dinner")
 WORK_TASK_KINDS = ("focus", "meeting", "admin", "other")
 LIFE_AREAS = ("body", "mind", "spirit", "work", "relationships")
-SUPPLEMENT_ANCHORS = (*MEAL_SLOTS, "training", "wake", "clock")
-# Mirrors JOURNAL_SHARE_LIMITS in the app's domain: what the coach may read of the diary in one turn
+SUPPLEMENT_ANCHORS = (*MEAL_SLOTS, "training", "wake", "after_wake", "clock")
+# Mirror JOURNAL_LIMITS and JOURNAL_SHARE_LIMITS in the app's domain: one diary entry, and what the coach may
+# read of the diary in one turn
+JOURNAL_LIMITS = {"text": 4000, "gratitude": 3, "gratitude_text": 200}
 JOURNAL_SHARE_LIMITS = {"days": 14, "entries": 10, "chars": 600}
+JOURNAL_MAX_ENTRIES = 3660  # One entry a day: ten years of diary
 
 # Versioned so a change in the privacy text forces a new explicit consent (GDPR art. 9)
-CONSENT_VERSION = "2026-11-01"
-CONSENT_PURPOSES = ("health_data_processing", "ai_coach", "journal_ai")
-# What the coach needs to run at all; sharing the diary (journal_ai) is a separate, optional choice
+CONSENT_VERSION = "2026-11-30.2"
+CONSENT_PURPOSES = ("health_data_processing", "ai_coach")
+# What the coach needs to run. The diary is part of what the coach reads, under ai_coach
 COACH_PURPOSES = ("health_data_processing", "ai_coach")
 
 
@@ -321,9 +324,11 @@ class PlanAdjustments(Contract):
     work_tasks: dict[DayKey, Annotated[list[WorkTask], Field(max_length=30)]] | None = None
     work_hours: dict[DayKey, WorkHours | None] | None = None
     events: list[PersonalEvent] | None = Field(default=None, max_length=70)
-
-    def to_engine(self) -> dict:
-        return self.model_dump(mode="json", by_alias=True, exclude_none=True)
+    # Every field is optional in the app: an unset one is absent (a day off inside work_hours stays null)
+    omit_when_unset = frozenset({
+        "light_days", "meal_choices", "meal_portions", "schedule_overrides", "duration_overrides", "skipped_blocks",
+        "extra_minutes", "meal_times", "work_tasks", "work_hours", "events",
+    })
 
 
 class CheckIn(Contract):
@@ -341,12 +346,27 @@ class WeeklyReview(Contract):
     total_blocks: int = Field(ge=0)
     # How each part of life felt this week, 1-10: the balance wheel. Optional, and any area may be left out
     balance: dict[Literal[LIFE_AREAS], Annotated[int, Field(ge=1, le=10)]] | None = None
+    omit_when_unset = frozenset({"balance"})
 
 
 class ConsentDecision(Contract):
     purpose: Literal[CONSENT_PURPOSES]
     version: str = Field(max_length=20)
     granted: bool
+
+
+class JournalEntry(Contract):
+    """One day of the diary, as kept in the account. Entries sent before 2026-11-30.2 may carry a `private` flag, now ignored."""
+    id: str = Field(min_length=1, max_length=64)
+    date: date
+    gratitude: list[Annotated[str, StringConstraints(max_length=JOURNAL_LIMITS["gratitude_text"])]] = Field(
+        max_length=JOURNAL_LIMITS["gratitude"]
+    )
+    text: str = Field(max_length=JOURNAL_LIMITS["text"])
+    areas: list[Literal[LIFE_AREAS]] = Field(max_length=len(LIFE_AREAS))
+    prompt_id: str | None = Field(default=None, max_length=64)
+    updated_at: datetime
+    omit_when_unset = frozenset({"prompt_id"})
 
 
 class UserState(Contract):
@@ -356,7 +376,10 @@ class UserState(Contract):
     completions: dict[date, Annotated[list[Annotated[str, StringConstraints(max_length=40)]], Field(max_length=40)]]
     check_ins: list[CheckIn] = Field(max_length=800)
     reviews: list[WeeklyReview] = Field(max_length=120)
+    # Absent in documents stored before the diary was kept in the account
+    journal: list[JournalEntry] | None = Field(default=None, max_length=JOURNAL_MAX_ENTRIES)
     updated_at: datetime
+    omit_when_unset = frozenset({"journal"})
 
 
 class SharedJournalEntry(Contract):
@@ -367,7 +390,8 @@ class SharedJournalEntry(Contract):
     truncated: bool
 
 
-# Diary entries the person lets the coach read for one turn: sent with the message, used and dropped, never stored
+# The recent diary the coach can read for one turn, sent with the message under the coach consent. The coach reads
+# only this excerpt, never the stored diary
 JournalShare = Annotated[list[SharedJournalEntry], Field(max_length=JOURNAL_SHARE_LIMITS["entries"])]
 
 

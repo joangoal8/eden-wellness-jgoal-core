@@ -8,6 +8,7 @@ from core.content import library
 from core.models.plan import PlanWeek
 from core.planning import engine
 from core.services.planning import monday_of
+from core.schemas.contracts import CONSENT_VERSION
 
 pytestmark = pytest.mark.asyncio
 
@@ -17,7 +18,7 @@ MONDAY = monday_of(datetime.now(timezone.utc).date())  # Users without a timezon
 
 async def onboard(client, **answers):
     assert (await client.post("/api/auth/register", json={})).status_code == 201
-    await client.put("/api/account/consents/health_data", json={"granted": True, "version": "1"})
+    await client.put("/api/account/consents/health_data_processing", json={"granted": True, "version": CONSENT_VERSION})
     response = await client.put("/api/wellness-profile", json={**ANSWERS, **answers})
     assert response.status_code == 201, response.text
 
@@ -147,7 +148,7 @@ async def test_plans_are_deleted_with_the_profile_consent_or_account(client, ses
     monkeypatch.setattr("core.routers.account.delete_firebase_user", lambda uid: None)
     for cleanup in (
         lambda: client.delete("/api/wellness-profile"),
-        lambda: client.put("/api/account/consents/health_data", json={"granted": False, "version": "1"}),
+        lambda: client.put("/api/account/consents/health_data_processing", json={"granted": False, "version": CONSENT_VERSION}),
         lambda: client.delete("/api/account"),
     ):
         client.uid = f"user-{id(cleanup)}"

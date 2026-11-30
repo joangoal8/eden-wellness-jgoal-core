@@ -71,7 +71,7 @@ async def update_consent(
     """
     Grant or withdraw a consent.
 
-    Withdrawing health_data deletes the wellness profile.
+    Withdrawing health_data_processing erases the health data it covered.
 
     Raises:
         409: If the version is not the current one (the app shows outdated text)

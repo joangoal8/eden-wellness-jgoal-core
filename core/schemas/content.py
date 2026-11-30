@@ -180,6 +180,7 @@ class SupplementItem(BaseModel):
     serving: str
     nutrition: SupplementNutrition | None  # Per serving, when it adds energy or protein worth counting
     caffeine_mg: float
+    breaks_fast: bool  # Adds energy, so it ends a fast; black coffee or tea does not
     diet: str
     allergens: list[str]
     cautions: list[str]  # Health flags under which it should be agreed with a professional

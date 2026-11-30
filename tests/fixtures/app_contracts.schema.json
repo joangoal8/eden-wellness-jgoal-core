@@ -5,10 +5,9 @@
  ],
  "CONSENT_PURPOSES": [
   "health_data_processing",
-  "ai_coach",
-  "journal_ai"
+  "ai_coach"
  ],
- "CONSENT_VERSION": "2026-11-01",
+ "CONSENT_VERSION": "2026-11-30.2",
  "checkInSchema": {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
@@ -453,8 +452,7 @@
     "type": "string",
     "enum": [
      "health_data_processing",
-     "ai_coach",
-     "journal_ai"
+     "ai_coach"
     ]
    },
    "version": {
@@ -485,6 +483,65 @@
   "required": [
    "label",
    "phone"
+  ]
+ },
+ "journalEntrySchema": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 64
+   },
+   "date": {
+    "type": "string",
+    "format": "date",
+    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+   },
+   "gratitude": {
+    "maxItems": 3,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "text": {
+    "type": "string",
+    "maxLength": 4000
+   },
+   "areas": {
+    "maxItems": 5,
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "body",
+      "mind",
+      "spirit",
+      "work",
+      "relationships"
+     ]
+    }
+   },
+   "promptId": {
+    "type": "string",
+    "maxLength": 64
+   },
+   "updatedAt": {
+    "type": "string",
+    "format": "date-time",
+    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+   }
+  },
+  "required": [
+   "id",
+   "date",
+   "gratitude",
+   "text",
+   "areas",
+   "updatedAt"
   ]
  },
  "journalShareSchema": {
@@ -1107,6 +1164,7 @@
            "dinner",
            "training",
            "wake",
+           "after_wake",
            "clock"
           ]
          },
@@ -2053,6 +2111,7 @@
              "dinner",
              "training",
              "wake",
+             "after_wake",
              "clock"
             ]
            },
@@ -2770,6 +2829,68 @@
       "note",
       "completedBlocks",
       "totalBlocks"
+     ]
+    }
+   },
+   "journal": {
+    "maxItems": 3660,
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 64
+      },
+      "date": {
+       "type": "string",
+       "format": "date",
+       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+      },
+      "gratitude": {
+       "maxItems": 3,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 4000
+      },
+      "areas": {
+       "maxItems": 5,
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "body",
+         "mind",
+         "spirit",
+         "work",
+         "relationships"
+        ]
+       }
+      },
+      "promptId": {
+       "type": "string",
+       "maxLength": 64
+      },
+      "updatedAt": {
+       "type": "string",
+       "format": "date-time",
+       "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+      }
+     },
+     "required": [
+      "id",
+      "date",
+      "gratitude",
+      "text",
+      "areas",
+      "updatedAt"
      ]
     }
    },

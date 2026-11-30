@@ -62,6 +62,16 @@ def add_days(value: str, days: int) -> str:
     return (parse_iso_date(value) + timedelta(days=days)).isoformat()
 
 
+def days_between(start: str, end: str) -> int:
+    """Whole days from `start` to `end`; negative when `end` is earlier."""
+    return (parse_iso_date(end) - parse_iso_date(start)).days
+
+
+def day_of_week(value: str) -> int:
+    """Monday is 0."""
+    return parse_iso_date(value).weekday()
+
+
 def monday_of(value: str) -> str:
     day = parse_iso_date(value)
     return (day - timedelta(days=day.weekday())).isoformat()

@@ -23,6 +23,7 @@ MODELS = {
     "checkInSchema": contracts.CheckIn,
     "weeklyReviewSchema": contracts.WeeklyReview,
     "consentSchema": contracts.ConsentDecision,
+    "journalEntrySchema": contracts.JournalEntry,
     "userStateSchema": contracts.UserState,
     "coachRequestSchema": contracts.CoachRequest,
     "proposedChangeSchema": contracts.ProposedChange,
@@ -212,3 +213,12 @@ def test_shared_diary_entries_are_bounded():
         contracts.CoachRequest.model_validate({**request, "journal": [{**entry, "text": "a" * 2000}]})
     with pytest.raises(ValidationError):
         contracts.CoachRequest.model_validate({**request, "journal": [entry] * 11})
+
+
+def test_unset_optional_fields_are_left_out_as_zod_expects():
+    # zod's .optional() accepts a missing key but rejects null, so nothing unset may be written as null
+    assert contracts.PlanAdjustments.omit_when_unset == set(contracts.PlanAdjustments.model_fields)
+    review = {"weekStart": "2026-11-23", "ease": "ok", "next": "maintain", "note": "", "completedBlocks": 1, "totalBlocks": 2}
+    assert "balance" not in contracts.WeeklyReview.model_validate(review).model_dump(by_alias=True)
+    day_off = contracts.PlanAdjustments.model_validate({"workHours": {"4": None}}).model_dump(mode="json", by_alias=True)
+    assert day_off == {"workHours": {"4": None}}

@@ -59,11 +59,22 @@ def default_slots(profile: dict) -> list[str]:
     return ["breakfast", "lunch", "snack", "dinner"] if profile["meals"]["snackEnabled"] else ["breakfast", "lunch", "dinner"]
 
 
-def planned_meals(profile: dict, day: int, wake: float) -> list[dict]:
-    """The meals a day plans and when: the snack only if enabled, and only what fits the eating window."""
+def planned_meals(profile: dict, day: int, wake: float, adjustments: dict | None = None) -> list[dict]:
+    """
+    The meals a day plans and when: the snack only if enabled, only what fits the eating window, and the person's
+    own changes for that day. A time they set by hand is kept as they set it, and a meal they skip is left out,
+    so the others are sized to cover the day.
+    """
+    adjustments = adjustments or {}
     fasting = eating_window(profile, day, wake)
     meals = []
     for slot in default_slots(profile):
+        if f"{day}:meal-{slot}" in (adjustments.get("skippedBlocks") or []):
+            continue
+        chosen = (adjustments.get("mealTimes") or {}).get(f"{day}:{slot}")
+        if chosen:
+            meals.append({"slot": slot, "time": minutes_on_plan_day(chosen, wake)})
+            continue
         preferred = minutes_on_plan_day(profile["meals"]["times"][slot], wake)
         time = meal_time_in_window(slot, preferred, fasting["window"]) if fasting["kind"] == "active" else preferred
         if time is not None:

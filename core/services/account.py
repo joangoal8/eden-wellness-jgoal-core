@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.models.chat import ChatMessage, Conversation
 from core.models.plan import PlanWeek
+from core.models.state import UserStateDocument
 from core.models.user import UserProfile
 from core.models.wellness import Consent, WellnessProfile
 
@@ -19,6 +20,7 @@ async def export_account_data(session: AsyncSession, uid: str, email: str | None
     """Everything Eden stores about a user, as JSON."""
     profile = await session.get(UserProfile, uid)
     wellness = await session.get(WellnessProfile, uid)
+    state = await session.get(UserStateDocument, uid)
     consents = await session.execute(
         select(Consent).where(Consent.user_id == uid).order_by(Consent.created_at)
     )
@@ -46,6 +48,7 @@ async def export_account_data(session: AsyncSession, uid: str, email: str | None
         "account": {"uid": uid, "email": email},
         "profile": _row(profile) if profile else None,
         "wellness_profile": _row(wellness) if wellness else None,
+        "state": state.state if state else None,
         "consents": [_row(c) for c in consents.scalars().all()],
         "plans": [_row(p) for p in plans.scalars().all()],
         "conversations": conversation_data,
@@ -57,6 +60,7 @@ async def delete_account_data(session: AsyncSession, uid: str) -> None:
     conversation_ids = select(Conversation.id).where(Conversation.user_id == uid)
     await session.execute(delete(ChatMessage).where(ChatMessage.conversation_id.in_(conversation_ids)))
     await session.execute(delete(Conversation).where(Conversation.user_id == uid))
+    await session.execute(delete(UserStateDocument).where(UserStateDocument.uid == uid))
     await session.execute(delete(PlanWeek).where(PlanWeek.user_id == uid))
     await session.execute(delete(WellnessProfile).where(WellnessProfile.uid == uid))
     await session.execute(delete(Consent).where(Consent.user_id == uid))

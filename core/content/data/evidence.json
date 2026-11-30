@@ -136,5 +136,26 @@
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/"
    }
   ]
+ },
+ "journaling": {
+  "id": "journaling",
+  "title": "Gratitud y escritura reflexiva",
+  "strength": "Efectos pequeños pero consistentes",
+  "summary": "En el estudio de Emmons y McCullough, anotar cada semana cosas por las que dar las gracias se asoció con más bienestar que anotar molestias o sucesos neutros. Los metaanálisis encuentran efectos positivos pequeños tanto en las prácticas de gratitud como en la escritura expresiva, que en los estudios se hacía en sesiones de 15–20 minutos, unos 3–4 días.",
+  "limits": "Los efectos medios son modestos y varían mucho entre personas; no sustituye a la terapia. Escribir sobre algo difícil puede remover emociones a corto plazo: si te pasa a menudo o te desborda, habla con un profesional.",
+  "sources": [
+   {
+    "label": "Emmons y McCullough · J Pers Soc Psychol · 2003",
+    "url": "https://doi.org/10.1037/0022-3514.84.2.377"
+   },
+   {
+    "label": "Davis et al. · J Couns Psychol · 2016",
+    "url": "https://doi.org/10.1037/cou0000107"
+   },
+   {
+    "label": "Frattaroli · Psychol Bull · 2006",
+    "url": "https://doi.org/10.1037/0033-2909.132.6.823"
+   }
+  ]
  }
 }

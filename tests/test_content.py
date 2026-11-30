@@ -2,20 +2,21 @@
 import pytest
 
 from core.content import library
+from core.schemas.contracts import CONSENT_VERSION
 
 pytestmark = pytest.mark.asyncio
 
 
 async def onboard(client, **answers):
     assert (await client.post("/api/auth/register", json={})).status_code == 201
-    await client.put("/api/account/consents/health_data", json={"granted": True, "version": "1"})
+    await client.put("/api/account/consents/health_data_processing", json={"granted": True, "version": CONSENT_VERSION})
     body = {"goals": ["energy"], "values": ["calm"], **answers}
     assert (await client.put("/api/wellness-profile", json=body)).status_code == 201
 
 
 async def test_content_is_complete_and_consistent():
     recipes, exercises, sources = library.recipes(), library.exercises(), library.sources()
-    assert (len(recipes), len(exercises), len(sources), len(library.evidence()), len(library.supplements())) == (302, 39, 7, 10, 12)
+    assert (len(recipes), len(exercises), len(sources), len(library.evidence()), len(library.supplements())) == (302, 39, 7, 11, 13)
     assert all(r["sourceId"] in sources and r["imageIds"] for r in recipes.values())
     assert all(
         row["exerciseId"] in exercises
@@ -118,7 +119,7 @@ async def test_sources_pages_and_evidence(client):
 
 async def test_supplements(client):
     supplements = {s["id"]: s for s in (await client.get("/api/supplements")).json()}
-    assert sorted(s["id"] for s in supplements.values() if s["caffeine_mg"] > 0) == ["coffee", "matcha"]
+    assert sorted(s["id"] for s in supplements.values() if s["caffeine_mg"] > 0) == ["coffee", "coffee-with-milk", "matcha"]
     assert supplements["vegan-protein-isolate"]["diet"] == "vegan"
     assert all((s["caution_text"] is not None) == bool(s["cautions"]) for s in supplements.values())
     whey = (await client.get("/api/supplements/whey-isolate")).json()

@@ -26,11 +26,11 @@ permissions:
   contents: read
 
 env:
-  GCP_PROJECT_ID: goalitycs-app
+  GCP_PROJECT_ID: goalytics-app
   GCP_REGION: europe-southwest1
-  ARTIFACT_REGISTRY: europe-southwest1-docker.pkg.dev/goalitycs-app/eden
+  ARTIFACT_REGISTRY: europe-southwest1-docker.pkg.dev/goalytics-app/eden
   IMAGE_NAME: eden-core
-  RUNTIME_SERVICE_ACCOUNT: eden-core-runtime@goalitycs-app.iam.gserviceaccount.com
+  RUNTIME_SERVICE_ACCOUNT: eden-core-runtime@goalytics-app.iam.gserviceaccount.com
 
 jobs:
   # ── Reusable workflow gate (skipped for tag deploys) ─────────────

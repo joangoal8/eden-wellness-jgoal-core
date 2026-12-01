@@ -21,7 +21,7 @@
 set -euo pipefail
 
 # ── Defaults ────────────────────────────────────────────────────────
-GCP_PROJECT="goalitycs-app"
+GCP_PROJECT="goalytics-app"
 GCP_REGION="europe-southwest1"
 REPOSITORY="eden"
 RUNTIME_SA="eden-core-runtime"
@@ -53,7 +53,7 @@ SECRETS=(
 # Listed here for documentation only; deploy.yml passes them.
 #
 #   ENVIRONMENT              staging | production
-#   GOOGLE_CLOUD_PROJECT     goalitycs-app (Firebase Admin's project)
+#   GOOGLE_CLOUD_PROJECT     goalytics-app (Firebase Admin's project)
 #   LLM_PROVIDER             anthropic
 #   COACH_MODEL              claude-opus-5-5
 #   SAFETY_MODEL             claude-opus-5-5

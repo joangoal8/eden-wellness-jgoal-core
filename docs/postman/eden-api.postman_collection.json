@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "9e1a4a39-0f8a-530e-a5ce-f889bc4105ef",
     "name": "Eden API",
-    "description": "Eden backend (eden-wellness-jgoal-core). Generated from the code on 2026-11-29.\n\n1. Import this collection and the **Eden · Local** environment, and select the environment.\n2. Fill `firebaseWebApiKey`, `email` and `password` (Firebase console → goalitycs-app → Project settings).\n3. Run **0 · Sign in** to save the ID token, then **2 · Auth → Register** once.\n\nFolders follow a working order. Requests marked destructive or irreversible delete data.",
+    "description": "Eden backend (eden-wellness-jgoal-core). Generated from the code on 2026-11-29.\n\n1. Import this collection and the **Eden · Local** environment, and select the environment.\n2. Fill `firebaseWebApiKey`, `email` and `password` (Firebase console → goalytics-app → Project settings).\n3. Run **0 · Sign in** to save the ID token, then **2 · Auth → Register** once.\n\nFolders follow a working order. Requests marked destructive or irreversible delete data.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -66,7 +66,7 @@
   "item": [
     {
       "name": "0 · Sign in (Firebase)",
-      "description": "Get a Firebase ID token for an email/password user of the `goalitycs-app` project. Set `firebaseWebApiKey`, `email` and `password` in the environment first. The token is saved in `idToken` and sent as `Authorization: Bearer` by every other request. It expires after 1 hour: run **Refresh ID token**.\n\nRegistration (`POST /api/auth/register`) requires a verified email.",
+      "description": "Get a Firebase ID token for an email/password user of the `goalytics-app` project. Set `firebaseWebApiKey`, `email` and `password` in the environment first. The token is saved in `idToken` and sent as `Authorization: Bearer` by every other request. It expires after 1 hour: run **Refresh ID token**.\n\nRegistration (`POST /api/auth/register`) requires a verified email.",
       "item": [
         {
           "name": "Sign in with email and password",

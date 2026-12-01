@@ -395,13 +395,17 @@ class SharedJournalEntry(Contract):
 JournalShare = Annotated[list[SharedJournalEntry], Field(max_length=JOURNAL_SHARE_LIMITS["entries"])]
 
 
-class CoachRequest(Contract):
-    conversation_id: UUID
+class CoachMessage(Contract):
+    """A message to a coach session (/ai-agents/v1/coach/sessions, backend only): the session is named by the path."""
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
     date: date
     time_zone: str = Field(max_length=64)
     journal: JournalShare | None = None
     omit_when_unset = frozenset({"journal"})
+
+
+class CoachRequest(CoachMessage):
+    conversation_id: UUID
 
 
 class SetLightDay(Contract):

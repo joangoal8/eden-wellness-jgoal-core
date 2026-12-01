@@ -1,0 +1,145 @@
+# ─────────────────────────────────────────────────────────────────
+# Multi-Environment Deployment Pipeline (as Nestra's)
+#
+# Trigger rules:
+#   push to master  → CI must pass → deploy to staging
+#   tag v*          → deploy to production (skip CI)
+#
+# Secrets are injected at runtime from GCP Secret Manager.
+# The same Docker image is used — only env vars and secrets differ.
+# Migrations are not run here: they are applied by hand, with approval
+# (the database is shared with Goalytics).
+#
+# Prerequisites (scripts/setup-gcp.sh creates them):
+#   1. GCP_SA_KEY GitHub secret with the deployer service account JSON key
+#   2. Secrets in GCP Secret Manager, with values for each environment
+#   3. The eden-core-runtime service account (Secret Manager and Firebase Auth access)
+# ─────────────────────────────────────────────────────────────────
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  GCP_PROJECT_ID: goalitycs-app
+  GCP_REGION: europe-southwest1
+  ARTIFACT_REGISTRY: europe-southwest1-docker.pkg.dev/goalitycs-app/eden
+  IMAGE_NAME: eden-core
+  RUNTIME_SERVICE_ACCOUNT: eden-core-runtime@goalitycs-app.iam.gserviceaccount.com
+
+jobs:
+  # ── Reusable workflow gate (skipped for tag deploys) ─────────────
+  ci:
+    name: CI — Unit Tests
+    if: github.ref_type == 'branch'
+    uses: ./.github/workflows/ci.yml
+
+  # ── Build & Deploy (after CI passes, or directly on tag) ─────────
+  deploy:
+    name: Build & Deploy
+    needs: [ci]
+    runs-on: ubuntu-latest
+    if: >-
+      always() &&
+      (
+        github.ref_type == 'tag' ||
+        needs.ci.result == 'success'
+      )
+
+    steps:
+      # ── Determine target environment ─────────────────────────────
+      - name: Set deployment target
+        id: target
+        run: |
+          if [[ "${{ github.ref_type }}" == "tag" && "${{ github.ref_name }}" == v* ]]; then
+            echo "environment=production" >> "$GITHUB_OUTPUT"
+            echo "service_name=eden-core" >> "$GITHUB_OUTPUT"
+            echo "secret_suffix=PROD" >> "$GITHUB_OUTPUT"
+            echo "min_instances=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "environment=staging" >> "$GITHUB_OUTPUT"
+            echo "service_name=eden-core-staging" >> "$GITHUB_OUTPUT"
+            echo "secret_suffix=STAGING" >> "$GITHUB_OUTPUT"
+            echo "min_instances=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # ── Authenticate to GCP ──────────────────────────────────────
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker europe-southwest1-docker.pkg.dev --quiet
+
+      # ── Build & Push Docker Image ────────────────────────────────
+      - name: Build and push Docker image
+        run: |
+          BASE="${{ env.ARTIFACT_REGISTRY }}/${{ env.IMAGE_NAME }}"
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            IMAGE_TAG="${BASE}:${{ github.ref_name }}"
+          else
+            IMAGE_TAG="${BASE}:${{ github.sha }}"
+          fi
+          docker build -t "${IMAGE_TAG}" .
+          docker push "${IMAGE_TAG}"
+          echo "IMAGE_TAG=${IMAGE_TAG}" >> "$GITHUB_ENV"
+
+      # ── Deploy to Cloud Run ──────────────────────────────────────
+      # --timeout covers a coach reply streamed over SSE (tool rounds included).
+      # --concurrency × the database pool (5 + 10 overflow per instance) stays within
+      # what the shared Supabase pooler can take; raise both together.
+      - name: Deploy to Cloud Run (${{ steps.target.outputs.environment }})
+        run: |
+          S="${{ steps.target.outputs.secret_suffix }}"
+
+          gcloud run deploy ${{ steps.target.outputs.service_name }} \
+            --image="${{ env.IMAGE_TAG }}" \
+            --region=${{ env.GCP_REGION }} \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --platform=managed \
+            --allow-unauthenticated \
+            --service-account=${{ env.RUNTIME_SERVICE_ACCOUNT }} \
+            --memory=1Gi \
+            --cpu=1 \
+            --timeout=1200 \
+            --concurrency=20 \
+            --min-instances=${{ steps.target.outputs.min_instances }} \
+            --max-instances=3 \
+            --set-env-vars="\
+          ENVIRONMENT=${{ steps.target.outputs.environment }},\
+          GOOGLE_CLOUD_PROJECT=${{ env.GCP_PROJECT_ID }},\
+          LLM_PROVIDER=anthropic,\
+          COACH_MODEL=claude-opus-5-5,\
+          SAFETY_MODEL=claude-opus-5-5" \
+            --set-secrets="\
+          DATABASE_URL=DATABASE_URL_${S}:latest,\
+          ANTHROPIC_API_KEY=ANTHROPIC_API_KEY_${S}:latest,\
+          ANTHROPIC_WORKSPACE_ID=ANTHROPIC_WORKSPACE_ID_${S}:latest,\
+          EDEN_COACH_AGENT_ID=EDEN_COACH_AGENT_ID_${S}:latest" \
+            --quiet
+
+      - name: Print deployment summary
+        run: |
+          echo "──────────────────────────────────────────"
+          echo "✅ Deployed to: ${{ steps.target.outputs.service_name }}"
+          echo "   Environment: ${{ steps.target.outputs.environment }}"
+          echo "   Image:       ${{ env.IMAGE_TAG }}"
+          echo "   Region:      ${{ env.GCP_REGION }}"
+          echo "──────────────────────────────────────────"
+          gcloud run services describe ${{ steps.target.outputs.service_name }} \
+            --region=${{ env.GCP_REGION }} \
+            --project=${{ env.GCP_PROJECT_ID }} \
+            --format="value(status.url)"

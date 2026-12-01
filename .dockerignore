@@ -1,0 +1,36 @@
+# Keep the Docker build context (and image) lean: the runtime needs core/, alembic/ and alembic.ini, and
+# requirements.txt to build. core/content keeps its .md files: the coach's prompts and the psychology package.
+
+# Version control & CI
+.git/
+.github/
+.gitignore
+
+# Python caches & virtualenvs
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Tests, docs and tooling (not used by the running app)
+tests/
+docs/
+scripts/
+resources/
+build/
+logs/
+README.md
+docker-compose.yml
+
+# Editor / agent / local scratch
+.idea/
+.vscode/
+.claude/
+**/.DS_Store
+
+# Secrets never enter the image: settings come from Secret Manager, and Firebase from the service's identity
+.env
+.env.*
+*.env
+core/config/*.json

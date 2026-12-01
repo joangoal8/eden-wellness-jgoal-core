@@ -66,7 +66,10 @@ class AgentDefinition:
 
 def client() -> anthropic.AsyncAnthropic:
     """A client per call, so importing this module never requires an API key."""
-    return anthropic.AsyncAnthropic(api_key=get_settings().anthropic_api_key)
+    settings = get_settings()
+    # An API key not scoped to a workspace must name one; the agent and its sessions must share it
+    headers = {"anthropic-workspace-id": settings.anthropic_workspace_id} if settings.anthropic_workspace_id else None
+    return anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key, default_headers=headers)
 
 
 def _field(item: Any, name: str) -> Any:

@@ -27,6 +27,7 @@ from core.coach.tools import ToolContext, build_coach_tools
 from core.config import get_settings
 from core.content import knowledge
 from core.models.chat import Conversation
+from core.llm import managed_agent
 from core.llm.managed_agent import MAX_TOOL_DESCRIPTION_CHARS, AgentDefinition, prompt_headroom
 from tests.test_app_api import register
 from tests.test_coach import REQUEST, FakeClassifier, state
@@ -333,6 +334,14 @@ async def test_streams_a_whole_coach_turn_through_the_service():
     assert events == [{"type": "tool", "name": "list_psychology_domains"}, {"type": "text", "delta": "Hola"}, {"type": "done"}]
     assert stored == [{"role": "user", "text": REQUEST["message"]}, {"role": "assistant", "text": "Hola"}]
 
+
+
+def test_names_the_workspace_when_the_key_is_not_scoped_to_one(monkeypatch):
+    monkeypatch.setattr(get_settings(), "anthropic_api_key", "sk-ant-test")
+    monkeypatch.setattr(get_settings(), "anthropic_workspace_id", "wrkspc_eden")
+    assert managed_agent.client().default_headers["anthropic-workspace-id"] == "wrkspc_eden"
+    monkeypatch.setattr(get_settings(), "anthropic_workspace_id", "")
+    assert "anthropic-workspace-id" not in managed_agent.client().default_headers
 
 @pytest.mark.asyncio
 async def test_deletes_sessions_and_skips_those_already_gone(monkeypatch):

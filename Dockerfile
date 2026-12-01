@@ -9,17 +9,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/core
 
-# Install system dependencies
+# curl for the HEALTHCHECK; every Python dependency installs from a wheel
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        gcc \
-        g++ \
-        libxml2-dev \
-        libxslt-dev \
-        libffi-dev \
-        libssl-dev \
-        curl \
-        && rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first for better caching
 COPY requirements.txt .
@@ -28,36 +21,28 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt
 
-# Copy application code (excluding files listed in .dockerignore)
+# Copy application code (excluding files listed in .dockerignore: no .env, no service account keys).
+# On Cloud Run, Firebase Admin uses the service's own identity (Application Default Credentials)
 COPY . .
 
 # Create non-root user for security
-RUN useradd --create-home --shell /bin/bash core
-
-# Create config directory and ensure service account file is accessible
-RUN mkdir -p /core/config && \
-    if [ -f core/config/firebase_admin_auth.json ]; then \
-        cp core/config/firebase_admin_auth.json /core/config/ && \
-        chown core:core /core/config/firebase_admin_auth.json; \
-    fi && \
-    if [ -f core/config/goalytics-service-account.json ]; then \
-        cp core/config/goalytics-service-account.json /core/config/ && \
-        chown core:core /core/config/goalytics-service-account.json; \
-    fi
-
-# Set proper ownership (excluding large directories that shouldn't exist)
-RUN chown -R core:core /core \
-    && find /core -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true \
-    && find /core -name "*.pyc" -delete 2>/dev/null || true
+RUN useradd --create-home --shell /bin/bash core \
+    && chown -R core:core /core
 
 USER core
 
 # Expose port
 EXPOSE 8080
 
+# Metadata labels for traceability
+LABEL org.opencontainers.image.source="https://github.com/joangoal8/eden-wellness-jgoal-core"
+LABEL org.opencontainers.image.description="Eden Core — wellness plans, content and coach API"
+
 # Health check
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-    CMD curl -f http://localhost:8080/ || exit 1
+    CMD curl -f http://localhost:8080/health || exit 1
 
-# Run the application
-CMD ["uvicorn", "core.main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Run the application.
+# --proxy-headers + --forwarded-allow-ips="*" make uvicorn trust Cloud Run's X-Forwarded-Proto, so generated
+# URLs use https. "*" is safe because the container only receives traffic through Cloud Run's front end
+CMD ["uvicorn", "core.main:app", "--host", "0.0.0.0", "--port", "8080", "--timeout-keep-alive", "1800", "--proxy-headers", "--forwarded-allow-ips", "*"]

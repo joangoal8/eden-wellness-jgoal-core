@@ -44,14 +44,24 @@ those users accept `health_data_processing` again, which the new text needs anyw
 - With `EDEN_COACH_AGENT_ID` set, each conversation has a Managed Agents session on Anthropic's platform holding its
   full turns, including tool results (plan, recipes, shared diary entries). Account deletion deletes those sessions
   first; withdrawing the `ai_coach` or `journal_ai` consent does not. Decide whether it should.
-- `alembic/versions/e005_conversation_agent_session.py` adds `agent_session_id` to `eden_conversations`; it has not
-  been applied to the shared database. Apply it before setting `EDEN_COACH_AGENT_ID`.
 - The psychology package in `core/content/psychology` (v1.0.0) is a design pending clinical review: no activity card
   is approved and every source is `reference_only`, which `psychology_in_eden.md` tells the agent. Its README lists
   the work before release (clinical lead, source and licence review, approved activity cards). Its 40 evaluation
   scenarios (`evaluation/scenarios.jsonl`) have not been run against the agent.
 - The prompt-cache parity with the app does not extend to the Managed Agent: its prompt adds the psychology policy,
   so it is the backend's own, deployed only with `agent_registry --update`.
+
+## The coach's sessions API
+
+- `/ai-agents/v1/coach/sessions` (`core/routers/ai_agents_coach.py`) opens, continues, lists and reads back
+  conversations. The app still calls `POST /v1/coach/messages` (deprecated, kept unchanged) with a new
+  `conversationId` each time the coach screen opens, so its conversations are listed but it never shows them. Moving
+  the app means adding the `session` event and the new endpoints to `packages/contracts`.
+- A session reads back the text of each turn only: proposals, citations and safety resources are not stored, so a
+  conversation read back does not show them.
+- Nothing stops two turns on one session at once (Nestra answers 409); the app sends one at a time.
+- There is no rename, archive or delete per session (Nestra's Portfolio Analysis has `PATCH /sessions/{id}`).
+  Deleting one would also have to delete its Managed Agents session.
 
 ## Where the coach's data is processed
 

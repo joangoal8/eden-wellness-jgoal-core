@@ -1,0 +1,36 @@
+name: CI — Unit Tests
+
+on:
+  push:
+  pull_request:
+    branches: [master]
+  workflow_call:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Hermetic: SQLite in memory, fake LLM and Managed Agents clients, no network
+      - name: Run tests
+        run: pytest tests/ --junitxml=reports/unit-results.xml -q
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: reports/unit-results.xml
+          retention-days: 30

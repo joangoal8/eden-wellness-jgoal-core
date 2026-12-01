@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "9e1a4a39-0f8a-530e-a5ce-f889bc4105ef",
     "name": "Eden API",
-    "description": "Eden backend (eden-wellness-jgoal-core). Generated from the code on 2026-11-29.\n\n1. Import this collection and the **Eden · Local** environment, and select the environment.\n2. Fill `firebaseWebApiKey`, `email` and `password` (Firebase console → goalitycs-app → Project settings).\n3. Run **0 · Sign in** to save the ID token, then **2 · Auth → Register** once.\n\nFolders follow a working order. Requests marked destructive or irreversible delete data.",
+    "description": "Eden backend (eden-wellness-jgoal-core). Generated from the code on 2026-11-29.\n\n1. Import this collection and the **Eden · Local** environment, and select the environment.\n2. Fill `firebaseWebApiKey`, `email` and `password` (Firebase console → goalytics-app → Project settings).\n3. Run **0 · Sign in** to save the ID token, then **2 · Auth → Register** once.\n\nFolders follow a working order. Requests marked destructive or irreversible delete data.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -57,12 +57,16 @@
     {
       "key": "recipeId",
       "value": "lunch-10"
+    },
+    {
+      "key": "sessionId",
+      "value": ""
     }
   ],
   "item": [
     {
       "name": "0 · Sign in (Firebase)",
-      "description": "Get a Firebase ID token for an email/password user of the `goalitycs-app` project. Set `firebaseWebApiKey`, `email` and `password` in the environment first. The token is saved in `idToken` and sent as `Authorization: Bearer` by every other request. It expires after 1 hour: run **Refresh ID token**.\n\nRegistration (`POST /api/auth/register`) requires a verified email.",
+      "description": "Get a Firebase ID token for an email/password user of the `goalytics-app` project. Set `firebaseWebApiKey`, `email` and `password` in the environment first. The token is saved in `idToken` and sent as `Authorization: Bearer` by every other request. It expires after 1 hour: run **Refresh ID token**.\n\nRegistration (`POST /api/auth/register`) requires a verified email.",
       "item": [
         {
           "name": "Sign in with email and password",
@@ -635,7 +639,7 @@
           ]
         },
         {
-          "name": "Coach message (SSE)",
+          "name": "Coach message (SSE, deprecated)",
           "request": {
             "method": "POST",
             "header": [
@@ -659,7 +663,7 @@
                 "messages"
               ]
             },
-            "description": "Server-sent events: `text`, `tool`, `citation`, `proposal`, `safety`, `done`, `error`. Needs `health_data_processing` and `ai_coach`, and a synced state (409 `state_required`). 503 when the coach is not configured (`GCP_PROJECT_ID`).",
+            "description": "The app's current coach endpoint, kept until the app moves to the sessions API (folder 4). Server-sent events: `text`, `tool`, `citation`, `proposal`, `safety`, `done`, `error`. Needs `health_data_processing` and `ai_coach`, and a synced state (409 `state_required`). 503 when the coach is not configured (`ANTHROPIC_API_KEY`).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"conversationId\": \"{{conversationId}}\",\n  \"message\": \"No me cabe la sesión de fuerza hoy, ¿qué hago?\",\n  \"date\": \"{{today}}\",\n  \"timeZone\": \"Europe/Madrid\"\n}",
@@ -715,7 +719,197 @@
       ]
     },
     {
-      "name": "4 · Onboarding questionnaire (/api)",
+      "name": "4 · Coach AI Agent (/ai-agents/v1/coach)",
+      "description": "The coach's conversations. Each stream opens with `{\"type\": \"session\", \"sessionId\"}`, then the app's coach events. Same consents, synced state and daily limit as the app's endpoint. A session that is not yours answers 404.",
+      "item": [
+        {
+          "name": "Start a session (SSE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ai-agents/v1/coach/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-agents",
+                "v1",
+                "coach",
+                "sessions"
+              ]
+            },
+            "description": "Opens a session and streams the first reply. Saves `sessionId` for the requests below.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"No me cabe la sesión de fuerza hoy, ¿qué hago?\",\n  \"date\": \"{{today}}\",\n  \"timeZone\": \"Europe/Madrid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "const event = pm.response.text().split('\\n').filter(l => l.startsWith('data: ')).map(l => JSON.parse(l.slice(6))).find(e => e.type === 'session');",
+                  "if (event) pm.collectionVariables.set('sessionId', event.sessionId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Continue the session (SSE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ai-agents/v1/coach/sessions/{{sessionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-agents",
+                "v1",
+                "coach",
+                "sessions",
+                "{{sessionId}}"
+              ]
+            },
+            "description": "The next message of the session; the coach answers with the conversation so far.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"¿Y si lo paso al jueves?\",\n  \"date\": \"{{today}}\",\n  \"timeZone\": \"Europe/Madrid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ai-agents/v1/coach/sessions?limit=20&offset=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-agents",
+                "v1",
+                "coach",
+                "sessions"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Your conversations, the most recently used first: `sessionId`, `title` (the first message), `createdAt`, `lastMessageAt`, and `hasMore`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Session detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/ai-agents/v1/coach/sessions/{{sessionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "ai-agents",
+                "v1",
+                "coach",
+                "sessions",
+                "{{sessionId}}"
+              ]
+            },
+            "description": "The session and the text of its messages in order."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 · Onboarding questionnaire (/api)",
       "description": "Legacy questionnaire API (snake_case). Saving needs the `health_data_processing` consent.",
       "item": [
         {
@@ -913,7 +1107,7 @@
       ]
     },
     {
-      "name": "5 · Account (/api/account)",
+      "name": "6 · Account (/api/account)",
       "description": "Legacy account API (snake_case).",
       "item": [
         {
@@ -1024,7 +1218,7 @@
       ]
     },
     {
-      "name": "6 · Content",
+      "name": "7 · Content",
       "description": "Recipes, exercises, workouts, supplements, source documents and evidence. Signed-in users only.",
       "item": [
         {
@@ -1451,7 +1645,7 @@
       ]
     },
     {
-      "name": "7 · Plans (/api/plans)",
+      "name": "8 · Plans (/api/plans)",
       "description": "Weekly plans from the questionnaire. Weeks are a Monday (`{{monday}}`) or `current`. Day edits use this week's Monday, where the example questionnaire plans strength.",
       "item": [
         {
@@ -1793,7 +1987,7 @@
       ]
     },
     {
-      "name": "8 · Destructive (run last)",
+      "name": "9 · Destructive (run last)",
       "description": "These delete data. Kept at the end so a Collection Runner run leaves them for last.",
       "item": [
         {

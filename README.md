@@ -5,7 +5,7 @@ FastAPI backend for Eden, a personal wellness assistant for iOS and Android.
 ## Stack
 
 - FastAPI, SQLModel and Alembic on Supabase PostgreSQL
-- Firebase Authentication (project `goalitycs-app`)
+- Firebase Authentication (project `goalytics-app`)
 - LangGraph coach with SSE streaming
 
 ## Quick start

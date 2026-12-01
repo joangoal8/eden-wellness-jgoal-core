@@ -1,31 +1,21 @@
 version: '3.8'
 
+# The production image locally. Settings come from .env at runtime (the image never contains it), and the
+# Firebase key, which Cloud Run replaces with the service's identity, is mounted read-only
 services:
   eden-core:
     build: .
     ports:
       - "8080:8080"
+    env_file: .env
     environment:
-      - PYTHONPATH=/app
-      - FIREBASE_SERVICE_ACCOUNT_PATH=${FIREBASE_SERVICE_ACCOUNT_PATH}
+      - FIREBASE_SERVICE_ACCOUNT_PATH=/core/config/firebase_admin_auth.json
     volumes:
-      - ./logs:/app/logs
+      - ./core/config/firebase_admin_auth.json:/core/config/firebase_admin_auth.json:ro
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
-
-  # Optional: Redis for caching (uncomment if needed)
-  # redis:
-  #   image: redis:7-alpine
-  #   ports:
-  #     - "6379:6379"
-  #   volumes:
-  #     - redis_data:/data
-  #   restart: unless-stopped
-
-# volumes:
-#   redis_data: 

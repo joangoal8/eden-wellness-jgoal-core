@@ -4,3 +4,6 @@
 core/config/*.json
 build/
 __pycache__/
+
+# Service account keys (the deployer key lives only in GitHub, as GCP_SA_KEY)
+deployer-key*.json

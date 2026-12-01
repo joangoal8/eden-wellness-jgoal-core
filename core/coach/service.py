@@ -23,6 +23,7 @@ class CoachModel(Protocol):
         message: str,
         tools: list[CoachTool],
         on_text: Callable[[str], None],
+        conversation: "ConversationRef",
     ) -> str:
         """Runs the agent loop and resolves with the full reply text."""
         ...
@@ -33,12 +34,26 @@ class ConversationStore(Protocol):
 
     async def append(self, user_id: str, conversation_id: str, turns: list[dict]) -> None: ...
 
+    # Only for engines that keep the conversation themselves (the Managed Agent): its session id
+    async def agent_session(self, user_id: str, conversation_id: str) -> str | None: ...
+
+    async def link_agent_session(self, user_id: str, conversation_id: str, agent_session_id: str) -> None: ...
+
+
+@dataclass(frozen=True)
+class ConversationRef:
+    user_id: str
+    conversation_id: str
+    store: ConversationStore
+
 
 @dataclass(frozen=True)
 class CoachDependencies:
     model: CoachModel
     classifier: SafetyClassifier
     conversations: ConversationStore
+    # Tools the engine adds to the coach's own (the Managed Agent's psychology knowledge)
+    extra_tools: tuple[CoachTool, ...] = ()
 
 
 async def run_coach_turn(deps: CoachDependencies, user_id: str, state: dict, request: dict) -> AsyncIterator[dict]:
@@ -78,7 +93,7 @@ async def run_coach_turn(deps: CoachDependencies, user_id: str, state: dict, req
 
         return CoachTool(tool.name, tool.description, tool.input_schema, tool.input_model, execute)
 
-    tools = [announced(tool) for tool in build_coach_tools(context)]
+    tools = [announced(tool) for tool in [*build_coach_tools(context), *deps.extra_tools]]
     history = await deps.conversations.recent(user_id, conversation_id, HISTORY_TURNS)
     run = asyncio.create_task(deps.model.run(
         system=COACH_SYSTEM_PROMPT,
@@ -87,6 +102,7 @@ async def run_coach_turn(deps: CoachDependencies, user_id: str, state: dict, req
         message=message,
         tools=tools,
         on_text=lambda delta: queue.put_nowait({"type": "text", "delta": delta}),
+        conversation=ConversationRef(user_id, conversation_id, deps.conversations),
     ))
 
     try:

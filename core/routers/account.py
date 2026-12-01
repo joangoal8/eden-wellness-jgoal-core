@@ -6,10 +6,11 @@ Apple requires in-app account deletion; GDPR requires access and portability.
 import logging
 from datetime import datetime
 
+import anthropic
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
 
-from core.services.account import delete_account_data, export_account_data
+from core.services.account import delete_account_data, delete_coach_sessions, export_account_data
 from core.models.wellness import Consent
 from core.services.auth import delete_firebase_user
 from core.services.consent import (
@@ -102,15 +103,24 @@ async def delete_account(
     user: CurrentUser,
 ) -> None:
     """
-    Permanently delete the account: all Eden data, then the Firebase sign-in.
+    Permanently delete the account: the coach's remote sessions, all Eden data, then the Firebase sign-in.
 
-    Data is deleted first so a Firebase failure never leaves orphaned data.
+    Each step runs only when the previous one succeeded, so a failure never leaves orphaned data.
     Safe to retry.
 
     Raises:
-        502: If the data was deleted but Firebase could not delete the sign-in
+        502: If the coach's sessions could not be deleted (nothing was deleted), or the data was deleted but
+             Firebase could not delete the sign-in
     """
     uid = user["uid"]
+    try:
+        await delete_coach_sessions(session, uid)
+    except anthropic.AnthropicError:
+        logger.exception("Coach session deletion failed for %s", uid)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Your coach conversations could not be deleted, so nothing was deleted. Please try again.",
+        )
     await delete_account_data(session, uid)
 
     try:

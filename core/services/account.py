@@ -5,6 +5,8 @@ from typing import Any
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from core.coach.managed_agent.session_handler import delete_agent_sessions
+from core.coach.store import DatabaseConversationStore
 from core.models.chat import ChatMessage, Conversation
 from core.models.plan import PlanWeek
 from core.models.state import UserStateDocument
@@ -53,6 +55,14 @@ async def export_account_data(session: AsyncSession, uid: str, email: str | None
         "plans": [_row(p) for p in plans.scalars().all()],
         "conversations": conversation_data,
     }
+
+
+async def delete_coach_sessions(session: AsyncSession, uid: str) -> None:
+    """
+    The coach's Managed Agents sessions, which hold its conversations on Anthropic's platform. Before the data:
+    the conversation rows are the only record of them. Raises anthropic.AnthropicError when one is not deleted.
+    """
+    await delete_agent_sessions(await DatabaseConversationStore(session).agent_sessions_of(uid))
 
 
 async def delete_account_data(session: AsyncSession, uid: str) -> None:

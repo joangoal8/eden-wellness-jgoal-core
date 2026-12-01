@@ -1,4 +1,7 @@
-"""Coach conversations in the database: only the text of each turn, never tool results or shared diary entries."""
+"""
+Coach conversations in the database: only the text of each turn, never tool results or shared diary entries.
+With the Managed Agent, its session (on Anthropic's platform) holds the full turns: see agent_session_id.
+"""
 from datetime import datetime
 from uuid import UUID
 
@@ -45,3 +48,22 @@ class DatabaseConversationStore:
             .where(Conversation.user_id == user_id, ChatMessage.role == "user", ChatMessage.created_at >= since)
         )
         return result.scalar_one()
+
+    async def agent_session(self, user_id: str, conversation_id: str) -> str | None:
+        conversation = await self.session.get(Conversation, UUID(conversation_id))
+        return conversation.agent_session_id if conversation and conversation.user_id == user_id else None
+
+    async def link_agent_session(self, user_id: str, conversation_id: str, agent_session_id: str) -> None:
+        key = UUID(conversation_id)
+        conversation = await self.session.get(Conversation, key)
+        if conversation is None:
+            conversation = Conversation(id=key, user_id=user_id)
+            self.session.add(conversation)
+        conversation.agent_session_id = agent_session_id
+        await self.session.commit()
+
+    async def agent_sessions_of(self, user_id: str) -> list[str]:
+        result = await self.session.execute(
+            select(Conversation.agent_session_id).where(Conversation.user_id == user_id, Conversation.agent_session_id.is_not(None))
+        )
+        return list(result.scalars().all())

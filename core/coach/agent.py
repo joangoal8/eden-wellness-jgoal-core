@@ -59,6 +59,7 @@ class AgentCoachModel:
         message: str,
         tools: list[CoachTool],
         on_text: Callable[[str], None],
+        **_: object,  # The conversation reference: this engine gets its history from `history`
     ) -> str:
         tools_by_name = {tool.name: tool for tool in tools}
         specs = [tool_spec(tool) for tool in tools]

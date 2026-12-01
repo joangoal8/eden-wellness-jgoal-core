@@ -1,8 +1,8 @@
 """
 The coach endpoint, POST /v1/coach/messages (as the app's apps/api/src/http/app.ts): consent, daily
-limit and state checks, then the turn streamed as server-sent events with the app's CoachEvent contract.
+limit and state checks, then the turn streamed as server-sent events with the app's CoachEvent contract
+(transport in core.coach.sse). Refusals are JSON errors sent before the stream opens.
 """
-import json
 import logging
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -13,10 +13,14 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import ValidationError
 
+from core.coach import sse
 from core.coach.agent import AgentCoachModel, ModelSafetyClassifier
+from core.coach.managed_agent.session_handler import ManagedAgentCoachModel
+from core.coach.psychology import build_psychology_tools
 from core.coach.safety import SafetyClassifier
 from core.coach.service import CoachDependencies, CoachModel, run_coach_turn
 from core.coach.store import DatabaseConversationStore
+from core.coach.tools import CoachTool
 from core.config import get_settings
 from core.llm import providers
 from core.models.state import UserStateDocument
@@ -35,17 +39,23 @@ class CoachEngine:
     model: CoachModel
     classifier: SafetyClassifier
     daily_limit: int
+    extra_tools: tuple[CoachTool, ...] = ()
 
 
 @lru_cache
 def _engine() -> CoachEngine:
+    """The Managed Agent when EDEN_COACH_AGENT_ID is set, else the Messages API loop. Screening is the same for both."""
     settings = get_settings()
     model = providers.chat_models(settings)
-    return CoachEngine(
-        model=AgentCoachModel(model(settings.coach_model)),
-        classifier=ModelSafetyClassifier(model(settings.safety_model)),
-        daily_limit=settings.coach_daily_limit,
-    )
+    classifier = ModelSafetyClassifier(model(settings.safety_model))
+    if settings.eden_coach_agent_id:
+        return CoachEngine(
+            model=ManagedAgentCoachModel(settings.eden_coach_agent_id),
+            classifier=classifier,
+            daily_limit=settings.coach_daily_limit,
+            extra_tools=tuple(build_psychology_tools()),
+        )
+    return CoachEngine(model=AgentCoachModel(model(settings.coach_model)), classifier=classifier, daily_limit=settings.coach_daily_limit)
 
 
 def get_coach_engine() -> CoachEngine:
@@ -90,12 +100,14 @@ async def post_message(request: Request, session: DBSession, profile: Registered
     if not stored:
         return error("state_required", status.HTTP_409_CONFLICT)
 
-    deps = CoachDependencies(model=engine.model, classifier=engine.classifier, conversations=conversations)
+    deps = CoachDependencies(
+        model=engine.model, classifier=engine.classifier, conversations=conversations, extra_tools=engine.extra_tools,
+    )
 
     async def events():
         async for event in run_coach_turn(deps, uid, stored.state, body):
             if event["type"] == "safety":
                 logger.warning("coach.safety_escalation level=%s", event["level"])
-            yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            yield event
 
-    return StreamingResponse(events(), media_type="text/event-stream", headers={"cache-control": "no-cache"})
+    return StreamingResponse(sse.coach_stream(events()), media_type="text/event-stream", headers=sse.HEADERS)

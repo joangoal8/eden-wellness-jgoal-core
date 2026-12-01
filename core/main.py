@@ -28,6 +28,11 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             print(f"⚠️  Database connection failed: {e}")
             print("   Configure DATABASE_URL in .env file to enable database features")
+
+    # The coach's Managed Agent must exist and carry every tool its registry declares; never stops the boot
+    if settings.eden_coach_agent_id:
+        from core.coach.managed_agent.agent_registry import ensure
+        await ensure(settings.eden_coach_agent_id)
     
     yield
     

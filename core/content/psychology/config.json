@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "status": "design_pending_clinical_review",
+  "knowledge_release": null,
+  "deployed": false,
+  "scope": {
+    "service": "psychological_wellbeing_support",
+    "adult_minimum_age": 18,
+    "proposed_locales": [
+      "es-ES",
+      "ca-ES",
+      "en"
+    ],
+    "validated_locales": [],
+    "clinical_treatment_enabled": false,
+    "medical_device_classification": "requires_independent_assessment"
+  },
+  "privacy": {
+    "journal_analysis_default": false,
+    "persistent_memory_default": false,
+    "cross_agent_sharing_default": false,
+    "train_on_private_journals": false,
+    "background_monitoring_promised": false,
+    "country_for_local_resources": "confirm_current_country_when_needed",
+    "legal_basis_and_retention": "must_be_defined_by_operator"
+  },
+  "updater": {
+    "data_access": "public_sources_only",
+    "write_access": "staging_only",
+    "production_publish_permission": false,
+    "cadence_proposal": {
+      "official_alerts": "daily",
+      "new_evidence_search": "weekly",
+      "consolidation": "monthly",
+      "human_clinical_review": "quarterly_and_material_alerts"
+    },
+    "scheduler_installed": false,
+    "clinical_recommendations_auto_promoted": false
+  },
+  "release_gates": {
+    "clinical_human_signoff": true,
+    "engineering_authorization": true,
+    "license_clearance": true,
+    "blocked_by_any_observed_severe_failure": true,
+    "claim_of_zero_real_world_risk": false,
+    "model_prompt_retrieval_tools_changes_require_reevaluation": true
+  },
+  "proposed_capabilities": {
+    "care_agent": [
+      "read_authorized_context",
+      "retrieve_approved_cards",
+      "propose_calendar_change",
+      "propose_memory_change",
+      "lookup_verified_local_support"
+    ],
+    "research_agent": [
+      "search_public_sources",
+      "fetch_sandboxed_public_document",
+      "write_staging_card"
+    ],
+    "clinical_review_assistant": [
+      "read_staging",
+      "write_review_draft"
+    ]
+  },
+  "capabilities_are_runtime_contracts_not_existing_connections": true
+}

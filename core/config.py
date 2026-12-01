@@ -35,6 +35,9 @@ class Settings(BaseSettings):
     coach_model: str = "claude-opus-5-5"
     safety_model: str = "claude-opus-5-5"
     coach_daily_limit: int = 60
+    # The Eden Coach Managed Agent (core/coach/managed_agent/agent_registry.py prints it when creating the agent).
+    # When set, the coach runs on it; otherwise on the Messages API loop (core/coach/agent.py)
+    eden_coach_agent_id: str = ""
     
     # Content images (recipes, exercises, documents): base URL of the media storage
     media_base_url: str = "/media"

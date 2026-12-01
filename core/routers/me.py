@@ -6,13 +6,14 @@ import json
 import logging
 from datetime import timezone
 
+import anthropic
 from fastapi import APIRouter, Request, status
 from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 
 from core.models.state import UserStateDocument
 from core.schemas.contracts import CONSENT_PURPOSES, CONSENT_VERSION, ConsentDecision, UserState
-from core.services.account import delete_account_data, export_account_data
+from core.services.account import delete_account_data, delete_coach_sessions, export_account_data
 from core.services.auth import delete_firebase_user
 from core.services.consent import HEALTH_DATA, granted_purposes, latest_consents, record_consent
 from core.utils.dependencies import CurrentUser, DBSession, RegisteredProfile
@@ -110,7 +111,15 @@ async def export(session: DBSession, user: CurrentUser):
 
 @router.delete("")
 async def delete(session: DBSession, user: CurrentUser):
-    """Data first, then the Firebase sign-in, so a Firebase failure never leaves orphaned data."""
+    """
+    The coach's remote sessions, the data, then the Firebase sign-in: each step runs only when the previous one
+    succeeded, so a failure never leaves anything without a record pointing at it. Safe to retry.
+    """
+    try:
+        await delete_coach_sessions(session, user["uid"])
+    except anthropic.AnthropicError:
+        logger.exception("Coach session deletion failed for %s", user["uid"])
+        return error("coach_history_not_deleted", status.HTTP_502_BAD_GATEWAY)
     await delete_account_data(session, user["uid"])
     try:
         delete_firebase_user(user["uid"])

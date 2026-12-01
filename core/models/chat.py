@@ -19,6 +19,8 @@ class Conversation(SQLModel, table=True):
     id: UUID = Field(default_factory=uuid4, primary_key=True)
     user_id: str = Field(index=True)  # Firebase UID
     title: Optional[str] = Field(default=None)
+    # The coach's Managed Agents session for this conversation, when the coach runs on the Managed Agent
+    agent_session_id: Optional[str] = Field(default=None)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 

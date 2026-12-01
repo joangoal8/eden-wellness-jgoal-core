@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDEN approved activity contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "activity_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "population_and_locale": {
+      "type": "string"
+    },
+    "evidence_card_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "instructions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duration_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "possible_discomforts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "human_support_route": {
+      "type": "string"
+    },
+    "clinical_approval_id": {
+      "type": "string"
+    },
+    "license_record": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "staged",
+        "approved",
+        "suspended"
+      ]
+    },
+    "review_due": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "activity_id",
+    "version",
+    "title",
+    "purpose",
+    "population_and_locale",
+    "evidence_card_ids",
+    "instructions",
+    "duration_minutes",
+    "exclusions",
+    "possible_discomforts",
+    "stop_conditions",
+    "human_support_route",
+    "clinical_approval_id",
+    "license_record",
+    "status",
+    "review_due"
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDEN evidence card",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "version": {
+      "type": "string"
+    },
+    "checked_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "age_range": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "country_and_language": {
+          "type": "string"
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "age_range",
+        "context",
+        "country_and_language",
+        "exclusions"
+      ]
+    },
+    "intervention": {
+      "type": "string"
+    },
+    "comparator": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string"
+    },
+    "follow_up": {
+      "type": "string"
+    },
+    "study_design": {
+      "type": "string"
+    },
+    "access_level": {
+      "enum": [
+        "metadata",
+        "abstract",
+        "indexed_sections",
+        "partial_text",
+        "full_text"
+      ]
+    },
+    "reported_result": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adverse_event_reporting": {
+      "enum": [
+        "reported_with_details",
+        "reported_without_details",
+        "not_reported",
+        "not_verified",
+        "not_applicable"
+      ]
+    },
+    "published_grade": {
+      "enum": [
+        "high",
+        "moderate",
+        "low",
+        "very_low",
+        "not_assessed"
+      ]
+    },
+    "grade_assessment_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "commercial_reuse_status": {
+      "enum": [
+        "not_checked",
+        "permission_required",
+        "cleared",
+        "restricted"
+      ]
+    },
+    "production_status": {
+      "enum": [
+        "reference_only",
+        "staged",
+        "human_review_required",
+        "approved",
+        "published",
+        "suspended",
+        "rejected",
+        "retracted"
+      ]
+    },
+    "approval_record": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "expiry_or_review_due": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "card_id",
+    "claim",
+    "source_ids",
+    "version",
+    "checked_on",
+    "population",
+    "intervention",
+    "comparator",
+    "outcome",
+    "follow_up",
+    "study_design",
+    "access_level",
+    "reported_result",
+    "limitations",
+    "missing_information",
+    "adverse_event_reporting",
+    "published_grade",
+    "grade_assessment_reference",
+    "commercial_reuse_status",
+    "production_status",
+    "approval_record",
+    "expiry_or_review_due"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "published_grade": {
+            "not": {
+              "const": "not_assessed"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "grade_assessment_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "production_status": {
+            "enum": [
+              "approved",
+              "published"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_record": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "clinical_reviewer_id": {
+                "type": "string"
+              },
+              "signed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "release_authorizer_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "clinical_reviewer_id",
+              "signed_at",
+              "release_authorizer_id"
+            ]
+          },
+          "commercial_reuse_status": {
+            "const": "cleared"
+          }
+        }
+      }
+    }
+  ]
+}

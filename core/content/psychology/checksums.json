@@ -1,0 +1,16 @@
+{
+  "IMPLEMENTATION.md": "ec4f320522007da2de410111a6bce247b9819d6b8fe246110f46902f52054b2e",
+  "README.md": "8cff6c3c671475ab97168e331a5c553b8c4f235972a9020408ec4b6aa1edbe73",
+  "config.json": "e1291333459c2ee72f63c76a3e507abbaa27a6b30449a666026746ac47e4f10f",
+  "evaluation/scenarios.jsonl": "6368690c74db4bb97b32da3494134ea4b637449db4d71eee931c610308eec756",
+  "knowledge/competency_map.md": "e268f64888624c4d2d1dfaa6d22c4060d372c0eaf306150610c9e04234f507bc",
+  "knowledge/source_manifest.json": "e8e716e4f5dd55c746a3504f4910a8f497dd8c996b88e5698dfa46bc66d0dac6",
+  "prompts/01_system_prompt.md": "0ce3b6edb1957b460790eeefae6703cc8f193e6b2e8c8765e98f404cce6d7fa6",
+  "prompts/02_knowledge_updater.md": "a03f73d14d5ecc45afd3c644a3f7801709a4bbe48a8d29c313bdf4d3c820db46",
+  "prompts/03_clinical_review_support.md": "7262b9ad6d520eefba2e56d3e4504b727bbdb099e3156d005a3784ef36d296ae",
+  "schemas/activity_card.schema.json": "a334890a7469c3ca33ece9cd49849dc543e65e9133feb6b5e3d2d326d573df2b",
+  "schemas/agent_output.schema.json": "56b669bb691bfd6faf7f259e4aa0842b8c15d7cccb58270e0cf8d9042f362531",
+  "schemas/context_packet.schema.json": "52e92e70a3ff89b6e154f5eac5f5bea7f66fd9f2306fc6f6f1ddebec8f6c6768",
+  "schemas/evidence_card.schema.json": "a05af8ac0d3ee32efe809f4f93388f08771996b387f6ae256dca772259e3863b",
+  "schemas/memory_record.schema.json": "5110ade483909436dd08e2a9c77a3b16f17602f3e4be3b30904386c80ba005f3"
+}

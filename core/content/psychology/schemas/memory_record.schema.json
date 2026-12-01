@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDEN authorized persistent memory; no unconfirmed hypotheses",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "memory_id": {
+      "type": "string"
+    },
+    "pseudonymous_subject_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "user_report",
+        "user_confirmed_preference",
+        "user_confirmed_pattern"
+      ]
+    },
+    "minimal_content": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "source_entry_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorization_record_id": {
+      "type": "string"
+    },
+    "confirmed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "sharing_scope": {
+      "enum": [
+        "psychology_agent_only",
+        "explicitly_authorized_minimal_planner_fact"
+      ]
+    },
+    "correction_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "memory_id",
+    "pseudonymous_subject_id",
+    "kind",
+    "minimal_content",
+    "purpose",
+    "source_entry_ids",
+    "authorization_record_id",
+    "confirmed_at",
+    "expires_at",
+    "sharing_scope",
+    "correction_history"
+  ]
+}

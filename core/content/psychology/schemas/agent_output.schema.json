@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDEN agent output - workflow route, not predictive risk",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "user_message": {
+      "type": "string"
+    },
+    "support_route": {
+      "enum": [
+        "routine_wellbeing",
+        "clarify_current_safety",
+        "human_support",
+        "emergency_help",
+        "outside_service_scope",
+        "privacy_request"
+      ]
+    },
+    "sources_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entry_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "enum": [
+              "user_report",
+              "descriptive_pattern",
+              "tentative_hypothesis"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "user_confirmation": {
+            "enum": [
+              "not_requested",
+              "pending",
+              "confirmed",
+              "corrected",
+              "rejected"
+            ]
+          }
+        },
+        "required": [
+          "entry_ids",
+          "kind",
+          "text",
+          "user_confirmation"
+        ]
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "authorization_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "text",
+          "purpose",
+          "authorization_required"
+        ]
+      }
+    },
+    "calendar_proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "reason_minimized": {
+            "type": "string"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "authorization_required": {
+            "const": true
+          }
+        },
+        "required": [
+          "title",
+          "reason_minimized",
+          "duration_minutes",
+          "authorization_required"
+        ]
+      }
+    },
+    "rationale_summary": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_message",
+    "support_route",
+    "sources_used",
+    "observations",
+    "uncertainties",
+    "memory_proposals",
+    "calendar_proposals",
+    "rationale_summary"
+  ]
+}

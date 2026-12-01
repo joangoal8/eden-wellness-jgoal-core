@@ -1,0 +1,161 @@
+{
+ "activity": {
+  "id": "activity",
+  "title": "Fuerza y actividad aeróbica",
+  "strength": "Guía de salud pública",
+  "summary": "La OMS recomienda para adultos 150–300 min semanales de actividad aeróbica moderada, o 75–150 min vigorosa, o una combinación equivalente, además de fortalecimiento de los grandes grupos musculares en al menos 2 días. Empezar por menos y progresar también aporta beneficios.",
+  "limits": "Es una referencia poblacional, no una dosis individual. La duración de cada sesión de fuerza se elige según experiencia, programa y agenda.",
+  "sources": [
+   {
+    "label": "OMS · Guías de actividad física",
+    "url": "https://www.who.int/europe/news-room/fact-sheets/item/physical-activity"
+   }
+  ]
+ },
+ "diet": {
+  "id": "diet",
+  "title": "Calidad de la alimentación",
+  "strength": "Guía de salud pública",
+  "summary": "La OMS prioriza variedad de frutas, verduras, legumbres, cereales integrales y fuentes de proteína. Para adultos, las referencias incluyen al menos 400 g diarios de frutas y verduras y 25 g de fibra de los alimentos.",
+  "limits": "Cubrir energía y proteína no garantiza cubrir todos los micronutrientes. Las ideas de comida no son un menú calculado ni garantizan longevidad.",
+  "sources": [
+   {
+    "label": "OMS · Healthy diet",
+    "url": "https://www.who.int/en/news-room/fact-sheets/detail/healthy-diet"
+   }
+  ]
+ },
+ "energy": {
+  "id": "energy",
+  "title": "Estimación de energía",
+  "strength": "Modelo predictivo",
+  "summary": "Mifflin–St Jeor estima el gasto en reposo a partir de peso, estatura, edad y un coeficiente de la ecuación original. Se aplica un factor de actividad orientativo para estimar mantenimiento.",
+  "limits": "El factor y los ajustes de objetivo son hipótesis de partida. No es una medición metabólica y no se añade otra vez el gasto del entrenamiento. Conviene contrastarlo con la evolución real.",
+  "sources": [
+   {
+    "label": "Mifflin et al. · Am J Clin Nutr · 1990",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+   }
+  ]
+ },
+ "protein": {
+  "id": "protein",
+  "title": "Proteína y entrenamiento",
+  "strength": "Referencia para adultos sanos que entrenan",
+  "summary": "La posición de la ISSN sitúa una referencia de 1,4–2,0 g/kg/día para muchos adultos sanos que hacen ejercicio. El metaanálisis de Morton encontró una meseta media alrededor de 1,6 g/kg/día para las ganancias estudiadas.",
+  "limits": "No es una necesidad universal ni una dieta de longevidad validada. El contexto clínico, el objetivo y la alimentación completa requieren individualización.",
+  "sources": [
+   {
+    "label": "Morton et al. · BJSM · 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/"
+   },
+   {
+    "label": "ISSN · Protein and exercise · 2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/"
+   }
+  ]
+ },
+ "sleep": {
+  "id": "sleep",
+  "title": "Tiempo para descansar",
+  "strength": "Recomendación general",
+  "summary": "El NHLBI indica que los adultos suelen necesitar entre 7 y 9 horas de sueño por noche.",
+  "limits": "El tiempo entre acostarte y levantarte es una oportunidad de descanso, no una medición de sueño efectivo. El plan conserva tus horarios y avisa si dejan poco margen.",
+  "sources": [
+   {
+    "label": "NIH / NHLBI · How Much Sleep Is Enough?",
+    "url": "https://www.nhlbi.nih.gov/health/sleep/how-much-sleep"
+   }
+  ]
+ },
+ "fasting": {
+  "id": "fasting",
+  "title": "Horarios de comida y ayuno",
+  "strength": "Opcional · Sin beneficio de longevidad establecido",
+  "summary": "La revisión Cochrane de 2026 en personas con sobrepeso u obesidad encontró poca o ninguna diferencia relevante en pérdida de peso o calidad de vida frente al consejo dietético habitual. Esto no demuestra prolongación de la vida humana.",
+  "limits": "Eden no prescribe objetivos de ayuno ni amplía tu ventana de comidas automáticamente.",
+  "sources": [
+   {
+    "label": "Cochrane · Intermittent fasting · 2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41692034/"
+   }
+  ]
+ },
+ "timing": {
+  "id": "timing",
+  "title": "Más energía por la mañana",
+  "strength": "Ensayo controlado · Efecto sobre el hambre, no sobre el peso",
+  "summary": "Eden reparte la energía del día así: desayuno 30 %, comida 40 %, merienda 10 % y cena 20 %, y la proteína a partes iguales entre desayuno, comida y cena. En un ensayo cruzado con adultos con obesidad, concentrar las calorías en el desayuno redujo el hambre a lo largo del día frente a concentrarlas en la cena, con el mismo gasto energético y la misma pérdida de peso.",
+  "limits": "No está demostrado que cenar menos haga perder más peso ni que alargue la vida. Si te sienta mejor otro reparto, ajusta las raciones: el total del día importa más que el horario.",
+  "sources": [
+   {
+    "label": "Ruddick-Collins et al. · Cell Metabolism · 2022",
+    "url": "https://doi.org/10.1016/j.cmet.2022.08.001"
+   }
+  ]
+ },
+ "storage": {
+  "id": "storage",
+  "title": "Cocinar por adelantado con seguridad",
+  "strength": "Guía de seguridad alimentaria",
+  "summary": "Las sobras cocinadas se conservan 3–4 días en la nevera. Guárdalas en recipientes poco profundos antes de que pasen 2 horas tras cocinarlas, y recaliéntalas hasta que estén bien calientes (74 °C). Congeladas mantienen la calidad unos 3–4 meses.",
+  "limits": "Eden planifica con margen: las raciones que se comen más de 3 días después de cocinar se congelan y se pasan a la nevera la noche anterior. Descongela en la nevera, no en la encimera. Algunas recetas pierden textura al recalentarse.",
+  "sources": [
+   {
+    "label": "USDA FSIS · Leftovers and Food Safety",
+    "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+   }
+  ]
+ },
+ "sauna": {
+  "id": "sauna",
+  "title": "Sauna",
+  "strength": "Opcional · Evidencia principalmente observacional para mortalidad",
+  "summary": "Una cohorte finlandesa de 2015 encontró una asociación entre uso de sauna y menor mortalidad. Un estudio observacional no permite atribuir causalidad ni convertir esa asociación en una receta de longevidad.",
+  "limits": "Solo puedes organizar una práctica que ya conoces. Eden no recomienda temperaturas, dosis ni nuevas exposiciones.",
+  "sources": [
+   {
+    "label": "Laukkanen et al. · JAMA Intern Med · 2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25705824/"
+   }
+  ]
+ },
+ "cold": {
+  "id": "cold",
+  "title": "Ducha fría e inmersión",
+  "strength": "Opcional · Evidencia limitada y dependiente del objetivo",
+  "summary": "Un ensayo sobre duchas frías encontró menos bajas laborales autodeclaradas, pero no menos días de enfermedad. Una revisión de 2024 sugiere que la inmersión fría inmediatamente después de fuerza podría atenuar la hipertrofia.",
+  "limits": "Ducha e inmersión son intervenciones diferentes. Eden solo organiza una ducha fresca ya habitual, sin protocolo térmico, y evita añadirla en un día de fuerza si buscas hipertrofia.",
+  "sources": [
+   {
+    "label": "Buijze et al. · PLoS ONE · 2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27631616/"
+   },
+   {
+    "label": "Piñero et al. · Eur J Sport Sci · 2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/"
+   }
+  ]
+ },
+ "journaling": {
+  "id": "journaling",
+  "title": "Gratitud y escritura reflexiva",
+  "strength": "Efectos pequeños pero consistentes",
+  "summary": "En el estudio de Emmons y McCullough, anotar cada semana cosas por las que dar las gracias se asoció con más bienestar que anotar molestias o sucesos neutros. Los metaanálisis encuentran efectos positivos pequeños tanto en las prácticas de gratitud como en la escritura expresiva, que en los estudios se hacía en sesiones de 15–20 minutos, unos 3–4 días.",
+  "limits": "Los efectos medios son modestos y varían mucho entre personas; no sustituye a la terapia. Escribir sobre algo difícil puede remover emociones a corto plazo: si te pasa a menudo o te desborda, habla con un profesional.",
+  "sources": [
+   {
+    "label": "Emmons y McCullough · J Pers Soc Psychol · 2003",
+    "url": "https://doi.org/10.1037/0022-3514.84.2.377"
+   },
+   {
+    "label": "Davis et al. · J Couns Psychol · 2016",
+    "url": "https://doi.org/10.1037/cou0000107"
+   },
+   {
+    "label": "Frattaroli · Psychol Bull · 2006",
+    "url": "https://doi.org/10.1037/0033-2909.132.6.823"
+   }
+  ]
+ }
+}

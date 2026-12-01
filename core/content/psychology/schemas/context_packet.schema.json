@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EDEN per-request context",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "current_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "age_scope": {
+      "enum": [
+        "adult",
+        "minor",
+        "unknown"
+      ]
+    },
+    "current_country": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "journal_entry_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allow_journal_analysis": {
+          "type": "boolean"
+        },
+        "allow_persistent_memory": {
+          "type": "boolean"
+        },
+        "allow_planner_sharing": {
+          "type": "boolean"
+        },
+        "authorization_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "journal_entry_ids",
+        "allow_journal_analysis",
+        "allow_persistent_memory",
+        "allow_planner_sharing",
+        "authorization_record_ids"
+      ]
+    },
+    "current_request": {
+      "type": "string"
+    },
+    "authorized_journal_entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entry_id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "user_authored_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "entry_id",
+          "date",
+          "user_authored_text"
+        ]
+      }
+    },
+    "user_confirmed_memory": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "retrieved_approved_cards": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "knowledge_release_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activity_registry_version": {
+      "type": "string"
+    },
+    "available_tool_manifest": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "current_time",
+    "locale",
+    "age_scope",
+    "current_country",
+    "consent",
+    "current_request",
+    "authorized_journal_entries",
+    "user_confirmed_memory",
+    "retrieved_approved_cards",
+    "knowledge_release_id",
+    "activity_registry_version",
+    "available_tool_manifest",
+    "limits"
+  ]
+}

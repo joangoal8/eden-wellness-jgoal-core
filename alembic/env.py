@@ -8,9 +8,7 @@ from sqlalchemy import pool, create_engine
 from sqlmodel import SQLModel
 
 from core.config import get_settings
-from core.models import UserProfile, ShowdownAccount, Team, TeamSlot, Replay, BattleEvent, pokedex, chat  # Import all models
-
-print("DEBUG: Tables in metadata:", SQLModel.metadata.tables.keys())
+from core.models import UserProfile, Conversation, ChatMessage, WellnessProfile, Consent, PlanWeek  # Import all models
 
 # Alembic Config object
 config = context.config
@@ -24,6 +22,18 @@ target_metadata = SQLModel.metadata
 
 # Get database URL from settings
 settings = get_settings()
+
+# The database is shared with Goalytics: Eden has its own version table
+# and must never see, alter or drop anything outside the eden_ prefix.
+EDEN_TABLE_PREFIX = "eden_"
+EDEN_VERSION_TABLE = "eden_alembic_version"
+
+
+def include_name(name, type_, parent_names) -> bool:
+    """Exclude every reflected table that does not belong to Eden."""
+    if type_ == "table":
+        return name.startswith(EDEN_TABLE_PREFIX)
+    return True
 
 
 def get_sync_url() -> str:
@@ -47,6 +57,8 @@ def run_migrations_offline() -> None:
     context.configure(
         url=url,
         target_metadata=target_metadata,
+        version_table=EDEN_VERSION_TABLE,
+        include_name=include_name,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
     )
@@ -67,6 +79,8 @@ def run_migrations_online() -> None:
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
+            version_table=EDEN_VERSION_TABLE,
+            include_name=include_name,
         )
 
         with context.begin_transaction():

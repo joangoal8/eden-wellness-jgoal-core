@@ -1,16 +1,18 @@
 """
-Goalytics Backend - FastAPI Application
-A competitive esports analytics platform for Pokémon VGC.
+Eden Backend - FastAPI Application
+A personal wellness assistant with daily plans, nutrition and coaching.
 """
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import get_settings
-from core.database import init_db
-from core.routers import replays_router, analytics_router, ai_router, auth_router, showdown_accounts_router, teams_router, chat_router, pokedex_router, benchmarks_router, subscriptions_router, webhook_router, damage_router, meta_router, recommendations_router
+from core.database import check_db_connection
+from core.routers import auth_router, coach_router, me_router, wellness_router, account_router, content_router, plans_router
 
 settings = get_settings()
 
@@ -18,14 +20,19 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
-    # Startup: Initialize database tables in development
+    # Startup: Check the database in development
     if settings.is_development:
         try:
-            await init_db()
+            await check_db_connection()
             print("✅ Database connected successfully")
         except Exception as e:
             print(f"⚠️  Database connection failed: {e}")
             print("   Configure DATABASE_URL in .env file to enable database features")
+
+    # The coach's Managed Agent must exist and carry every tool its registry declares; never stops the boot
+    if settings.eden_coach_agent_id:
+        from core.coach.managed_agent.agent_registry import ensure
+        await ensure(settings.eden_coach_agent_id)
     
     yield
     
@@ -33,8 +40,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Goalytics API",
-    description="Competitive esports analytics platform for Pokémon VGC",
+    title="Eden API",
+    description="Personal wellness assistant API",
     version="1.0.0",
     lifespan=lifespan,
     docs_url="/docs",
@@ -52,19 +59,16 @@ app.add_middleware(
 
 # Register routers
 app.include_router(auth_router)
-app.include_router(showdown_accounts_router)
-app.include_router(replays_router)
-app.include_router(analytics_router)
-app.include_router(ai_router)
-app.include_router(teams_router)
-app.include_router(chat_router)
-app.include_router(pokedex_router)
-app.include_router(benchmarks_router)
-app.include_router(subscriptions_router)
-app.include_router(webhook_router)
-app.include_router(damage_router)
-app.include_router(meta_router)
-app.include_router(recommendations_router)
+app.include_router(me_router)
+app.include_router(coach_router)
+app.include_router(wellness_router)
+app.include_router(account_router)
+app.include_router(content_router)
+app.include_router(plans_router)
+
+# Development only: serve content images locally. In production they come from storage
+if settings.media_dir and Path(settings.media_dir).is_dir():
+    app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
 
 
 @app.get("/health", tags=["health"])
@@ -77,7 +81,7 @@ async def health_check():
 async def root():
     """Root endpoint with API info."""
     return {
-        "name": "Goalytics API",
+        "name": "Eden API",
         "version": "1.0.0",
         "docs": "/docs",
     }

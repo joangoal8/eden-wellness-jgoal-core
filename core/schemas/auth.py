@@ -5,7 +5,6 @@ from pydantic import BaseModel
 class UserRegistrationRequest(BaseModel):
     """Request to register/create user profile after Firebase auth."""
     display_name: str | None = None
-    showdown_username: str | None = None
     region: str | None = None
 
 
@@ -14,7 +13,6 @@ class UserProfileResponse(BaseModel):
     uid: str
     email: str | None = None
     display_name: str | None = None
-    showdown_username: str | None = None
     region: str | None = None
     email_verified: bool = False
     is_new_user: bool = False
@@ -26,7 +24,6 @@ class UserProfileResponse(BaseModel):
 class UserProfileUpdateRequest(BaseModel):
     """Request to update user profile."""
     display_name: str | None = None
-    showdown_username: str | None = None
     region: str | None = None
 
 

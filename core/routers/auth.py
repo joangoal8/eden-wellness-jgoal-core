@@ -5,49 +5,56 @@ Firebase handles authentication. This handles:
 1. User profile creation/registration after Firebase auth
 2. Email verification checks for email+password auth
 3. Profile updates
-
-Note: Showdown accounts are managed via /api/showdown-accounts
 """
+from datetime import datetime
 from typing import Any
+from zoneinfo import available_timezones
 
 from fastapi import APIRouter, HTTPException, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
 from core.models.user import UserProfile
+from core.models.wellness import WellnessProfile
 from core.services.auth import firebase_auth, get_user_by_uid
 from core.utils.dependencies import CurrentUser, DBSession
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
+LocaleCode = Field(default=None, pattern=r"^[a-z]{2,3}(-[A-Z]{2})?$", examples=["es-ES"])
+
+
 class UserRegistrationRequest(BaseModel):
     """Request to register/create user profile after Firebase auth."""
     display_name: str | None = None
     region: str | None = None
+    timezone: str | None = Field(default=None, examples=["Europe/Madrid"])
+    locale: str | None = LocaleCode
+
+    @field_validator("timezone")
+    @classmethod
+    def check_timezone(cls, value: str | None) -> str | None:
+        if value is not None and value not in available_timezones():
+            raise ValueError("timezone must be an IANA name, e.g. Europe/Madrid")
+        return value
 
 
 class UserProfileResponse(BaseModel):
-    """User profile response with subscription status."""
+    """User profile response."""
     uid: str
     email: str | None = None
     display_name: str | None = None
     region: str | None = None
+    timezone: str | None = None
+    locale: str | None = None
     email_verified: bool = False
     is_new_user: bool = False
-    
-    # Subscription status - for frontend authorization
-    subscription_status: str = "none"  # none, trialing, active, past_due, canceled
-    has_active_subscription: bool = False
-    is_trial: bool = False
-    trial_ends_at: str | None = None
-    requires_subscription: bool = True  # True if user needs to subscribe
+    onboarded: bool = False  # Wellness questionnaire completed
 
 
-class UserProfileUpdateRequest(BaseModel):
-    """Request to update user profile."""
-    display_name: str | None = None
-    region: str | None = None
+class UserProfileUpdateRequest(UserRegistrationRequest):
+    """Request to update user profile. Only provided fields change."""
 
 
 @router.post("/register", response_model=UserProfileResponse, status_code=status.HTTP_201_CREATED)
@@ -65,8 +72,6 @@ async def register_user(
     
     For email+password auth, the email MUST be verified before registration.
     Social login (Google) and passwordless are automatically verified.
-    
-    Note: To link Showdown accounts, use POST /api/showdown-accounts
     
     Returns:
         UserProfileResponse with the created profile
@@ -98,6 +103,8 @@ async def register_user(
         uid=user["uid"],
         display_name=request.display_name or user.get("name"),
         region=request.region,
+        timezone=request.timezone,
+        locale=request.locale,
     )
     
     session.add(profile)
@@ -109,14 +116,10 @@ async def register_user(
         email=user.get("email"),
         display_name=profile.display_name,
         region=profile.region,
+        timezone=profile.timezone,
+        locale=profile.locale,
         email_verified=True,
-        is_new_user=True,  # Just registered, needs to subscribe
-        # New users have no subscription
-        subscription_status="none",
-        has_active_subscription=False,
-        is_trial=False,
-        trial_ends_at=None,
-        requires_subscription=True,  # Must subscribe to access platform
+        is_new_user=True,
     )
 
 
@@ -126,15 +129,9 @@ async def get_current_user_profile(
     user: CurrentUser,
 ) -> UserProfileResponse:
     """
-    Get the current authenticated user's profile with subscription status.
+    Get the current authenticated user's profile.
     
-    Returns profile data and subscription info for frontend authorization.
-    Frontend should check `requires_subscription` to redirect to checkout if needed.
-    
-    Subscription states:
-    - is_new_user=True → Registration incomplete
-    - requires_subscription=True → Needs to subscribe
-    - has_active_subscription=True → Full platform access
+    `is_new_user=True` means registration is still incomplete.
     """
     # Get profile from database
     result = await session.execute(
@@ -148,14 +145,11 @@ async def get_current_user_profile(
             email=user.get("email"),
             display_name=profile.display_name,
             region=profile.region,
+            timezone=profile.timezone,
+            locale=profile.locale,
             email_verified=user.get("email_verified", False),
             is_new_user=False,
-            # Subscription fields
-            subscription_status=profile.subscription_status,
-            has_active_subscription=profile.has_active_subscription,
-            is_trial=profile.is_trial_active,
-            trial_ends_at=profile.trial_ends_at.isoformat() if profile.trial_ends_at else None,
-            requires_subscription=not profile.has_active_subscription,
+            onboarded=await session.get(WellnessProfile, profile.uid) is not None,
         )
     
     # User authenticated but no profile yet
@@ -166,12 +160,6 @@ async def get_current_user_profile(
         region=None,
         email_verified=user.get("email_verified", False),
         is_new_user=True,  # Frontend should redirect to complete registration
-        # No subscription for new users
-        subscription_status="none",
-        has_active_subscription=False,
-        is_trial=False,
-        trial_ends_at=None,
-        requires_subscription=True,
     )
 
 
@@ -185,7 +173,6 @@ async def update_profile(
     Update the current user's profile.
     
     Only updates fields that are provided in the request.
-    Note: To manage Showdown accounts, use /api/showdown-accounts
     """
     result = await session.execute(
         select(UserProfile).where(UserProfile.uid == user["uid"])
@@ -199,10 +186,9 @@ async def update_profile(
         )
     
     # Update only provided fields
-    if request.display_name is not None:
-        profile.display_name = request.display_name
-    if request.region is not None:
-        profile.region = request.region
+    for field, value in request.model_dump(exclude_unset=True).items():
+        setattr(profile, field, value)
+    profile.updated_at = datetime.utcnow()
     
     await session.commit()
     await session.refresh(profile)
@@ -212,8 +198,11 @@ async def update_profile(
         email=user.get("email"),
         display_name=profile.display_name,
         region=profile.region,
+        timezone=profile.timezone,
+        locale=profile.locale,
         email_verified=user.get("email_verified", False),
         is_new_user=False,
+        onboarded=await session.get(WellnessProfile, profile.uid) is not None,
     )
 
 

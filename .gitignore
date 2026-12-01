@@ -1,2 +1,6 @@
 .venv
 .idea
+.env
+core/config/*.json
+build/
+__pycache__/

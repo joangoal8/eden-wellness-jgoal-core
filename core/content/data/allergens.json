@@ -1,0 +1,100 @@
+[
+ {
+  "key": "gluten",
+  "annexIINumber": 1,
+  "labelEs": "Cereales que contienen gluten",
+  "labelEn": "Cereals containing gluten",
+  "datasetCode": "CEREALS_CONTAINING_GLUTEN"
+ },
+ {
+  "key": "crustaceans",
+  "annexIINumber": 2,
+  "labelEs": "Crustáceos",
+  "labelEn": "Crustaceans",
+  "datasetCode": "CRUSTACEANS"
+ },
+ {
+  "key": "eggs",
+  "annexIINumber": 3,
+  "labelEs": "Huevos",
+  "labelEn": "Eggs",
+  "datasetCode": "EGGS"
+ },
+ {
+  "key": "fish",
+  "annexIINumber": 4,
+  "labelEs": "Pescado",
+  "labelEn": "Fish",
+  "datasetCode": "FISH"
+ },
+ {
+  "key": "peanuts",
+  "annexIINumber": 5,
+  "labelEs": "Cacahuetes",
+  "labelEn": "Peanuts",
+  "datasetCode": "PEANUTS"
+ },
+ {
+  "key": "soy",
+  "annexIINumber": 6,
+  "labelEs": "Soja",
+  "labelEn": "Soybeans",
+  "datasetCode": "SOYBEANS"
+ },
+ {
+  "key": "milk",
+  "annexIINumber": 7,
+  "labelEs": "Leche",
+  "labelEn": "Milk",
+  "datasetCode": "MILK"
+ },
+ {
+  "key": "tree_nuts",
+  "annexIINumber": 8,
+  "labelEs": "Frutos de cáscara",
+  "labelEn": "Tree nuts",
+  "datasetCode": "TREE_NUTS"
+ },
+ {
+  "key": "celery",
+  "annexIINumber": 9,
+  "labelEs": "Apio",
+  "labelEn": "Celery",
+  "datasetCode": "CELERY"
+ },
+ {
+  "key": "mustard",
+  "annexIINumber": 10,
+  "labelEs": "Mostaza",
+  "labelEn": "Mustard",
+  "datasetCode": "MUSTARD"
+ },
+ {
+  "key": "sesame",
+  "annexIINumber": 11,
+  "labelEs": "Sésamo",
+  "labelEn": "Sesame",
+  "datasetCode": "SESAME"
+ },
+ {
+  "key": "sulphites",
+  "annexIINumber": 12,
+  "labelEs": "Dióxido de azufre y sulfitos",
+  "labelEn": "Sulphur dioxide and sulphites",
+  "datasetCode": "SULPHITES"
+ },
+ {
+  "key": "lupin",
+  "annexIINumber": 13,
+  "labelEs": "Altramuces",
+  "labelEn": "Lupin",
+  "datasetCode": "LUPIN"
+ },
+ {
+  "key": "molluscs",
+  "annexIINumber": 14,
+  "labelEs": "Moluscos",
+  "labelEn": "Molluscs",
+  "datasetCode": "MOLLUSCS"
+ }
+]

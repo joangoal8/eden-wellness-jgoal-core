@@ -54,9 +54,11 @@ those users accept `health_data_processing` again, which the new text needs anyw
 ## The coach's sessions API
 
 - `/ai-agents/v1/coach/sessions` (`core/routers/ai_agents_coach.py`) opens, continues, lists and reads back
-  conversations. The app still calls `POST /v1/coach/messages` (deprecated, kept unchanged) with a new
-  `conversationId` each time the coach screen opens, so its conversations are listed but it never shows them. Moving
-  the app means adding the `session` event and the new endpoints to `packages/contracts`.
+  conversations; its bodies, events and responses are the app's contracts, guarded by `tests/test_contracts.py`.
+  The app starts a session when the coach screen opens and continues it from the `session` event, but has no
+  history screen yet: past conversations are listed and can be read back, and the app does not show them.
+- `POST /v1/coach/messages` (deprecated, unchanged) stays for app builds released before the sessions API, and as
+  the endpoint of the app's reference `apps/api`. Remove it once no released build calls it.
 - A session reads back the text of each turn only: proposals, citations and safety resources are not stored, so a
   conversation read back does not show them.
 - Nothing stops two turns on one session at once (Nestra answers 409); the app sends one at a time.

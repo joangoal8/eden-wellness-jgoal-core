@@ -1,7 +1,7 @@
 """
-The app's coach endpoint, POST /v1/coach/messages (as the app's apps/api/src/http/app.ts), kept for the app's
-current client: the conversation id comes from the app, and nothing lists or reads conversations back.
-New clients use the sessions API, core.routers.ai_agents_coach, which runs the same turn.
+The first coach endpoint, POST /v1/coach/messages (as the app's reference apps/api/src/http/app.ts), kept for
+app builds released before the sessions API: the conversation id comes from the client, and nothing lists or
+reads conversations back. The app now uses the sessions API, core.routers.ai_agents_coach, which runs the same turn.
 """
 from fastapi import APIRouter, Request, status
 from fastapi.responses import JSONResponse
@@ -18,7 +18,7 @@ __all__ = ["CoachEngine", "get_coach_engine", "router"]
 router = APIRouter(prefix="/v1/coach", tags=["app"])
 
 
-@router.post("/messages", deprecated=True, summary="One coach turn (the app's current client; use /ai-agents/v1/coach/sessions)")
+@router.post("/messages", deprecated=True, summary="One coach turn (earlier app builds; use /ai-agents/v1/coach/sessions)")
 async def post_message(request: Request, session: DBSession, profile: RegisteredProfile, engine: Engine):
     """
     Raises:

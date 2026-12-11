@@ -396,7 +396,7 @@ JournalShare = Annotated[list[SharedJournalEntry], Field(max_length=JOURNAL_SHAR
 
 
 class CoachMessage(Contract):
-    """A message to a coach session (/ai-agents/v1/coach/sessions, backend only): the session is named by the path."""
+    """A message to a coach session (/ai-agents/v1/coach/sessions): the session is named by the path."""
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
     date: date
     time_zone: str = Field(max_length=64)
@@ -405,7 +405,33 @@ class CoachMessage(Contract):
 
 
 class CoachRequest(CoachMessage):
+    """The deprecated POST /v1/coach/messages, which takes the conversation id from the client."""
     conversation_id: UUID
+
+
+class CoachSessionSummary(Contract):
+    """A coach conversation as listed by GET /ai-agents/v1/coach/sessions."""
+    session_id: UUID
+    # The first message, shortened; null until a turn has been stored
+    title: str | None
+    created_at: str
+    last_message_at: str
+
+
+class CoachSessionList(Contract):
+    sessions: list[CoachSessionSummary]
+    has_more: bool
+
+
+class CoachSessionMessage(Contract):
+    role: Literal["user", "assistant"]
+    text: str
+    created_at: str
+
+
+class CoachSessionDetail(CoachSessionSummary):
+    """A conversation read back: the text of each turn, as stored (no proposals, citations or safety resources)."""
+    messages: list[CoachSessionMessage]
 
 
 class SetLightDay(Contract):
@@ -463,6 +489,11 @@ class CrisisResource(Contract):
     phone: str
 
 
+class SessionEvent(Contract):
+    type: Literal["session"]
+    session_id: UUID
+
+
 class TextEvent(Contract):
     type: Literal["text"]
     delta: str
@@ -498,8 +529,8 @@ class ErrorEvent(Contract):
     code: Literal["unavailable", "rate_limited", "consent_required"]
 
 
-# Server-sent events of POST /v1/coach/messages
+# Server-sent events of a coach turn: the sessions API opens each stream with `session`; /v1/coach/messages never sends it
 CoachEvent = Annotated[
-    TextEvent | ToolEvent | CitationEvent | ProposalEvent | SafetyEvent | DoneEvent | ErrorEvent,
+    SessionEvent | TextEvent | ToolEvent | CitationEvent | ProposalEvent | SafetyEvent | DoneEvent | ErrorEvent,
     Field(discriminator="type"),
 ]

@@ -18,7 +18,8 @@ the session's id so a client can continue or read back the conversation it just 
     data: {"type": "text", "delta": "..."}          (tool, citation, proposal, safety and error as the app's)
     data: {"type": "done"}
 
-Refusals are JSON errors sent before the stream opens, as on the app's /v1/coach/messages.
+Refusals are JSON errors sent before the stream opens. Bodies, events and responses are the app's contracts
+(packages/contracts: coachMessageSchema, coachEventSchema, coachSession*Schema), guarded by tests/test_contracts.py.
 """
 import logging
 from dataclasses import dataclass
@@ -44,7 +45,7 @@ from core.llm import providers
 from core.models.chat import ChatMessage, Conversation
 from core.models.state import UserStateDocument
 from core.routers.me import error, read_json
-from core.schemas.contracts import COACH_PURPOSES, CoachMessage, Contract
+from core.schemas.contracts import COACH_PURPOSES, CoachMessage, CoachSessionDetail, CoachSessionList
 from core.services.consent import granted_purposes
 from core.utils.dependencies import DBSession, RegisteredProfile
 
@@ -141,29 +142,6 @@ def _iso(moment: datetime) -> str:
     return moment.replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-class SessionSummary(Contract):
-    session_id: str
-    # The first message, shortened; null until a turn has been stored
-    title: str | None
-    created_at: str
-    last_message_at: str
-
-
-class SessionList(Contract):
-    sessions: list[SessionSummary]
-    has_more: bool
-
-
-class SessionMessage(Contract):
-    role: str
-    text: str
-    created_at: str
-
-
-class SessionDetail(SessionSummary):
-    messages: list[SessionMessage]
-
-
 def _summary(conversation: Conversation) -> dict:
     return {
         "session_id": str(conversation.id),
@@ -223,7 +201,7 @@ async def send_message(session_id: str, request: Request, session: DBSession, pr
 
 @router.get(
     "/sessions",
-    response_model=SessionList,
+    response_model=CoachSessionList,
     summary="The person's conversations, the most recently used first",
 )
 async def list_sessions(
@@ -238,7 +216,7 @@ async def list_sessions(
 
 @router.get(
     "/sessions/{session_id}",
-    response_model=SessionDetail,
+    response_model=CoachSessionDetail,
     summary="Read a conversation back",
     description=(
         "The session and its messages in order: the text of each turn, as stored. Tool calls, proposals and "

@@ -25,7 +25,11 @@ MODELS = {
     "consentSchema": contracts.ConsentDecision,
     "journalEntrySchema": contracts.JournalEntry,
     "userStateSchema": contracts.UserState,
+    "coachMessageSchema": contracts.CoachMessage,
     "coachRequestSchema": contracts.CoachRequest,
+    "coachSessionSummarySchema": contracts.CoachSessionSummary,
+    "coachSessionListSchema": contracts.CoachSessionList,
+    "coachSessionDetailSchema": contracts.CoachSessionDetail,
     "proposedChangeSchema": contracts.ProposedChange,
     "crisisResourceSchema": contracts.CrisisResource,
     "coachEventSchema": contracts.CoachEvent,
@@ -43,6 +47,10 @@ def canonical(node: dict, defs: dict, optional: bool = False) -> dict:
     node = {PYDANTIC_BOUNDS.get(k, k): v for k, v in node.items()}
     if "$ref" in node:
         return canonical({**defs[node["$ref"].split("/")[-1]], **{k: v for k, v in node.items() if k != "$ref"}}, defs, optional)
+    # zod writes a nullable scalar as a type list, Pydantic as a union with null: read both as the union
+    if isinstance(node.get("type"), list):
+        scalar = {k: v for k, v in node.items() if k != "type"}
+        node = {"anyOf": [{**scalar, "type": kind} if kind != "null" else {"type": "null"} for kind in node["type"]]}
     variants = node.get("anyOf") or node.get("oneOf")
     if variants:
         non_null = [v for v in variants if v.get("type") != "null"]
